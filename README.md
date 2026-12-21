@@ -4,7 +4,8 @@ Application web statique **sans build, sans serveur backend et sans clé API**, 
 
 ## Structure du projet
 
-- `index.html` — Application complète (HTML/CSS/JS natifs, mobile-first, mode sombre, recherche instantanée, panier de proposition vendeur).
+- `index.html` — Application complète au thème **Disney Lorcana** (*Parchemin Clair* & *Nuit d'Encre*, polices *Cinzel* & *Plus Jakarta Sans*, filtres combinés par finition & couleur d'encre, accès direct par chapitre, affichage des noms FR, recherche instantanée par nom/numéro/promo, panier de sélection).
+- `cards_names_fr.json` — Dictionnaire officiel français des **3 341 cartes** (Chapitres 1 à 14 + Quêtes `Q1–Q3`) pour l'affichage des noms et la recherche par personnage.
 - `lorcery_collection.csv` — Export Lorcery brut (lu **dynamiquement en live** au chargement de la page via `fetch('./lorcery_collection.csv')`).
 - `meta.json` — Métadonnées affichées dans l'en-tête (`exportLabel`, `updatedAt`, `deltaLabel`, `language`, `condition`).
 - `promos_catalog.json` — Référentiel complet vérifié : 15 chapitres (Sets 1 à 15, incluant `4a–4e` sur Set 3 et `0/204` Bruno sur Set 9), 3 quêtes (`Q1–Q3`) et **18 séries promotionnelles** (`338` références vérifiées : `169` éditées en FR + `169` exclusivités internationales badgées `[EN]`, `[JP]`, `[ZH]`).

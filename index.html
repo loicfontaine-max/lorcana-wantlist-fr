@@ -3,178 +3,328 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wantlist Disney Lorcana (FR) — État live</title>
-  <meta name="description" content="Liste de recherche live Disney Lorcana (FR uniquement, Near Mint / Mint) : sets 1 à 15, quêtes Q1–Q3 et 14 séries promotionnelles." />
-  <meta property="og:title" content="Wantlist Disney Lorcana (FR) — État live" />
-  <meta property="og:description" content="Consultez en direct les cartes Disney Lorcana (FR, NM/Mint) manquantes par chapitre, encre, finition (NF/Foil) et promo." />
+  <title>Cartes Manquantes — Disney Lorcana (FR)</title>
+  <meta name="description" content="Liste interactive des cartes Disney Lorcana manquantes à ma collection (Français, Near Mint / Mint) : chapitres 1 à 15, quêtes des Illumineurs et séries promotionnelles." />
+  <meta property="og:title" content="Cartes Manquantes — Disney Lorcana (FR)" />
+  <meta property="og:description" content="Consultez facilement les cartes Disney Lorcana manquantes par chapitre, couleur d'encre, finition (Non-Foil, Foil, Secrète) et série promo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f6f2e9;
+      --bg-accent: radial-gradient(circle at 15% 0%, rgba(212,170,70,.13), transparent 45%),
+                   radial-gradient(circle at 85% 10%, rgba(124,58,237,.08), transparent 45%);
       --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --ink: #111827;
-      --muted: #5b667a;
-      --border: #d9e0ea;
-      --navy: #1b2a4a;
-      --navy-2: #2e406b;
-      --gold: #c59b27;
-      --gold-soft: #fdf6e3;
+      --surface-2: #faf7f0;
+      --surface-3: #f1eadc;
+      --ink: #161c2e;
+      --muted: #5c6479;
+      --border: #e2d9c5;
+      --border-strong: #cfc2a6;
+      --navy: #141e3c;
+      --navy-2: #223263;
+      --plum: #2a1d4e;
+      --gold: #c99b2e;
+      --gold-bright: #eab949;
+      --gold-soft: #fcf4df;
+      --gold-border: rgba(201,155,46,.38);
       --green: #137333;
       --green-soft: #e6f4ea;
-      --amber: #8a5a00;
-      --amber-soft: #fef7e0;
-      --blue-soft: #ebf2fe;
-      --shadow: 0 1px 3px rgba(17,24,39,.06), 0 4px 14px rgba(17,24,39,.04);
-      --radius: 12px;
-      --radius-sm: 8px;
+      --amber: #925800;
+      --amber-soft: #fef6df;
+      --purple: #6d28d9;
+      --purple-soft: #f3ecff;
+      --blue-soft: #eaf1fe;
+      --shadow: 0 2px 6px rgba(20,30,60,.06), 0 8px 24px rgba(20,30,60,.05);
+      --shadow-hover: 0 6px 18px rgba(20,30,60,.12);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
     [data-theme="dark"] {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #162032;
-      --ink: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #334155;
-      --navy: #0f1d38;
-      --navy-2: #26385e;
-      --gold: #e3b946;
-      --gold-soft: rgba(227,185,70,.12);
+      --bg: #0b1022;
+      --bg-accent: radial-gradient(circle at 18% 0%, rgba(234,185,73,.14), transparent 45%),
+                   radial-gradient(circle at 82% 8%, rgba(139,92,246,.14), transparent 48%);
+      --surface: #131b34;
+      --surface-2: #182242;
+      --surface-3: #1f2b52;
+      --ink: #f3f5fb;
+      --muted: #9aa6c4;
+      --border: #28355c;
+      --border-strong: #3b4c7d;
+      --navy: #1d2b57;
+      --navy-2: #2d4282;
+      --plum: #342363;
+      --gold: #e5b94c;
+      --gold-bright: #f5cd67;
+      --gold-soft: rgba(229,185,76,.13);
+      --gold-border: rgba(229,185,76,.36);
       --green: #4ade80;
-      --green-soft: rgba(74,222,128,.12);
+      --green-soft: rgba(74,222,128,.13);
       --amber: #fbbf24;
-      --amber-soft: rgba(251,191,36,.12);
+      --amber-soft: rgba(251,191,36,.14);
+      --purple: #c4b5fd;
+      --purple-soft: rgba(167,139,250,.15);
       --blue-soft: rgba(96,165,250,.14);
-      --shadow: 0 2px 10px rgba(0,0,0,.35);
+      --shadow: 0 4px 18px rgba(0,0,0,.42);
+      --shadow-hover: 0 8px 26px rgba(0,0,0,.55);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     html, body {
       margin: 0; padding: 0;
-      background: var(--bg); color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      font-size: 14px; line-height: 1.45;
+      background-color: var(--bg);
+      background-image: var(--bg-accent);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px; line-height: 1.5;
     }
     a { color: inherit; }
     button, input, select, textarea { font-family: inherit; font-size: inherit; }
 
-    /* Header */
+    /* ===== HERO DISNEY LORCANA (GRAND ILLUMINARIUM) ===== */
     .hero {
-      background: linear-gradient(135deg, #1b2a4a 0%, #263b69 65%, #314b80 100%);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 20% -10%, rgba(234,185,73,.25) 0%, transparent 52%),
+        radial-gradient(ellipse at 85% 115%, rgba(139,92,246,.32) 0%, transparent 55%),
+        linear-gradient(135deg, #0b1129 0%, #17234f 52%, #261b4d 100%);
       color: #fff;
-      padding: 18px 16px 20px;
-      border-bottom: 3px solid var(--gold);
+      padding: 22px 18px 20px;
+      border-bottom: 2px solid var(--gold-bright);
+      box-shadow: 0 6px 26px rgba(10,15,36,.28);
     }
-    .container { max-width: 1180px; margin: 0 auto; }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 28%, rgba(255,238,186,.7) 50%, transparent 100%),
+        radial-gradient(1px 1px at 28% 72%, rgba(255,238,186,.5) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 64% 22%, rgba(255,238,186,.65) 50%, transparent 100%),
+        radial-gradient(2px 2px at 82% 62%, rgba(255,238,186,.6) 50%, transparent 100%),
+        radial-gradient(1px 1px at 91% 30%, rgba(255,238,186,.5) 50%, transparent 100%);
+      opacity: .75;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; left: 0; right: 0; bottom: 3px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(234,185,73,.65), transparent);
+      pointer-events: none;
+    }
+    .container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
     .hero-top {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
     .logo {
-      width: 40px; height: 40px; border-radius: 10px;
-      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+      width: 50px; height: 50px; border-radius: 14px;
+      background: linear-gradient(145deg, rgba(234,185,73,.24), rgba(20,30,60,.75));
+      border: 1.5px solid rgba(234,185,73,.65);
+      box-shadow: 0 0 20px rgba(234,185,73,.25), inset 0 0 12px rgba(234,185,73,.18);
       display: grid; place-items: center; flex-shrink: 0;
     }
-    .hero h1 { margin: 0; font-size: 1.32rem; font-weight: 700; letter-spacing: -.01em; }
-    .hero-sub { margin: 3px 0 0; font-size: .82rem; color: rgba(255,255,255,.82); }
+    .eyebrow {
+      font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
+      color: var(--gold-bright); margin-bottom: 2px; display: flex; align-items: center; gap: 6px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.5rem; font-weight: 800; letter-spacing: .02em;
+      background: linear-gradient(180deg, #ffffff 15%, #f5dfb0 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(234,185,73,.32);
+      color: rgba(255,255,255,.93);
+    }
     .hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill-status {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 11px; border-radius: 999px; font-size: .76rem; font-weight: 600;
-      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px; font-size: .76rem; font-weight: 600;
+      background: rgba(11,17,41,.55); border: 1px solid rgba(255,255,255,.22);
+      backdrop-filter: blur(6px);
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
     .dot.live { background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.25); }
     .dot.local { background: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.25); }
     .icon-btn {
-      background: rgba(255,255,255,.12); color: #fff;
-      border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
-      padding: 6px 12px; cursor: pointer; font-size: .78rem; font-weight: 600;
+      background: rgba(234,185,73,.16); color: #fff;
+      border: 1px solid rgba(234,185,73,.48); border-radius: 999px;
+      padding: 6px 13px; cursor: pointer; font-size: .78rem; font-weight: 700;
       display: inline-flex; align-items: center; gap: 6px;
-      transition: background .15s;
+      transition: all .16s;
     }
-    .icon-btn:hover { background: rgba(255,255,255,.22); }
+    .icon-btn:hover { background: rgba(234,185,73,.3); transform: translateY(-1px); }
 
-    /* Main */
-    main { padding: 16px; }
+    /* ===== MAIN & KPI CARDS ===== */
+    main { padding: 18px 16px 24px; }
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
-      margin-bottom: 14px;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px;
+      margin-bottom: 16px;
     }
-    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 580px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1020px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .kpi {
+      position: relative; overflow: hidden;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 12px 13px; box-shadow: var(--shadow);
+      border-radius: var(--radius); padding: 13px 14px 12px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform .15s, border-color .15s;
     }
-    .kpi.complete { background: var(--green-soft); border-color: rgba(19,115,51,.25); }
-    .kpi-label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    .kpi[data-kpi-action] { cursor: pointer; }
+    .kpi[data-kpi-action]:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: var(--shadow-hover); }
+    .kpi::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--kpi-accent, var(--gold));
+    }
+    .kpi.complete { background: var(--green-soft); border-color: rgba(19,115,51,.3); --kpi-accent: var(--green); }
+    .kpi-label {
+      font-size: .71rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    }
     .kpi.complete .kpi-label { color: var(--green); }
-    .kpi-val { font-size: 1.18rem; font-weight: 800; margin: 3px 0 2px; color: var(--ink); }
+    .kpi-val { font-size: 1.24rem; font-weight: 800; margin: 5px 0 2px; color: var(--ink); letter-spacing: -.01em; }
     .kpi.complete .kpi-val { color: var(--green); }
-    .kpi-meta { font-size: .76rem; color: var(--muted); }
+    .kpi-meta { font-size: .75rem; color: var(--muted); margin-bottom: 7px; }
     .kpi.complete .kpi-meta { color: var(--green); font-weight: 600; }
+    .kpi-bar { height: 5px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+    .kpi-bar > span { display: block; height: 100%; border-radius: 99px; background: var(--kpi-accent, var(--gold)); }
 
-    /* Controls */
+    /* ===== HOW-TO GUIDE BANNER (3 STEPS, DISMISSIBLE) ===== */
+    .guide-card {
+      background: linear-gradient(135deg, var(--gold-soft), var(--surface));
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius); padding: 11px 14px; margin-bottom: 15px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .guide-steps {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: .8rem;
+    }
+    .guide-step { display: inline-flex; align-items: center; gap: 7px; }
+    .step-num {
+      width: 21px; height: 21px; border-radius: 50%;
+      background: var(--navy); color: var(--gold-bright);
+      font-weight: 800; font-size: .72rem; display: inline-grid; place-items: center; flex-shrink: 0;
+    }
+
+    /* ===== GLOBAL SEARCH BAR ===== */
     .toolbar {
       display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .search-box {
-      flex: 1 1 260px; position: relative;
-    }
+    .search-box { flex: 1 1 300px; position: relative; }
     .search-box input {
-      width: 100%; padding: 9px 36px 9px 34px;
-      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      width: 100%; padding: 11px 40px 11px 38px;
+      border-radius: 11px; border: 1.5px solid var(--border-strong);
       background: var(--surface); color: var(--ink); outline: none;
+      font-size: .88rem; font-weight: 500; box-shadow: var(--shadow);
+      transition: border-color .15s, box-shadow .15s;
     }
-    .search-box input:focus { border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(46,64,107,.12); }
+    .search-box input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,155,46,.2);
+    }
     .search-icon {
-      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
-      color: var(--muted); pointer-events: none;
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--gold); pointer-events: none;
     }
     .clear-search {
-      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-      border: 0; background: transparent; color: var(--muted); cursor: pointer;
-      font-size: 1rem; padding: 2px 6px; display: none;
+      position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+      border: 0; background: var(--surface-3); color: var(--ink); cursor: pointer;
+      border-radius: 999px; width: 22px; height: 22px; font-size: .78rem;
+      display: none; place-items: center;
     }
-    .tabs {
-      display: flex; gap: 6px; flex-wrap: wrap;
-      border-bottom: 1px solid var(--border); margin-bottom: 14px; padding-bottom: 8px;
+
+    /* ===== NAVIGATION TABS ===== */
+    .tabs-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border); margin-bottom: 14px; padding-bottom: 9px;
     }
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid transparent;
-      background: transparent; color: var(--muted); font-weight: 600; cursor: pointer;
-      font-size: .84rem; transition: all .15s;
+      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 700; cursor: pointer;
+      font-size: .84rem; transition: all .15s; display: inline-flex; align-items: center; gap: 6px;
     }
-    .tab-btn:hover { background: var(--surface); color: var(--ink); border-color: var(--border); }
-    .tab-btn.active { background: var(--navy); color: #fff; }
+    .tab-btn:hover { color: var(--ink); border-color: var(--gold); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--plum) 100%);
+      color: #fff; border-color: var(--gold);
+      box-shadow: 0 3px 10px rgba(20,30,60,.22);
+    }
     .tab-btn .badge {
-      display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 999px;
-      background: rgba(255,255,255,.18); font-size: .7rem;
+      display: inline-block; padding: 1px 7px; border-radius: 999px;
+      background: rgba(234,185,73,.25); color: var(--gold-bright); font-size: .71rem; font-weight: 800;
     }
-    .tab-btn:not(.active) .badge { background: var(--border); color: var(--ink); }
+    .tab-btn:not(.active) .badge { background: var(--surface-3); color: var(--ink); }
 
-    .note-banner {
-      background: var(--gold-soft); border: 1px solid rgba(197,155,39,.3);
-      border-radius: var(--radius-sm); padding: 9px 12px; font-size: .8rem;
-      color: var(--ink); margin-bottom: 14px;
+    /* ===== QUICK JUMP & FILTER PANELS ===== */
+    .control-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
     }
-
-    /* Filter row inside chapters */
-    .filter-row {
-      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+    .filter-line {
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--muted); margin-right: 3px; min-width: 66px;
     }
     .chip-filter {
       padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--ink); cursor: pointer;
-      font-size: .78rem; font-weight: 600;
+      background: var(--surface-2); color: var(--ink); cursor: pointer;
+      font-size: .77rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;
+      transition: all .13s;
     }
-    .chip-filter.active { background: var(--navy-2); color: #fff; border-color: var(--navy-2); }
-    .chip-filter:hover:not(.active) { background: var(--surface-2); }
+    .chip-filter:hover:not(.active) { border-color: var(--gold); background: var(--surface); }
+    .chip-filter.active {
+      background: var(--navy); color: #fff; border-color: var(--gold);
+    }
+    [data-theme="dark"] .chip-filter.active {
+      background: var(--gold); color: #111827; border-color: var(--gold-bright); font-weight: 800;
+    }
     .spacer { flex: 1; }
 
-    /* Cards & Accordions */
+    /* Quick chapter jump pills */
+    .jump-bar {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    .jump-pill {
+      padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); cursor: pointer;
+      font-size: .74rem; font-weight: 700; transition: all .12s;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .jump-pill:hover { border-color: var(--gold); transform: translateY(-1px); background: var(--surface); }
+    .jump-pill.near-done { border-color: rgba(19,115,51,.4); background: var(--green-soft); color: var(--green); }
+    .jump-pill.upcoming { border-style: dashed; opacity: .82; }
+    .jump-pill .jp-cnt { font-size: .67rem; opacity: .8; font-weight: 600; }
+
+    /* ===== CARDS & CHAPTER ACCORDIONS ===== */
+    .section-divider {
+      display: flex; align-items: center; gap: 10px; margin: 18px 0 10px;
+      font-family: var(--font-display); font-size: .92rem; font-weight: 700; color: var(--muted);
+    }
+    .section-divider::after {
+      content: ""; flex: 1; height: 1px; background: var(--border);
+    }
+
     .prio-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px;
     }
     .card {
       background: var(--surface); border: 1px solid var(--border);
@@ -184,46 +334,134 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       margin-bottom: 8px;
     }
-    .prio-tag {
-      background: var(--amber-soft); color: var(--amber);
-      font-weight: 800; font-size: .76rem; padding: 3px 8px; border-radius: 6px;
-      border: 1px solid rgba(138,90,0,.22);
-    }
     .count-pill {
-      font-size: .76rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+      font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
       background: var(--surface-2); border: 1px solid var(--border); color: var(--ink);
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
-    .count-pill.ok { background: var(--green-soft); color: var(--green); border-color: rgba(19,115,51,.25); }
-    .count-pill.upcoming { background: var(--gold-soft); color: var(--amber); border-color: rgba(197,155,39,.35); }
+    .count-pill.ok { background: var(--green-soft); color: var(--green); border-color: rgba(19,115,51,.3); }
+    .count-pill.nf-pill { background: var(--blue-soft); border-color: rgba(37,99,235,.25); }
+    .count-pill.foil-pill { background: var(--gold-soft); color: var(--amber); border-color: var(--gold-border); }
+    .count-pill.sec-pill { background: var(--purple-soft); color: var(--purple); border-color: rgba(124,58,237,.3); }
+    .count-pill.upcoming { background: var(--gold-soft); color: var(--amber); border-color: var(--gold-border); }
 
-    /* Ink groups & chips */
-    .ink-group { margin-top: 8px; }
+    .set-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); margin-bottom: 11px; box-shadow: var(--shadow);
+      overflow: hidden; transition: border-color .15s;
+    }
+    .set-item.open { border-color: var(--gold-border); }
+    .set-head {
+      padding: 13px 15px; cursor: pointer; display: flex; align-items: center;
+      gap: 13px; flex-wrap: wrap; background: var(--surface);
+      transition: background .12s;
+    }
+    .set-head:hover { background: var(--surface-2); }
+    .set-num {
+      min-width: 66px; text-align: center;
+      font-family: var(--font-display); font-weight: 800; font-size: .8rem; letter-spacing: .03em;
+      padding: 6px 10px; border-radius: 9px;
+      background: linear-gradient(135deg, #141e3c, #281d4f);
+      color: var(--gold-bright); border: 1px solid rgba(234,185,73,.45);
+    }
+    .set-num.upcoming { background: var(--gold-soft); color: var(--amber); border-color: var(--gold); }
+    .set-title-col { flex: 1 1 220px; }
+    .set-name {
+      font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; letter-spacing: .01em;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .set-sub {
+      font-size: .76rem; color: var(--muted); margin-top: 3px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .mini-bars { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .mini-stat { min-width: 98px; }
+    .mini-stat .lbl { font-size: .69rem; color: var(--muted); display: flex; justify-content: space-between; font-weight: 700; }
+    .bar-bg { height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden; margin-top: 3px; }
+    .bar-fill { height: 100%; border-radius: 99px; background: #2e406b; }
+    .bar-fill.nf { background: #2563eb; }
+    .bar-fill.nf.high { background: #16a34a; }
+    .bar-fill.foil { background: linear-gradient(90deg, #c99b2e, #eab949); }
+    .bar-fill.sec { background: linear-gradient(90deg, #7c3aed, #c026d3); }
+    .chev { color: var(--gold); font-size: .85rem; transition: transform .18s; }
+    .set-item.open .chev { transform: rotate(90deg); }
+    .set-body {
+      display: none; border-top: 1px solid var(--border);
+      padding: 13px 15px 15px; background: var(--surface-2);
+    }
+    .set-item.open .set-body { display: block; }
+
+    .finish-block {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 11px; padding: 11px 13px; margin-bottom: 10px;
+    }
+    .finish-block:last-child { margin-bottom: 0; }
+    .finish-block.foil-block { border-left: 3px solid var(--gold); }
+    .finish-block.nf-block { border-left: 3px solid #2563eb; }
+    .finish-block.sec-block { border-left: 3px solid #7c3aed; }
+    .finish-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 8px; font-weight: 800; font-size: .85rem;
+    }
+    .finish-actions { display: flex; align-items: center; gap: 6px; }
+
+    /* ===== INK GROUPS & INTERACTIVE CARD CHIPS ===== */
+    .ink-grid {
+      display: grid; grid-template-columns: 1fr; gap: 8px;
+    }
+    .ink-group {
+      padding: 8px 10px; border-radius: 9px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
     .ink-title {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: .75rem; font-weight: 700; color: var(--muted); margin-bottom: 4px;
+      display: flex; align-items: center; gap: 7px;
+      font-size: .76rem; font-weight: 800; color: var(--ink); margin-bottom: 6px;
+      text-transform: uppercase; letter-spacing: .04em;
     }
-    .ink-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-    .chips-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+    .ink-dot {
+      width: 11px; height: 11px; border-radius: 3px; transform: rotate(45deg);
+      display: inline-block; box-shadow: 0 0 0 2px rgba(0,0,0,.08);
+    }
+    .ink-range-hint { font-weight: 500; color: var(--muted); text-transform: none; letter-spacing: 0; font-size: .72rem; }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+
     .card-chip {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px 8px; border-radius: 7px; font-size: .77rem; font-weight: 600;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--ink);
-      cursor: pointer; transition: all .12s; user-select: none;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 9px; border-radius: 8px; font-size: .78rem; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink);
+      cursor: pointer; transition: all .13s; user-select: none;
+      box-shadow: 0 1px 2px rgba(0,0,0,.03);
     }
-    .card-chip:hover { border-color: var(--navy-2); transform: translateY(-1px); }
+    .card-chip:hover {
+      border-color: var(--gold); transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(201,155,46,.18);
+    }
+    .card-chip .chip-name {
+      font-weight: 500; font-size: .74rem; color: var(--muted);
+      max-width: 195px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
     .card-chip.selected {
-      background: var(--navy); color: #fff; border-color: var(--navy);
-      box-shadow: 0 2px 6px rgba(27,42,74,.25);
+      background: linear-gradient(135deg, #141e3c, #2a1d4e);
+      color: #fff; border-color: var(--gold-bright);
+      box-shadow: 0 3px 10px rgba(20,30,60,.3);
     }
+    .card-chip.selected .chip-name { color: rgba(255,255,255,.85); }
     .card-chip .fin {
-      font-size: .65rem; font-weight: 700; padding: 1px 4px; border-radius: 4px;
-      background: rgba(0,0,0,.07); text-transform: uppercase;
+      font-size: .64rem; font-weight: 800; padding: 1px 5px; border-radius: 4px;
+      background: var(--surface-3); color: var(--muted); text-transform: uppercase;
     }
-    [data-theme="dark"] .card-chip .fin { background: rgba(255,255,255,.12); }
-    .card-chip.selected .fin { background: rgba(255,255,255,.22); color: #fff; }
-    .card-chip.foil-chip { border-style: dashed; }
-    .card-chip.sec-chip { border-color: rgba(124,58,237,.35); }
-    .card-chip.nonfr-chip { border-color: rgba(217,119,6,.45); }
+    .card-chip.foil-chip {
+      border-color: var(--gold-border);
+      background: linear-gradient(135deg, var(--surface) 40%, var(--gold-soft) 100%);
+    }
+    .card-chip.foil-chip .fin { background: rgba(201,155,46,.2); color: var(--amber); }
+    .card-chip.sec-chip {
+      border-color: rgba(124,58,237,.42);
+      background: linear-gradient(135deg, var(--surface) 40%, var(--purple-soft) 100%);
+    }
+    .card-chip.sec-chip .fin { background: rgba(124,58,237,.18); color: var(--purple); }
+    .card-chip.selected .fin { background: rgba(234,185,73,.28); color: var(--gold-bright); }
+    .card-chip.nonfr-chip { border-color: rgba(217,119,6,.5); }
     .card-chip .lang-tag {
       font-size: .63rem; font-weight: 800; padding: 1px 4px; border-radius: 4px;
       background: rgba(217,119,6,.16); color: #b45309; letter-spacing: .02em;
@@ -231,108 +469,72 @@
     [data-theme="dark"] .card-chip .lang-tag { background: rgba(245,158,11,.22); color: #fbbf24; }
     .card-chip.selected .lang-tag { background: rgba(251,191,36,.3); color: #fef3c7; }
 
-    /* Chapter accordion */
-    .set-item {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); margin-bottom: 10px; box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .set-head {
-      padding: 12px 14px; cursor: pointer; display: flex; align-items: center;
-      gap: 12px; flex-wrap: wrap; background: var(--surface);
-      transition: background .12s;
-    }
-    .set-head:hover { background: var(--surface-2); }
-    .set-num {
-      min-width: 56px; text-align: center; font-weight: 800; font-size: .8rem;
-      padding: 5px 8px; border-radius: 8px; background: var(--navy); color: #fff;
-    }
-    .set-num.upcoming { background: var(--gold); color: #1b2a4a; }
-    .set-title-col { flex: 1 1 200px; }
-    .set-name { font-weight: 700; font-size: .95rem; }
-    .set-sub { font-size: .74rem; color: var(--muted); }
-    .mini-bars { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .mini-stat { min-width: 96px; }
-    .mini-stat .lbl { font-size: .68rem; color: var(--muted); display: flex; justify-content: space-between; font-weight: 600; }
-    .bar-bg { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin-top: 2px; }
-    .bar-fill { height: 100%; border-radius: 99px; background: #2e406b; }
-    .bar-fill.nf { background: #2563eb; }
-    .bar-fill.nf.high { background: #137333; }
-    .bar-fill.foil { background: #c59b27; }
-    .bar-fill.sec { background: #7c3aed; }
-    .chev { color: var(--muted); font-size: .85rem; transition: transform .18s; }
-    .set-item.open .chev { transform: rotate(90deg); }
-    .set-body {
-      display: none; border-top: 1px solid var(--border);
-      padding: 12px 14px 14px; background: var(--surface-2);
-    }
-    .set-item.open .set-body { display: block; }
-    .finish-block {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 8px;
-    }
-    .finish-block:last-child { margin-bottom: 0; }
-    .finish-hdr {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 6px; font-weight: 700; font-size: .84rem;
-    }
+    /* Buttons */
     .btn-sm {
-      padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--ink); font-size: .74rem; font-weight: 600;
-      cursor: pointer; transition: background .12s;
+      padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink); font-size: .75rem; font-weight: 700;
+      cursor: pointer; transition: all .12s; display: inline-flex; align-items: center; gap: 5px;
     }
-    .btn-sm:hover { background: var(--surface-2); }
+    .btn-sm:hover { border-color: var(--gold); background: var(--gold-soft); }
     .btn-primary {
-      background: var(--navy); color: #fff; border: 1px solid var(--navy);
-      padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer;
+      background: linear-gradient(135deg, #141e3c, #281d4f);
+      color: var(--gold-bright); border: 1px solid var(--gold);
+      padding: 9px 15px; border-radius: 9px; font-weight: 800; cursor: pointer;
+      transition: transform .12s, box-shadow .12s;
     }
-    .btn-primary:hover { background: var(--navy-2); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20,30,60,.25); }
     .btn-danger {
       background: transparent; color: #dc2626; border: 1px solid rgba(220,38,38,.35);
-      padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer;
+      padding: 8px 12px; border-radius: 9px; font-weight: 700; cursor: pointer;
     }
     .compact-text {
-      font-size: .82rem; color: var(--ink); line-height: 1.55;
-      word-break: break-word;
+      font-size: .84rem; color: var(--ink); line-height: 1.65; word-break: break-word;
     }
-    .compact-text strong { color: var(--muted); font-weight: 700; }
+    .compact-ink-row {
+      padding: 5px 0; border-bottom: 1px dashed var(--border);
+      display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+    }
+    .compact-ink-row:last-child { border-bottom: 0; }
 
-    /* Table */
+    /* ===== SUMMARY TABLE ===== */
     .table-wrap {
       overflow-x: auto; background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); box-shadow: var(--shadow);
     }
-    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    table { width: 100%; border-collapse: collapse; min-width: 740px; }
     th, td {
-      padding: 8px 10px; border-bottom: 1px solid var(--border);
-      font-size: .8rem; text-align: center;
+      padding: 9px 11px; border-bottom: 1px solid var(--border);
+      font-size: .81rem; text-align: center;
     }
     th {
-      background: var(--navy); color: #fff; font-weight: 700; font-size: .75rem;
+      background: linear-gradient(180deg, #182449, #131c38);
+      color: var(--gold-bright); font-weight: 800; font-size: .74rem;
+      letter-spacing: .03em; text-transform: uppercase;
       position: sticky; top: 0;
     }
     td:first-child, th:first-child { text-align: left; }
     tbody tr:nth-child(even) { background: var(--surface-2); }
+    tbody tr:hover { background: var(--gold-soft); }
     tr.row-upcoming { background: var(--gold-soft) !important; }
     tr.row-complete { background: var(--green-soft) !important; color: var(--green); }
     tr.row-total { background: var(--blue-soft) !important; font-weight: 800; color: var(--ink); }
-    tr.row-total td { border-top: 2px solid var(--navy); }
-    .footnote { font-size: .74rem; color: var(--muted); margin-top: 8px; }
+    tr.row-total td { border-top: 2px solid var(--gold); }
+    .footnote { font-size: .76rem; color: var(--muted); margin-top: 10px; line-height: 1.55; }
 
-    /* Search results banner */
+    /* ===== SEARCH RESULTS BANNER ===== */
     .search-results {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+      background: var(--surface); border: 1.5px solid var(--gold);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 15px; box-shadow: var(--shadow-hover);
     }
-    .sr-title { font-weight: 700; margin-bottom: 8px; font-size: .88rem; display: flex; justify-content: space-between; align-items: center; }
+    .sr-title { font-weight: 800; margin-bottom: 9px; font-size: .9rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-    /* Upload panel */
+    /* ===== UPLOAD PANEL ===== */
     .dropzone {
-      border: 2px dashed var(--border); border-radius: var(--radius);
-      padding: 26px 16px; text-align: center; background: var(--surface-2);
+      border: 2px dashed var(--gold-border); border-radius: var(--radius);
+      padding: 28px 16px; text-align: center; background: var(--surface-2);
       cursor: pointer; transition: all .15s;
     }
-    .dropzone:hover, .dropzone.drag { border-color: var(--navy-2); background: var(--blue-soft); }
+    .dropzone:hover, .dropzone.drag { border-color: var(--gold); background: var(--gold-soft); }
     .diff-box {
       margin-top: 12px; padding: 12px; border-radius: var(--radius-sm);
       background: var(--surface-2); border: 1px solid var(--border); font-size: .82rem;
@@ -340,74 +542,79 @@
     .code-inline {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       background: var(--surface-2); border: 1px solid var(--border);
-      padding: 1px 5px; border-radius: 5px; font-size: .78rem;
+      padding: 1px 6px; border-radius: 5px; font-size: .76rem;
     }
 
-    /* Floating Cart */
+    /* ===== FLOATING SELLER SELECTION CART ===== */
     .fab-cart {
       position: fixed; right: 18px; bottom: 18px; z-index: 40;
-      background: var(--navy); color: #fff; border: 2px solid var(--gold);
-      border-radius: 999px; padding: 11px 18px; font-weight: 700;
-      cursor: pointer; box-shadow: 0 6px 22px rgba(17,24,39,.28);
-      display: inline-flex; align-items: center; gap: 8px;
-      transition: transform .15s;
+      background: linear-gradient(135deg, #141e3c, #2a1d4e);
+      color: #fff; border: 2px solid var(--gold-bright);
+      border-radius: 999px; padding: 11px 18px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 8px 26px rgba(11,16,34,.38);
+      display: inline-flex; align-items: center; gap: 9px;
+      transition: transform .15s, box-shadow .15s;
     }
-    .fab-cart:hover { transform: translateY(-2px); }
+    .fab-cart:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(11,16,34,.48); }
     .fab-count {
-      background: var(--gold); color: #1b2a4a; border-radius: 999px;
-      padding: 1px 8px; font-size: .78rem; font-weight: 800;
+      background: var(--gold-bright); color: #141e3c; border-radius: 999px;
+      padding: 2px 9px; font-size: .8rem; font-weight: 800;
     }
     .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 50;
+      position: fixed; inset: 0; background: rgba(11,16,34,.6); backdrop-filter: blur(3px); z-index: 50;
       display: none; justify-content: flex-end;
     }
     .drawer-backdrop.open { display: flex; }
     .drawer {
-      width: 100%; max-width: 440px; height: 100%;
+      width: 100%; max-width: 450px; height: 100%;
       background: var(--surface); color: var(--ink);
       display: flex; flex-direction: column;
-      box-shadow: -8px 0 30px rgba(0,0,0,.25);
+      box-shadow: -10px 0 34px rgba(0,0,0,.35);
     }
     .drawer-hdr {
-      padding: 14px 16px; background: var(--navy); color: #fff;
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 2px solid var(--gold);
+      padding: 15px 17px;
+      background: linear-gradient(135deg, #141e3c, #281d4f);
+      color: #fff; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid var(--gold-bright);
     }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 14px 16px; }
+    .drawer-hdr strong { font-family: var(--font-display); letter-spacing: .02em; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 15px 17px; }
     .drawer-foot {
-      padding: 12px 16px; border-top: 1px solid var(--border); background: var(--surface-2);
+      padding: 12px 17px; border-top: 1px solid var(--border); background: var(--surface-2);
       display: flex; gap: 8px; flex-wrap: wrap;
     }
     .form-field { margin-bottom: 10px; }
     .form-field label { display: block; font-size: .75rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
     .form-field input, .form-field textarea {
-      width: 100%; padding: 8px 10px; border-radius: 7px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
     }
     .cart-group { margin-bottom: 12px; }
     .cart-group-title { font-size: .78rem; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
     .cart-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--surface-2); margin-bottom: 4px; font-size: .8rem;
     }
     .cart-remove {
-      border: 0; background: transparent; color: var(--muted); cursor: pointer; font-weight: 700; padding: 0 6px;
+      border: 0; background: transparent; color: var(--muted); cursor: pointer; font-weight: 800; padding: 0 6px;
     }
     .cart-remove:hover { color: #dc2626; }
 
-    /* Toast */
+    /* Toast & Footer */
     .toast {
-      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
-      background: #111827; color: #fff; padding: 9px 16px; border-radius: 999px;
-      font-size: .82rem; font-weight: 600; opacity: 0; pointer-events: none;
-      transition: all .22s; z-index: 60; box-shadow: 0 6px 20px rgba(0,0,0,.3);
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+      background: #141e3c; color: var(--gold-bright); border: 1px solid var(--gold);
+      padding: 10px 18px; border-radius: 999px;
+      font-size: .82rem; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: all .22s; z-index: 60; box-shadow: 0 8px 24px rgba(0,0,0,.35);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     footer {
-      max-width: 1180px; margin: 22px auto 80px; padding: 0 16px;
-      font-size: .74rem; color: var(--muted); text-align: center;
+      max-width: 1200px; margin: 24px auto 86px; padding: 14px 16px;
+      font-size: .76rem; color: var(--muted); text-align: center;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
@@ -417,58 +624,73 @@
       <div class="hero-top">
         <div class="brand">
           <div class="logo" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L19.5 12L12 22L4.5 12L12 2Z" stroke="#E3B946" stroke-width="2" fill="rgba(227,185,70,0.2)"/>
-              <path d="M12 6.5L15.8 12L12 17.5L8.2 12L12 6.5Z" fill="#E3B946"/>
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+              <path d="M16 2L26.5 16L16 30L5.5 16L16 2Z" stroke="#F5CD67" stroke-width="1.8" fill="rgba(234,185,73,0.16)"/>
+              <path d="M16 7L22 16L16 25L10 16L16 7Z" stroke="#F5CD67" stroke-width="1.2" fill="rgba(234,185,73,0.32)"/>
+              <circle cx="16" cy="16" r="2.3" fill="#FFF6D6"/>
+              <path d="M16 0V5M16 27V32M2 16H6M26 16H30" stroke="#F5CD67" stroke-width="1.2" stroke-linecap="round"/>
             </svg>
           </div>
           <div>
-            <h1>Wantlist Disney Lorcana (FR)</h1>
-            <p class="hero-sub" id="heroSub">Langue : Français (FR) uniquement · État : Near Mint (NM) / Mint</p>
+            <div class="eyebrow">✦ Grimoire de Collection · Disney Lorcana</div>
+            <h1>Cartes Manquantes à ma Collection</h1>
+            <div class="hero-badges" id="heroBadges">
+              <span class="hero-badge">🇫🇷 Édition Française (FR)</span>
+              <span class="hero-badge">✨ État Near Mint / Mint</span>
+              <span class="hero-badge" id="heroDateBadge">📅 Chargement…</span>
+            </div>
           </div>
         </div>
         <div class="hero-actions">
-          <span class="pill-status" id="statusPill" title="Source des données">
+          <span class="pill-status" id="statusPill" title="Synchronisation avec l'inventaire Lorcery">
             <span class="dot" id="statusDot"></span>
             <span id="statusText">Chargement…</span>
           </span>
-          <button class="icon-btn" id="themeBtn" type="button" title="Changer de thème">🌙 Sombre</button>
+          <button class="icon-btn" id="toggleGuideBtn" type="button" title="Afficher ou masquer l'aide">💡 Aide</button>
+          <button class="icon-btn" id="themeBtn" type="button" title="Basculer entre Parchemin Clair et Nuit d'Encre">🌙 Nuit d'Encre</button>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="kpi-grid" id="kpiGrid"></section>
+    <section class="kpi-grid" id="kpiGrid" aria-label="Résumé des cartes manquantes"></section>
+
+    <div class="guide-card" id="modeGuide">
+      <div class="guide-steps">
+        <span class="guide-step"><span class="step-num">1</span><span><strong>Explorez ou cherchez</strong> par chapitre, couleur d'encre, finition ou nom de carte.</span></span>
+        <span class="guide-step"><span class="step-num">2</span><span><strong>Cliquez sur une carte</strong> pour l'ajouter à votre sélection (vendeur / échange).</span></span>
+        <span class="guide-step"><span class="step-num">3</span><span><strong>Copiez la liste</strong> prête à envoyer depuis le bouton <em>Ma sélection</em> en bas à droite.</span></span>
+      </div>
+      <button class="btn-sm" id="hideGuideBtn" type="button">Masquer</button>
+    </div>
 
     <div class="toolbar">
       <div class="search-box">
-        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
-        <input type="text" id="searchInput" placeholder="Rechercher un n°, un set, une encre, un nom ou une promo (ex. 0, 4a, S9 0, PD2, C3, [EN], Bruno)…" autocomplete="off" />
+        <input type="text" id="searchInput" placeholder="Rechercher un nom de carte (ex. Elsa, Mirabel, Bruno), un n° (14, S5 14, 4a), une encre ou une promo (PD2, C3, [EN])…" autocomplete="off" />
         <button class="clear-search" id="clearSearchBtn" type="button" aria-label="Effacer la recherche">✕</button>
       </div>
     </div>
 
     <div id="searchResultsBox"></div>
 
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="chapters" type="button">Chapitres (1–15) <span class="badge">15</span></button>
-      <button class="tab-btn" data-tab="promos" type="button">Quêtes &amp; Promos <span class="badge" id="badgePromos">18</span></button>
-      <button class="tab-btn" data-tab="summary" type="button">Synthèse globale</button>
-      <button class="tab-btn" data-tab="admin" type="button">Mettre à jour</button>
-    </nav>
-
-    <div class="note-banner" id="modeGuide">
-      <strong>Mode d'emploi vendeur :</strong> Cliquez sur n'importe quel numéro ou référence promo pour l'ajouter à <strong>Ma sélection</strong> (en bas à droite), puis copiez votre proposition prête à envoyer. Les cartes de chapitres et promos sans badge de langue sont recherchées en <strong>Français (FR) uniquement</strong> ; les promos portant un badge <span class="code-inline">[EN]</span>, <span class="code-inline">[JP]</span> ou <span class="code-inline">[ZH]</span> n'existent pas en français et sont acceptées dans leur langue d'origine. Encres : <strong>Ambre</strong> (1–34, incl. 4a–4e Set 3), <strong>Améthyste</strong> (35–68, incl. n°0 Bruno Set 9), <strong>Émeraude</strong> (69–102), <strong>Rubis</strong> (103–136), <strong>Saphir</strong> (137–170), <strong>Acier</strong> (171–204) + <strong>Base sup.</strong> (205–207 sur Set 13).
+    <div class="tabs-row">
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="chapters" type="button">📖 Par Chapitre <span class="badge">1–15</span></button>
+        <button class="tab-btn" data-tab="promos" type="button">✨ Quêtes &amp; Promos <span class="badge" id="badgePromos">18</span></button>
+        <button class="tab-btn" data-tab="summary" type="button">📊 Tableau récapitulatif</button>
+        <button class="tab-btn" data-tab="admin" type="button">🔄 Mise à jour CSV</button>
+      </nav>
     </div>
 
     <section id="tabContent"></section>
   </main>
 
   <button class="fab-cart" id="openCartBtn" type="button">
-    <span>Ma sélection</span>
+    <span>✦ Ma sélection</span>
     <span class="fab-count" id="fabCount">0</span>
   </button>
 
@@ -476,29 +698,29 @@
     <aside class="drawer" role="dialog" aria-label="Ma sélection de cartes">
       <div class="drawer-hdr">
         <div>
-          <strong>Proposition vendeur</strong>
-          <div style="font-size:.74rem;opacity:.8;" id="cartSub">0 carte sélectionnée</div>
+          <strong>Ma sélection à proposer</strong>
+          <div style="font-size:.75rem;opacity:.85;" id="cartSub">0 carte sélectionnée</div>
         </div>
         <button class="icon-btn" id="closeCartBtn" type="button">Fermer ✕</button>
       </div>
       <div class="drawer-body">
         <div class="form-field">
-          <label for="sellerName">Nom / Pseudo (optionnel)</label>
-          <input id="sellerName" type="text" placeholder="Ex. Julien TCG / Vinted @…" />
+          <label for="sellerName">Votre nom ou pseudo (optionnel)</label>
+          <input id="sellerName" type="text" placeholder="Ex. Julien / Cardmarket / Vinted @…" />
         </div>
         <div class="form-field">
-          <label for="sellerOffer">Prix proposé &amp; port (optionnel)</label>
-          <input id="sellerOffer" type="text" placeholder="Ex. 12 € + port suivi" />
+          <label for="sellerOffer">Prix souhaité &amp; frais de port (optionnel)</label>
+          <input id="sellerOffer" type="text" placeholder="Ex. 15 € hors port / échange possible" />
         </div>
         <div class="form-field">
-          <label for="sellerNote">Commentaire / État (optionnel)</label>
-          <textarea id="sellerNote" rows="2" placeholder="Ex. Toutes NM, photos disponibles…"></textarea>
+          <label for="sellerNote">Précisions sur l'état / photos (optionnel)</label>
+          <textarea id="sellerNote" rows="2" placeholder="Ex. Toutes Near Mint FR, photos sur demande…"></textarea>
         </div>
         <div id="cartItems"></div>
       </div>
       <div class="drawer-foot">
-        <button class="btn-primary" id="copyCartBtn" type="button" style="flex:1;">Copier la proposition</button>
-        <button class="btn-danger" id="clearCartBtn" type="button">Vider</button>
+        <button class="btn-primary" id="copyCartBtn" type="button" style="flex:1;">Copier le message prêt à envoyer</button>
+        <button class="btn-danger" id="clearCartBtn" type="button">Tout vider</button>
       </div>
     </aside>
   </div>
@@ -518,13 +740,17 @@
     // État global de l'application
     let CATALOG = DEFAULT_CATALOG;
     let META = DEFAULT_META;
+    let CARD_NAMES = {};       // dictionnaire officiel FR chargé depuis cards_names_fr.json
     let STATE = null;          // résultat calculé (sets, quests, promos, totals, overMax)
     let SOURCE_MODE = "local"; // "live" | "local" | "custom"
     let activeTab = "chapters";
     let chapterFilter = "all"; // all | nf | foil | sec
-    let chapterView = "compact"; // compact | chips
+    let inkFilter = "all";     // all | Ambre | Améthyste | Émeraude | Rubis | Saphir | Acier
+    let chapterView = "chips"; // chips (cliquable par défaut !) | compact
+    let showCardNames = false; // afficher le nom FR sur chaque puce de chapitre
+    let chapterSort = "num";   // num | closest (presque complets en NF d'abord)
     let promoLangFilter = "all"; // all | fr | nonfr
-    let openChapters = new Set([3, 5, 6, 9, 14]);
+    let openChapters = new Set([5, 6, 14]);
     let openPromos = new Set(["P1", "P2", "P3", "PD2"]);
     let lastDiff = null;
 
@@ -545,13 +771,25 @@
     const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     const fmtInt = n => Number(n).toLocaleString("fr-FR");
     const fmtPct = (num, den) => den ? ((num / den) * 100).toFixed(1).replace(".", ",") + " %" : "0,0 %";
+    const normSearch = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+
+    function getCardName(setCodeOrNum, tok) {
+      const code = typeof setCodeOrNum === "number" ? String(setCodeOrNum).padStart(3, "0") : String(setCodeOrNum);
+      const map = CARD_NAMES[code];
+      if (!map) return "";
+      return map[String(tok).toLowerCase()] || map[String(tok)] || "";
+    }
+
+    function displayInkName(name) {
+      return name === "Base sup." ? "Cartes 205–207" : name;
+    }
 
     function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove("show"), 2300);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
     function copyText(txt, okMsg = "Copié dans le presse-papiers !") {
@@ -569,7 +807,7 @@
       document.body.removeChild(ta);
     }
 
-    // Parseur CSV RFC-4180 (gère virgules et guillemets dans les noms)
+    // Parseur CSV RFC-4180 (gère virgules, guillemets et colonne Language)
     function parseCSV(text) {
       const rows = [];
       let row = [], cur = "", inQuotes = false;
@@ -589,7 +827,7 @@
         }
       }
       if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
-      if (!rows.length) return [];
+      if (!rows.length) return { rows: [], physical: 0 };
       const hdr = rows[0].map(h => h.trim().toLowerCase());
       const iSet = hdr.indexOf("set number");
       const iCard = hdr.indexOf("card number");
@@ -607,7 +845,6 @@
         if (!line || line.length < 3) continue;
         const setNo = (line[iSet] || "").trim();
         const cardNoRaw = (line[iCard] || "").trim();
-        // Normalise 24a/P2 -> 24A/P2, 4D -> 4d
         let cardNo = cardNoRaw;
         if (cardNoRaw.includes("/")) {
           const [np, sp] = cardNoRaw.split("/", 2);
@@ -662,7 +899,6 @@
       return out;
     }
 
-    // Conversion des ranges compactées (entiers consécutifs + variantes explicites type 4a, 4b, 4c)
     function compactRanges(tokens) {
       if (!tokens.length) return "—";
       const uniq = [];
@@ -694,22 +930,14 @@
       return out.join(", ");
     }
 
-    function getInk(tok, baseMax, zeroInk) {
-      const num = tokenBaseNum(tok);
-      if (num === 0 && zeroInk) {
-        const zi = CATALOG.inks.find(i => i.name === zeroInk);
-        if (zi) return zi;
-      }
-      for (const ink of CATALOG.inks) {
-        if (num >= ink.min && num <= ink.max && (ink.name !== "Base sup." || baseMax > 204)) return ink;
-      }
-      return { name: "Base sup.", min: 205, max: baseMax, color: "#0F766E", bg: "#E6F5F3" };
-    }
-
     function groupByInk(tokens, baseMax, zeroInk = "") {
       const groups = [];
       for (const ink of CATALOG.inks) {
         if (ink.name === "Base sup." && baseMax <= 204) continue;
+        if (inkFilter !== "all" && ink.name !== inkFilter && !(inkFilter === "Base sup." && ink.name === "Base sup.")) {
+          // Si filtre d'encre actif, on garde uniquement l'encre choisie
+          if (ink.name !== inkFilter) continue;
+        }
         const hi = ink.name === "Base sup." ? baseMax : ink.max;
         const sub = tokens.filter(t => {
           const n = tokenBaseNum(t);
@@ -721,11 +949,11 @@
       return groups;
     }
 
-    // Moteur de calcul complet (gère n°0 Set 9, variantes 4a–4e Set 3, et langues FR vs promos exclusives EN/JP/ZH)
+    // Moteur de calcul complet
     function computeState(ownedRows, physicalCopies) {
       const rowKeySet = new Set();
       const bySet = new Map();
-      const promoOwnedMap = new Map(); // "ref|variant" -> row
+      const promoOwnedMap = new Map();
       const questOwned = new Map();
       let nonFrIgnoredSetRows = 0;
 
@@ -825,7 +1053,7 @@
 
       let prNfP = 0, prNfT = 0, prFP = 0, prFT = 0;
       let prFrPoss = 0, prFrTot = 0, prNonFrPoss = 0, prNonFrTot = 0;
-      const autoCorrectedEnStock = []; // cartes EN exclusives marquées 'fr' par défaut dans l'export Lorcery actuel
+      const autoCorrectedEnStock = [];
 
       const promos = CATALOG.promos.map(cat => {
         let nfP = 0, nfT = 0, fP = 0, fT = 0, frP = 0, frT = 0, nonFrP = 0, nonFrT = 0;
@@ -833,8 +1061,6 @@
         for (const e of cat.entries) {
           const cardLang = e.lang || "FR";
           const ownedRow = promoOwnedMap.get(`${e.ref}|${e.variant}`);
-          // Pour une carte existant en FR : exige une copie FR.
-          // Pour une carte n'existant PAS en FR (exclusivité EN/JP/ZH) : accepte 'fr' (bug de langue par défaut Lorcery sur le stock existant) ET 'en'/'ja'/'zh' (futurs ajouts Lorcery).
           let isOwned = false;
           if (ownedRow) {
             if (cardLang === "FR") {
@@ -866,9 +1092,6 @@
       const prTot = prNfT + prFT;
       const allPubPoss = nfP14 + fP14 + sP14 + qPoss + prPoss;
       const allPubTot = base14 * 2 + sec14 + qTot + prTot;
-      const priorities = sets.filter(s => !s.upcoming && s.nfMiss.length > 0 && s.nfMiss.length <= 30)
-        .sort((a, b) => a.nfMiss.length - b.nfMiss.length)
-        .map((s, idx) => ({ ...s, prio: `P${idx + 1}` }));
 
       const upcomingSet = sets.find(s => s.upcoming);
       const upBase = upcomingSet ? upcomingSet.baseCount : 204;
@@ -878,7 +1101,7 @@
         rowKeys: rowKeySet,
         uniqueRows: ownedRows.length,
         physicalCopies,
-        sets, quests, promos, priorities, overMax,
+        sets, quests, promos, overMax,
         autoCorrectedEnStock,
         nonFrIgnoredSetRows,
         totals: {
@@ -893,7 +1116,7 @@
       };
     }
 
-    // Construction des clés de sélection
+    // Construction des puces cliquables & panier
     function toggleCartItem(item) {
       if (cart.has(item.key)) cart.delete(item.key);
       else cart.set(item.key, item);
@@ -903,13 +1126,14 @@
       });
     }
 
-    function cardChipHtml({ key, label, finish, langTag = "", title = "", cls = "", group, sortNum, display }) {
+    function cardChipHtml({ key, label, cardName = "", finish, langTag = "", title = "", cls = "", group, sortNum, display, showNameInline = false }) {
       const sel = cart.has(key) ? " selected" : "";
+      const nameHtml = (showNameInline && cardName) ? `<span class="chip-name">${esc(cardName)}</span>` : "";
       const finBadge = finish ? `<span class="fin">${esc(finish)}</span>` : "";
       const langBadge = langTag ? `<span class="lang-tag">[${esc(langTag)}]</span>` : "";
-      const titleAttr = title ? ` title="${esc(title)}"` : "";
-      const payload = esc(JSON.stringify({ key, label, finish, langTag, group, sortNum, display }));
-      return `<button type="button" class="card-chip ${cls}${langTag ? " nonfr-chip" : ""}${sel}" data-key="${esc(key)}" data-item="${payload}"${titleAttr}>${esc(label)}${finBadge}${langBadge}</button>`;
+      const tip = title || (cardName ? `${label} — ${cardName}` : label);
+      const payload = esc(JSON.stringify({ key, label, cardName, finish, langTag, group, sortNum, display }));
+      return `<button type="button" class="card-chip ${cls}${langTag ? " nonfr-chip" : ""}${sel}" data-key="${esc(key)}" data-item="${payload}" title="${esc(tip)}"><span>${esc(label)}</span>${nameHtml}${finBadge}${langBadge}</button>`;
     }
 
     function promoDisplayStr(e) {
@@ -921,7 +1145,7 @@
     function promoTitleStr(e) {
       const parts = [];
       if (e.name) parts.push(e.name);
-      if (e.lang && e.lang !== "FR") parts.push(`Exclusivité ${e.lang} (non éditée en FR)`);
+      if (e.lang && e.lang !== "FR") parts.push(`Exclusivité ${e.lang} (jamais éditée en français)`);
       else parts.push("Édition Française (FR)");
       return parts.join(" · ");
     }
@@ -934,127 +1158,179 @@
       });
     }
 
-    // Format compact encre pour copie texte
     function formatInkLines(nums, baseMax, zeroInk = "") {
-      return groupByInk(nums, baseMax, zeroInk).map(g => `${g.ink.name} : ${compactRanges(g.nums)}`).join(" | ");
+      return groupByInk(nums, baseMax, zeroInk).map(g => `${displayInkName(g.ink.name)} : ${compactRanges(g.nums)}`).join(" | ");
     }
 
-    // Rendu Header / Status / KPIs
+    function formatDateFR(iso) {
+      if (!iso) return "21/12/2026";
+      const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+      return iso;
+    }
+
+    // Rendu En-tête & Cartes de Synthèse (KPIs orientés "Cartes manquantes" + progression)
     function renderHeaderAndKpis() {
       const t = STATE.totals;
       const dot = document.getElementById("statusDot");
       const stTxt = document.getElementById("statusText");
       dot.className = "dot " + (SOURCE_MODE === "live" ? "live" : "local");
       if (SOURCE_MODE === "live") {
-        stTxt.textContent = `Live · ${META.exportLabel || "CSV"} (${formatDateFR(META.updatedAt)})`;
+        stTxt.textContent = `Inventaire à jour · ${META.exportLabel || "Lorcery"}`;
       } else if (SOURCE_MODE === "custom") {
-        stTxt.textContent = `CSV chargé localement (${STATE.uniqueRows} réf.)`;
+        stTxt.textContent = `Aperçu CSV importé (${fmtInt(STATE.uniqueRows)} réf.)`;
       } else {
-        stTxt.textContent = `Aperçu intégré · ${META.exportLabel || "Export #26"}`;
+        stTxt.textContent = `Inventaire intégré · ${META.exportLabel || "Export #27"}`;
       }
-      document.getElementById("heroSub").textContent =
-        `Langue : ${META.language || "FR uniquement"} · État : ${META.condition || "Near Mint / Mint"}` +
-        (META.deltaLabel ? ` · ${META.deltaLabel}` : "");
+      document.getElementById("heroDateBadge").textContent = `📅 Mis à jour le ${formatDateFR(META.updatedAt)}`;
 
+      const pct = (a, b) => b ? Math.min(100, (a / b) * 100).toFixed(1) : 0;
       const kpis = [
-        { lbl: "Toutes cartes parues", val: `${fmtInt(t.allPubPoss)} / ${fmtInt(t.allPubTot)}`, meta: `${fmtPct(t.allPubPoss, t.allPubTot)} · ${fmtInt(t.allPubMiss)} manq.` },
-        { lbl: "Non-Foils Sets 1–14", val: `${fmtInt(t.nfP14)} / ${fmtInt(t.base14)}`, meta: `${fmtPct(t.nfP14, t.base14)} · ${fmtInt(t.nfM14)} manq.` },
-        { lbl: "Foils base Sets 1–14", val: `${fmtInt(t.fP14)} / ${fmtInt(t.base14)}`, meta: `${fmtPct(t.fP14, t.base14)} · ${fmtInt(t.fM14)} manq.` },
-        { lbl: "Quêtes (Q1–Q3)", val: `${t.qPoss} / ${t.qTot}`, meta: t.qPoss === t.qTot ? "100,0 % · COMPLET" : `${t.qTot - t.qPoss} manq.`, complete: t.qPoss === t.qTot },
-        { lbl: `Promos (${CATALOG.promos.length} séries)`, val: `${t.prPoss} / ${t.prTot}`, meta: `${fmtPct(t.prPoss, t.prTot)} · ${t.prTot - t.prPoss} manq.` },
+        {
+          lbl: "Standards (Non-Foil)",
+          val: `${fmtInt(t.nfM14)} manquantes`,
+          meta: `${fmtInt(t.nfP14)} / ${fmtInt(t.base14)} possédées (${fmtPct(t.nfP14, t.base14)})`,
+          bar: pct(t.nfP14, t.base14),
+          accent: "#2563eb",
+          action: "nf"
+        },
+        {
+          lbl: "✦ Brillantes (Foil)",
+          val: `${fmtInt(t.fM14)} manquantes`,
+          meta: `${fmtInt(t.fP14)} / ${fmtInt(t.base14)} possédées (${fmtPct(t.fP14, t.base14)})`,
+          bar: pct(t.fP14, t.base14),
+          accent: "#c99b2e",
+          action: "foil"
+        },
+        {
+          lbl: "❖ Secrètes (Chap. 1–14)",
+          val: `${fmtInt(t.sM14)} manquantes`,
+          meta: `${fmtInt(t.sP14)} / ${fmtInt(t.sec14)} possédées (${fmtPct(t.sP14, t.sec14)})`,
+          bar: pct(t.sP14, t.sec14),
+          accent: "#7c3aed",
+          action: "sec"
+        },
+        {
+          lbl: `Promos (${CATALOG.promos.length} séries)`,
+          val: `${fmtInt(t.prTot - t.prPoss)} manquantes`,
+          meta: `${t.prPoss} / ${t.prTot} poss. (${t.prFrTot - t.prFrPoss} FR · ${t.prNonFrTot - t.prNonFrPoss} hors-FR)`,
+          bar: pct(t.prPoss, t.prTot),
+          accent: "#d97706",
+          action: "promos"
+        },
+        {
+          lbl: "Quêtes (Q1 à Q3)",
+          val: t.qPoss === t.qTot ? "100 % Complet ✓" : `${t.qTot - t.qPoss} manquantes`,
+          meta: `${t.qPoss} / ${t.qTot} cartes possédées`,
+          bar: pct(t.qPoss, t.qTot),
+          accent: "#137333",
+          complete: t.qPoss === t.qTot,
+          action: "promos"
+        },
       ];
-      document.getElementById("kpiGrid").innerHTML = kpis.map(k => `
-        <div class="kpi${k.complete ? " complete" : ""}">
-          <div class="kpi-label">${esc(k.lbl)}</div>
-          <div class="kpi-val">${esc(k.val)}</div>
-          <div class="kpi-meta">${esc(k.meta)}</div>
+
+      const grid = document.getElementById("kpiGrid");
+      grid.innerHTML = kpis.map(k => `
+        <div class="kpi${k.complete ? " complete" : ""}" style="--kpi-accent:${k.accent}" data-kpi-action="${k.action}" title="Cliquer pour filtrer cette catégorie">
+          <div>
+            <div class="kpi-label"><span>${esc(k.lbl)}</span></div>
+            <div class="kpi-val">${esc(k.val)}</div>
+            <div class="kpi-meta">${esc(k.meta)}</div>
+          </div>
+          <div class="kpi-bar"><span style="width:${k.bar}%"></span></div>
         </div>
       `).join("");
 
-      document.getElementById("badgePromos").textContent = CATALOG.promos.length;
-
-      const enStockNote = STATE.autoCorrectedEnStock.length
-        ? ` · ${STATE.autoCorrectedEnStock.length} promo(s) exclusives EN en stock (corrigées auto. depuis le tag FR Lorcery)`
-        : "";
-      document.getElementById("footerNote").innerHTML =
-        `Inventaire unique : <strong>${fmtInt(STATE.uniqueRows)}</strong> lignes (${fmtInt(STATE.physicalCopies)} exemplaires physiques) · ` +
-        `${STATE.overMax.length} carte(s) Foil hors-grille numérotée(s) au-delà des secrètes standard${enStockNote}. ` +
-        `Mis à jour : ${esc(formatDateFR(META.updatedAt))}.`;
-    }
-
-    function formatDateFR(iso) {
-      if (!iso) return "18/12/2026";
-      const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (m) return `${m[3]}/${m[2]}/${m[1]}`;
-      return iso;
-    }
-
-    // Rendu Onglet 1 : Priorités
-    function renderPriorities() {
-      const html = `
-        <div class="prio-grid">
-          ${STATE.priorities.map(p => `
-            <div class="card">
-              <div class="card-hdr">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <span class="prio-tag">${esc(p.prio)}</span>
-                  <strong>Set ${p.num} — ${esc(p.name)}</strong>
-                </div>
-                <span class="count-pill">${p.nfMiss.length} NF</span>
-              </div>
-              <div style="font-size:.74rem;color:var(--muted);margin-bottom:6px;">
-                Foil manq. : ${p.fMiss.length} · Secrètes manq. : ${p.sMiss.length}/${p.secCount}
-                <button class="btn-sm" style="float:right;" data-copy-set="${p.num}">Copier</button>
-              </div>
-              ${groupByInk(p.nfMiss, p.baseMax).map(g => `
-                <div class="ink-group">
-                  <div class="ink-title"><span class="ink-dot" style="background:${g.ink.color}"></span>${esc(g.ink.name)}</div>
-                  <div class="chips-wrap">
-                    ${g.nums.map(n => cardChipHtml({
-                      key: `S${p.num}|${n}|NF`,
-                      label: `#${n}`,
-                      finish: "NF",
-                      group: `Set ${p.num} — ${p.name} (Non-Foil)`,
-                      sortNum: n,
-                      display: `#${n} NF`
-                    })).join("")}
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-          `).join("")}
-        </div>
-      `;
-      const container = document.getElementById("tabContent");
-      container.innerHTML = html;
-      bindChips(container);
-      container.querySelectorAll("[data-copy-set]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const s = STATE.sets.find(x => x.num === Number(btn.dataset.copySet));
-          if (!s) return;
-          copyText(`Set ${s.num} — ${s.name} (${s.nfMiss.length} NF manq., FR NM) :\n${formatInkLines(s.nfMiss, s.baseMax)}`, `Liste Set ${s.num} copiée !`);
+      grid.querySelectorAll("[data-kpi-action]").forEach(el => {
+        el.addEventListener("click", () => {
+          const act = el.dataset.kpiAction;
+          if (act === "promos") {
+            switchTab("promos");
+          } else {
+            chapterFilter = act;
+            switchTab("chapters");
+          }
         });
       });
+
+      document.getElementById("badgePromos").textContent = CATALOG.promos.length;
+
+      document.getElementById("footerNote").innerHTML =
+        `Collection synchronisée : <strong>${fmtInt(STATE.uniqueRows)}</strong> références en stock (${fmtInt(STATE.physicalCopies)} cartes physiques, ` +
+        `dont ${STATE.totals.prNonFrPoss} promos exclusives anglaises et ${STATE.overMax.length} cartes spéciales hors-grille) · ` +
+        `Global toutes séries parues : <strong>${fmtInt(t.allPubPoss)} / ${fmtInt(t.allPubTot)}</strong> (${fmtPct(t.allPubPoss, t.allPubTot)}).`;
     }
 
-    // Rendu Onglet 2 : Chapitres (Sets 1–15)
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      renderActiveTab();
+    }
+
+    // Rendu Onglet 1 : Chapitres (Sets 1–14 parus + Set 15 à paraître)
     function renderChapters() {
       const container = document.getElementById("tabContent");
+      const releasedSets = STATE.sets.filter(s => !s.upcoming);
+      const upcomingSets = STATE.sets.filter(s => s.upcoming);
+
+      const orderedReleased = [...releasedSets];
+      if (chapterSort === "closest") {
+        orderedReleased.sort((a, b) => a.nfMiss.length - b.nfMiss.length || a.num - b.num);
+      }
+
+      const inkButtons = [
+        `<button class="chip-filter${inkFilter==="all"?" active":""}" data-ink="all" type="button">Toutes couleurs</button>`,
+        ...CATALOG.inks.filter(i => i.name !== "Base sup.").map(i =>
+          `<button class="chip-filter${inkFilter===i.name?" active":""}" data-ink="${esc(i.name)}" type="button">` +
+          `<span class="ink-dot" style="background:${i.color};width:8px;height:8px;"></span>${esc(i.name)}</button>`
+        )
+      ].join("");
+
+      const jumpPills = STATE.sets.map(s => {
+        const near = !s.upcoming && s.nfMiss.length <= 20 ? " near-done" : "";
+        const up = s.upcoming ? " upcoming" : "";
+        const cntLbl = s.upcoming ? "À venir" : `${s.nfMiss.length} NF`;
+        return `<button type="button" class="jump-pill${near}${up}" data-jump-set="${s.num}" title="Aller au Chapitre ${s.num} — ${esc(s.name)}">S${s.num} <span class="jp-cnt">· ${cntLbl}</span></button>`;
+      }).join("");
+
       const controls = `
-        <div class="filter-row">
-          <button class="chip-filter${chapterFilter==="all"?" active":""}" data-cf="all" type="button">Tout</button>
-          <button class="chip-filter${chapterFilter==="nf"?" active":""}" data-cf="nf" type="button">Non-Foils</button>
-          <button class="chip-filter${chapterFilter==="foil"?" active":""}" data-cf="foil" type="button">Foils</button>
-          <button class="chip-filter${chapterFilter==="sec"?" active":""}" data-cf="sec" type="button">Secrètes</button>
-          <span class="spacer"></span>
-          <button class="chip-filter${chapterView==="compact"?" active":""}" data-cv="compact" type="button">Vue compacte</button>
-          <button class="chip-filter${chapterView==="chips"?" active":""}" data-cv="chips" type="button">Vue cliquable</button>
-          <button class="btn-sm" id="expandAllBtn" type="button">Tout ouvrir</button>
-          <button class="btn-sm" id="collapseAllBtn" type="button">Tout replier</button>
+        <div class="control-panel">
+          <div class="filter-line">
+            <span class="filter-label">Accès direct</span>
+            <div class="jump-bar">${jumpPills}</div>
+          </div>
+          <div class="filter-line">
+            <span class="filter-label">Finition</span>
+            <button class="chip-filter${chapterFilter==="all"?" active":""}" data-cf="all" type="button">Toutes finitions</button>
+            <button class="chip-filter${chapterFilter==="nf"?" active":""}" data-cf="nf" type="button">Standards (Non-Foil)</button>
+            <button class="chip-filter${chapterFilter==="foil"?" active":""}" data-cf="foil" type="button">✦ Brillantes (Foil)</button>
+            <button class="chip-filter${chapterFilter==="sec"?" active":""}" data-cf="sec" type="button">❖ Secrètes</button>
+            <span class="spacer"></span>
+            <button class="chip-filter${chapterSort==="closest"?" active":""}" id="toggleSortBtn" type="button" title="Trier par nombre de Non-Foils manquantes">
+              ${chapterSort === "closest" ? "★ Presque complets d'abord" : "↕ Ordre des chapitres"}
+            </button>
+          </div>
+          <div class="filter-line">
+            <span class="filter-label">Encre</span>
+            ${inkButtons}
+          </div>
+          <div class="filter-line">
+            <span class="filter-label">Affichage</span>
+            <button class="chip-filter${chapterView==="chips"?" active":""}" data-cv="chips" type="button">🃏 Puces cliquables</button>
+            <button class="chip-filter${chapterView==="compact"?" active":""}" data-cv="compact" type="button">📝 Texte compact (plages)</button>
+            ${chapterView === "chips" ? `
+              <button class="chip-filter${showCardNames?" active":""}" id="toggleNamesBtn" type="button" title="Afficher le nom français directement sur chaque carte">
+                ${showCardNames ? "👁 Noms affichés" : "👁 Afficher les noms FR"}
+              </button>
+            ` : ""}
+            <span class="spacer"></span>
+            <button class="btn-sm" id="expandAllBtn" type="button">Tout déplier</button>
+            <button class="btn-sm" id="collapseAllBtn" type="button">Tout replier</button>
+          </div>
         </div>
       `;
 
-      const itemsHtml = STATE.sets.map(s => {
+      const renderSetCard = s => {
         const isOpen = openChapters.has(s.num);
         const bCount = s.baseCount || s.baseMax;
         const nfPct = Math.round((s.nfPoss / bCount) * 100);
@@ -1062,89 +1338,155 @@
         const sPct = Math.round((s.sPoss / s.secCount) * 100);
         const showNF = chapterFilter === "all" || chapterFilter === "nf";
         const showF = chapterFilter === "all" || chapterFilter === "foil";
-        const showS = chapterFilter === "all" || chapterFilter === "sec";
+        const showS = (chapterFilter === "all" || chapterFilter === "sec") && inkFilter === "all";
 
-        const finishSection = (title, nums, fin, cls, show, isSecret = false) => {
+        const finishSection = (title, nums, fin, cls, blockCls, show, isSecret = false) => {
           if (!show) return "";
-          const copyBtn = `<button class="btn-sm" type="button" data-copy-fin="${s.num}|${fin}">Copier</button>`;
-          if (!nums.length) return `<div class="finish-block"><div class="finish-hdr"><span>${esc(title)}</span><span class="count-pill ok">COMPLET</span></div></div>`;
-          let body = "";
-          if (chapterView === "compact") {
-            if (isSecret) {
-              body = `<div class="compact-text">${esc(compactRanges(nums))}</div>`;
-            } else {
-              body = `<div class="compact-text">${groupByInk(nums, s.baseMax, s.zeroInk).map(g =>
-                `<strong>${esc(g.ink.name)} :</strong> ${esc(compactRanges(g.nums))}`
-              ).join(" &nbsp;|&nbsp; ")}</div>`;
-            }
-          } else {
-            if (isSecret) {
-              body = `<div class="chips-wrap">${nums.map(n => cardChipHtml({
-                key: `S${s.num}|${n}|SEC`, label: `#${n}`, finish: "Sec", cls: "sec-chip",
-                group: `Set ${s.num} — ${s.name} (Secrètes)`, sortNum: tokenSortVal(n), display: `#${n} Secrète`
-              })).join("")}</div>`;
-            } else {
-              body = groupByInk(nums, s.baseMax, s.zeroInk).map(g => `
-                <div class="ink-group">
-                  <div class="ink-title"><span class="ink-dot" style="background:${g.ink.color}"></span>${esc(g.ink.name)} (${g.nums.length})</div>
-                  <div class="chips-wrap">${g.nums.map(n => cardChipHtml({
-                    key: `S${s.num}|${n}|${fin}`, label: `#${n}`, finish: fin === "NF" ? "NF" : "Foil", cls,
-                    group: `Set ${s.num} — ${s.name} (${fin === "NF" ? "Non-Foil" : "Foil"})`,
-                    sortNum: tokenSortVal(n), display: `#${n} ${fin === "NF" ? "NF" : "Foil"}`
-                  })).join("")}</div>
-                </div>
-              `).join("");
-            }
+          const copyBtn = `<button class="btn-sm" type="button" data-copy-fin="${s.num}|${fin}">📋 Copier cette liste</button>`;
+          if (!nums.length) {
+            return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)}</span><span class="count-pill ok">✓ Série complète</span></div></div>`;
           }
-          return `<div class="finish-block"><div class="finish-hdr"><span>${esc(title)} (${nums.length})</span>${copyBtn}</div>${body}</div>`;
+
+          if (!isSecret) {
+            const groups = groupByInk(nums, s.baseMax, s.zeroInk);
+            if (!groups.length) {
+              return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)} (${esc(inkFilter)})</span><span class="count-pill ok">✓ Aucune manquante dans cette encre</span></div></div>`;
+            }
+            const visibleCount = groups.reduce((acc, g) => acc + g.nums.length, 0);
+            let body = "";
+            if (chapterView === "compact") {
+              body = `<div class="compact-text">${groups.map(g =>
+                `<div class="compact-ink-row"><span style="display:inline-flex;align-items:center;gap:6px;min-width:118px;font-weight:800;"><span class="ink-dot" style="background:${g.ink.color}"></span>${esc(displayInkName(g.ink.name))} (${g.nums.length})</span><span>${esc(compactRanges(g.nums))}</span></div>`
+              ).join("")}</div>`;
+            } else {
+              body = `<div class="ink-grid">${groups.map(g => `
+                <div class="ink-group">
+                  <div class="ink-title">
+                    <span class="ink-dot" style="background:${g.ink.color}"></span>
+                    <span>${esc(displayInkName(g.ink.name))}</span>
+                    <span class="ink-range-hint">· ${g.nums.length} manquante${g.nums.length>1?"s":""}</span>
+                  </div>
+                  <div class="chips-wrap">${g.nums.map(n => {
+                    const cName = getCardName(s.code, n);
+                    const finLabel = fin === "NF" ? "NF" : "✦ Foil";
+                    const disp = cName ? `#${n} ${fin === "NF" ? "Non-Foil" : "Foil"} (${cName})` : `#${n} ${fin === "NF" ? "Non-Foil" : "Foil"}`;
+                    return cardChipHtml({
+                      key: `S${s.num}|${n}|${fin}`,
+                      label: `#${n}`,
+                      cardName: cName,
+                      finish: finLabel,
+                      cls,
+                      group: `Chapitre ${s.num} — ${s.name} (${fin === "NF" ? "Standard Non-Foil" : "Brillante Foil"})`,
+                      sortNum: tokenSortVal(n),
+                      display: disp,
+                      showNameInline: showCardNames
+                    });
+                  }).join("")}</div>
+                </div>
+              `).join("")}</div>`;
+            }
+            const hdrCount = inkFilter === "all" ? `${nums.length}` : `${visibleCount} en ${inkFilter}`;
+            return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)} (${esc(hdrCount)})</span><div class="finish-actions">${copyBtn}</div></div>${body}</div>`;
+          }
+
+          // Secrètes
+          let secBody = "";
+          if (chapterView === "compact") {
+            secBody = `<div class="compact-text">${esc(compactRanges(nums))}</div>`;
+          } else {
+            secBody = `<div class="chips-wrap">${nums.map(n => {
+              const cName = getCardName(s.code, n);
+              const disp = cName ? `#${n} Secrète (${cName})` : `#${n} Secrète`;
+              return cardChipHtml({
+                key: `S${s.num}|${n}|SEC`,
+                label: `#${n}`,
+                cardName: cName,
+                finish: "❖ Secrète",
+                cls: "sec-chip",
+                group: `Chapitre ${s.num} — ${s.name} (Secrètes)`,
+                sortNum: tokenSortVal(n),
+                display: disp,
+                showNameInline: showCardNames
+              });
+            }).join("")}</div>`;
+          }
+          return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)} (${nums.length} / ${s.secCount})</span><div class="finish-actions">${copyBtn}</div></div>${secBody}</div>`;
         };
 
         return `
-          <article class="set-item${isOpen ? " open" : ""}" data-set-card="${s.num}">
+          <article class="set-item${isOpen ? " open" : ""}" id="chapter-${s.num}" data-set-card="${s.num}">
             <div class="set-head" data-toggle-set="${s.num}">
-              <span class="set-num${s.upcoming ? " upcoming" : ""}">Set ${s.num}</span>
+              <span class="set-num${s.upcoming ? " upcoming" : ""}">Chap. ${s.num}</span>
               <div class="set-title-col">
-                <div class="set-name">${esc(s.name)} ${s.upcoming ? '<span class="count-pill upcoming" style="margin-left:6px;">À paraître</span>' : ""}</div>
+                <div class="set-name">
+                  <span>${esc(s.name)}</span>
+                  ${s.upcoming ? '<span class="count-pill upcoming">Sortie FR le 12/02/2027</span>' : ""}
+                </div>
                 <div class="set-sub">
-                  ${s.nfMiss.length} NF · ${s.fMiss.length} Foils · ${s.sMiss.length}/${s.secCount} Secrètes
-                  ${s.note ? ` · ${esc(s.note)}` : ""}
+                  <span class="count-pill ${s.nfMiss.length===0?"ok":"nf-pill"}">${s.nfMiss.length === 0 ? "✓ Non-Foil complet" : `${s.nfMiss.length} Non-Foil manq.`}</span>
+                  <span class="count-pill ${s.fMiss.length===0?"ok":"foil-pill"}">${s.fMiss.length === 0 ? "✓ Foil complet" : `${s.fMiss.length} Foil manq.`}</span>
+                  <span class="count-pill ${s.sMiss.length===0?"ok":"sec-pill"}">${s.sMiss.length} Secrètes manq.</span>
+                  ${s.note ? `<span>· ${esc(s.note)}</span>` : ""}
                 </div>
               </div>
               <div class="mini-bars">
                 <div class="mini-stat">
-                  <div class="lbl"><span>NF</span><span>${nfPct}%</span></div>
+                  <div class="lbl"><span>Standard</span><span>${s.nfPoss}/${bCount} (${nfPct}%)</span></div>
                   <div class="bar-bg"><div class="bar-fill nf${nfPct>=85?" high":""}" style="width:${nfPct}%"></div></div>
                 </div>
                 <div class="mini-stat">
-                  <div class="lbl"><span>Foil</span><span>${fPct}%</span></div>
+                  <div class="lbl"><span>✦ Foil</span><span>${s.fPoss}/${bCount} (${fPct}%)</span></div>
                   <div class="bar-bg"><div class="bar-fill foil" style="width:${fPct}%"></div></div>
                 </div>
                 <div class="mini-stat">
-                  <div class="lbl"><span>Sec.</span><span>${s.sPoss}/${s.secCount}</span></div>
+                  <div class="lbl"><span>❖ Secrètes</span><span>${s.sPoss}/${s.secCount}</span></div>
                   <div class="bar-bg"><div class="bar-fill sec" style="width:${sPct}%"></div></div>
                 </div>
               </div>
               <span class="chev">▶</span>
             </div>
             <div class="set-body">
-              ${finishSection("Non-Foils manquantes", s.nfMiss, "NF", "", showNF)}
-              ${finishSection("Foils manquantes", s.fMiss, "Foil", "foil-chip", showF)}
-              ${finishSection("Secrètes manquantes", s.sMiss, "SEC", "sec-chip", showS, true)}
+              ${finishSection("Cartes Standards (Non-Foil) manquantes", s.nfMiss, "NF", "", "nf-block", showNF)}
+              ${finishSection("✦ Cartes Brillantes (Foil) manquantes", s.fMiss, "Foil", "foil-chip", "foil-block", showF)}
+              ${finishSection("❖ Cartes Secrètes manquantes (Enchantées / Épiques / Iconiques)", s.sMiss, "SEC", "sec-chip", "sec-block", showS, true)}
             </div>
           </article>
         `;
-      }).join("");
+      };
 
-      container.innerHTML = controls + itemsHtml;
+      const releasedHtml = orderedReleased.map(renderSetCard).join("");
+      const upcomingHtml = upcomingSets.length
+        ? `<div class="section-divider">⏳ Prochain Chapitre annoncé (pré-suivi)</div>${upcomingSets.map(renderSetCard).join("")}`
+        : "";
 
+      container.innerHTML = controls + releasedHtml + upcomingHtml;
+
+      container.querySelectorAll("[data-jump-set]").forEach(b => b.addEventListener("click", () => {
+        const num = Number(b.dataset.jumpSet);
+        openChapters.add(num);
+        renderChapters();
+        const el = document.getElementById(`chapter-${num}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
       container.querySelectorAll("[data-cf]").forEach(b => b.addEventListener("click", () => {
         chapterFilter = b.dataset.cf; renderChapters();
+      }));
+      container.querySelectorAll("[data-ink]").forEach(b => b.addEventListener("click", () => {
+        inkFilter = b.dataset.ink; renderChapters();
       }));
       container.querySelectorAll("[data-cv]").forEach(b => b.addEventListener("click", () => {
         chapterView = b.dataset.cv; renderChapters();
       }));
+      const sortBtn = container.querySelector("#toggleSortBtn");
+      if (sortBtn) sortBtn.addEventListener("click", () => {
+        chapterSort = chapterSort === "num" ? "closest" : "num"; renderChapters();
+      });
+      const namesBtn = container.querySelector("#toggleNamesBtn");
+      if (namesBtn) namesBtn.addEventListener("click", () => {
+        showCardNames = !showCardNames; renderChapters();
+      });
       container.querySelector("#expandAllBtn").addEventListener("click", () => {
-        STATE.sets.forEach(s => openChapters.add(s.num)); renderChapters();
+        releasedSets.forEach(s => openChapters.add(s.num)); renderChapters();
       });
       container.querySelector("#collapseAllBtn").addEventListener("click", () => {
         openChapters.clear(); renderChapters();
@@ -1159,27 +1501,27 @@
         const [numStr, fin] = btn.dataset.copyFin.split("|");
         const s = STATE.sets.find(x => x.num === Number(numStr));
         if (!s) return;
-        if (fin === "NF") copyText(`Set ${s.num} — ${s.name} (Non-Foils, ${s.nfMiss.length} manq., FR NM) :\n${formatInkLines(s.nfMiss, s.baseMax, s.zeroInk)}`);
-        else if (fin === "Foil") copyText(`Set ${s.num} — ${s.name} (Foils, ${s.fMiss.length} manq., FR NM) :\n${formatInkLines(s.fMiss, s.baseMax, s.zeroInk)}`);
-        else copyText(`Set ${s.num} — ${s.name} (Secrètes, ${s.sMiss.length}/${s.secCount} manq., FR NM) :\n${compactRanges(s.sMiss)}`);
+        if (fin === "NF") copyText(`Chapitre ${s.num} — ${s.name} (Standards Non-Foil, ${s.nfMiss.length} manq., FR NM) :\n${formatInkLines(s.nfMiss, s.baseMax, s.zeroInk)}`);
+        else if (fin === "Foil") copyText(`Chapitre ${s.num} — ${s.name} (Brillantes Foil, ${s.fMiss.length} manq., FR NM) :\n${formatInkLines(s.fMiss, s.baseMax, s.zeroInk)}`);
+        else copyText(`Chapitre ${s.num} — ${s.name} (Secrètes, ${s.sMiss.length}/${s.secCount} manq., FR NM) :\n${compactRanges(s.sMiss)}`);
       }));
       bindChips(container);
     }
 
-    // Rendu Onglet 3 : Quêtes & séries Promo (Option B : catalogue mondial + badges de langue [EN] / [JP] / [ZH])
+    // Rendu Onglet 2 : Quêtes & Promos
     function renderPromos() {
       const container = document.getElementById("tabContent");
       const t = STATE.totals;
       const questsHtml = `
-        <h3 style="margin:2px 0 8px;font-size:.96rem;">Quêtes des Illumineurs (${STATE.quests.length} quêtes · ${t.qPoss}/${t.qTot})</h3>
-        <div class="prio-grid" style="margin-bottom:16px;">
+        <div class="section-divider" style="margin-top:2px;">🗺️ Coffrets Quêtes des Illumineurs (${t.qPoss} / ${t.qTot} possédées)</div>
+        <div class="prio-grid" style="margin-bottom:18px;">
           ${STATE.quests.map(q => `
             <div class="card">
               <div class="card-hdr">
                 <strong>${esc(q.code)} — ${esc(q.name)}</strong>
-                <span class="count-pill${q.missing.length===0?" ok":""}">${q.missing.length===0?"COMPLET":q.missing.length+" manq."}</span>
+                <span class="count-pill${q.missing.length===0?" ok":""}">${q.missing.length===0?"✓ COMPLET":q.missing.length+" manq."}</span>
               </div>
-              <div style="font-size:.78rem;color:var(--muted);">${q.poss} / ${q.total} possédées · ${esc(q.note)}</div>
+              <div style="font-size:.79rem;color:var(--muted);">${q.poss} / ${q.total} cartes possédées (${esc(q.note)})</div>
             </div>
           `).join("")}
         </div>
@@ -1198,19 +1540,29 @@
       }).filter(pr => pr.subTot > 0);
 
       const promosHtml = `
-        <h3 style="margin:4px 0 8px;font-size:.96rem;">${CATALOG.promos.length} Catégories Promotionnelles (${t.prPoss} / ${t.prTot} · ${t.prTot - t.prPoss} manquantes — dont ${t.prFrTot - t.prFrPoss} FR et ${t.prNonFrTot - t.prNonFrPoss} hors-FR)</h3>
-        <div class="filter-row" style="margin-bottom:8px;">
-          <button class="chip-filter${promoLangFilter==="all"?" active":""}" data-plf="all" type="button">Toutes (${t.prTot - t.prPoss} manq.)</button>
-          <button class="chip-filter${promoLangFilter==="fr"?" active":""}" data-plf="fr" type="button">Éditées en FR (${t.prFrTot - t.prFrPoss} manq.)</button>
-          <button class="chip-filter${promoLangFilter==="nonfr"?" active":""}" data-plf="nonfr" type="button">Exclusivités [EN / JP / ZH] (${t.prNonFrTot - t.prNonFrPoss} manq.)</button>
+        <div class="section-divider">✨ Séries Promotionnelles (${t.prTot - t.prPoss} manquantes sur ${t.prTot})</div>
+        <div class="control-panel">
+          <div class="filter-line">
+            <span class="filter-label">Langue</span>
+            <button class="chip-filter${promoLangFilter==="all"?" active":""}" data-plf="all" type="button">Toutes les promos (${t.prTot - t.prPoss} manq.)</button>
+            <button class="chip-filter${promoLangFilter==="fr"?" active":""}" data-plf="fr" type="button">🇫🇷 Éditées en Français (${t.prFrTot - t.prFrPoss} manq.)</button>
+            <button class="chip-filter${promoLangFilter==="nonfr"?" active":""}" data-plf="nonfr" type="button">🌍 Exclusivités [EN / JP / ZH] (${t.prNonFrTot - t.prNonFrPoss} manq.)</button>
+            <span class="spacer"></span>
+            <button class="chip-filter${showCardNames?" active":""}" id="togglePromoNamesBtn" type="button">
+              ${showCardNames ? "👁 Noms affichés" : "👁 Afficher les noms"}
+            </button>
+            <button class="btn-sm" id="expandPromosBtn" type="button">Tout déplier</button>
+            <button class="btn-sm" id="collapsePromosBtn" type="button">Tout replier</button>
+          </div>
+          <div style="font-size:.77rem;color:var(--muted);">
+            🇫🇷 <strong>Sans badge de langue</strong> : carte recherchée en <strong>Français (FR) uniquement</strong>. &nbsp;·&nbsp;
+            🌍 <strong>Badge <span class="code-inline">[EN]</span> / <span class="code-inline">[JP]</span> / <span class="code-inline">[ZH]</span></strong> : promo jamais éditée en français, recherchée dans sa langue d'origine.
+          </div>
         </div>
-        <p class="footnote" style="margin:0 0 10px;">
-          Les références sans badge de langue sont recherchées en <strong>Français (FR) uniquement</strong>. Les références portant un badge <span class="code-inline">[EN]</span>, <span class="code-inline">[JP]</span> ou <span class="code-inline">[ZH]</span> n'ont jamais été éditées en français (survolez une puce pour voir le nom exact de la carte).
-        </p>
         ${filteredPromos.map(pr => {
           const isOpen = openPromos.has(pr.code);
           const pct = pr.subTot ? Math.round((pr.subPoss / pr.subTot) * 100) : 0;
-          const finInfo = pr.nfTotal > 0 ? `NF ${pr.nfPoss}/${pr.nfTotal} · Foil ${pr.fPoss}/${pr.fTotal}` : `Foil ${pr.fPoss}/${pr.fTotal}`;
+          const finInfo = pr.nfTotal > 0 ? `Standard NF ${pr.nfPoss}/${pr.nfTotal} · Foil ${pr.fPoss}/${pr.fTotal}` : `Foil ${pr.fPoss}/${pr.fTotal}`;
           const langSplit = pr.frTotal > 0 && pr.nonFrTotal > 0 ? ` · ${pr.frTotal} FR + ${pr.nonFrTotal} hors-FR` : (pr.frTotal === 0 ? " · Exclusivité hors-FR" : " · 100 % FR");
           return `
             <article class="set-item${isOpen?" open":""}">
@@ -1220,8 +1572,8 @@
                   <div class="set-name">${esc(pr.name)}</div>
                   <div class="set-sub">${finInfo}${langSplit}${pr.note ? " · " + esc(pr.note) : ""}</div>
                 </div>
-                <span class="count-pill${pr.filteredMissing.length===0?" ok":""}">${pr.filteredMissing.length===0?"COMPLET":pr.filteredMissing.length+" manq."}</span>
-                <div class="mini-stat" style="min-width:86px;">
+                <span class="count-pill${pr.filteredMissing.length===0?" ok":" foil-pill"}">${pr.filteredMissing.length===0?"✓ COMPLET":pr.filteredMissing.length+" manq."}</span>
+                <div class="mini-stat" style="min-width:92px;">
                   <div class="lbl"><span>${pr.subPoss}/${pr.subTot}</span><span>${pct}%</span></div>
                   <div class="bar-bg"><div class="bar-fill${pct===100?" nf high":" foil"}" style="width:${pct}%"></div></div>
                 </div>
@@ -1229,22 +1581,24 @@
               </div>
               <div class="set-body">
                 ${pr.filteredMissing.length === 0
-                  ? `<div class="compact-text" style="color:var(--green);font-weight:700;">Aucune carte manquante dans ce filtre !</div>`
+                  ? `<div class="compact-text" style="color:var(--green);font-weight:700;">✓ Série complète dans ce filtre !</div>`
                   : `
                     <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
-                      <button class="btn-sm" type="button" data-copy-promo="${esc(pr.code)}">Copier la série ${esc(pr.code)}</button>
+                      <button class="btn-sm" type="button" data-copy-promo="${esc(pr.code)}">📋 Copier les manquantes (${esc(pr.code)})</button>
                     </div>
                     <div class="chips-wrap">
                       ${pr.filteredMissing.map((e, i) => cardChipHtml({
                         key: `PR|${e.ref}|${e.variant}`,
                         label: e.ref,
-                        finish: e.finish === "Unique" ? "" : e.finish,
+                        cardName: e.name || "",
+                        finish: e.finish === "Unique" ? "" : (e.variant === "foil" ? `✦ ${e.finish}` : e.finish),
                         langTag: e.lang && e.lang !== "FR" ? e.lang : "",
                         title: promoTitleStr(e),
                         cls: e.variant === "foil" ? "foil-chip" : "",
                         group: `Promo ${pr.code} — ${pr.name}`,
                         sortNum: (parseInt(e.ref, 10) || 0) * 10 + i,
-                        display: promoDisplayStr(e)
+                        display: e.name ? `${promoDisplayStr(e)} (${e.name})` : promoDisplayStr(e),
+                        showNameInline: showCardNames
                       })).join("")}
                     </div>
                   `
@@ -1259,6 +1613,16 @@
       container.querySelectorAll("[data-plf]").forEach(b => b.addEventListener("click", () => {
         promoLangFilter = b.dataset.plf; renderPromos();
       }));
+      const pNamesBtn = container.querySelector("#togglePromoNamesBtn");
+      if (pNamesBtn) pNamesBtn.addEventListener("click", () => {
+        showCardNames = !showCardNames; renderPromos();
+      });
+      container.querySelector("#expandPromosBtn").addEventListener("click", () => {
+        filteredPromos.forEach(p => openPromos.add(p.code)); renderPromos();
+      });
+      container.querySelector("#collapsePromosBtn").addEventListener("click", () => {
+        openPromos.clear(); renderPromos();
+      });
       container.querySelectorAll("[data-toggle-promo]").forEach(h => h.addEventListener("click", () => {
         const c = h.dataset.togglePromo;
         if (openPromos.has(c)) openPromos.delete(c); else openPromos.add(c);
@@ -1274,17 +1638,17 @@
       bindChips(container);
     }
 
-    // Rendu Onglet 4 : Synthèse Globale (ordre exact)
+    // Rendu Onglet 3 : Tableau récapitulatif
     function renderSummary() {
       const t = STATE.totals;
       const rows = STATE.sets.map(s => {
         const bCount = s.baseCount || s.baseMax;
-        const extraTag = s.num === 3 ? " (208 c. · 4a–4e)" : (s.num === 9 ? " (0–204 · 205 c.)" : (s.baseMax === 207 ? " (1–207)" : ""));
+        const extraTag = s.num === 3 ? " (208 cartes av. 4a–4e)" : (s.num === 9 ? " (205 cartes av. n°0)" : (s.baseMax === 207 ? " (207 cartes)" : ""));
         return `
         <tr class="${s.upcoming?"row-upcoming":""}">
-          <td><strong>Set ${s.num}</strong> — ${esc(s.name)}${extraTag}${s.upcoming?" (12/02/2027)":""}</td>
-          <td>${s.nfPoss}</td><td><strong>${s.nfMiss.length}</strong></td><td>${fmtPct(s.nfPoss, bCount)}</td>
-          <td>${s.fPoss}</td><td><strong>${s.fMiss.length}</strong></td><td>${fmtPct(s.fPoss, bCount)}</td>
+          <td><strong>Chapitre ${s.num}</strong> — ${esc(s.name)}${extraTag}${s.upcoming?" · Sortie 12/02/2027":""}</td>
+          <td>${s.nfPoss} / ${bCount}</td><td><strong>${s.nfMiss.length}</strong></td><td>${fmtPct(s.nfPoss, bCount)}</td>
+          <td>${s.fPoss} / ${bCount}</td><td><strong>${s.fMiss.length}</strong></td><td>${fmtPct(s.fPoss, bCount)}</td>
           <td>${s.sPoss} / ${s.secCount}</td><td><strong>${s.sMiss.length}</strong></td>
         </tr>
       `;
@@ -1303,27 +1667,27 @@
           <td><strong>Cartes Promotionnelles</strong> (${CATALOG.promos.length} séries · ${t.prFrTot} FR + ${t.prNonFrTot} hors-FR)</td>
           <td>${t.prNfP} / ${t.prNfT}</td><td><strong>${t.prNfT - t.prNfP}</strong></td><td>${fmtPct(t.prNfP, t.prNfT)}</td>
           <td>${t.prFP} / ${t.prFT}</td><td><strong>${t.prFT - t.prFP}</strong></td><td>${fmtPct(t.prFP, t.prFT)}</td>
-          <td>Tot. ${t.prPoss} / ${t.prTot}</td><td><strong>${t.prTot - t.prPoss}</strong></td>
+          <td>Total ${t.prPoss} / ${t.prTot}</td><td><strong>${t.prTot - t.prPoss}</strong></td>
         </tr>
       `;
 
       const totalsRows = `
         <tr class="row-total">
-          <td>TOTAL SETS PARUS (Sets 1–14)</td>
-          <td>${fmtInt(t.nfP14)}</td><td>${fmtInt(t.nfM14)}</td><td>${fmtPct(t.nfP14, t.base14)}</td>
-          <td>${fmtInt(t.fP14)}</td><td>${fmtInt(t.fM14)}</td><td>${fmtPct(t.fP14, t.base14)}</td>
+          <td>SOUS-TOTAL CHAPITRES PARUS (Chapitres 1 à 14)</td>
+          <td>${fmtInt(t.nfP14)} / ${fmtInt(t.base14)}</td><td>${fmtInt(t.nfM14)}</td><td>${fmtPct(t.nfP14, t.base14)}</td>
+          <td>${fmtInt(t.fP14)} / ${fmtInt(t.base14)}</td><td>${fmtInt(t.fM14)}</td><td>${fmtPct(t.fP14, t.base14)}</td>
           <td>${t.sP14} / ${t.sec14}</td><td>${fmtInt(t.sM14)}</td>
         </tr>
         <tr class="row-total">
-          <td>TOTAL TOUTES CARTES PARUES (${fmtInt(t.allPubPoss)} / ${fmtInt(t.allPubTot)} · ${fmtPct(t.allPubPoss, t.allPubTot)})</td>
-          <td>${fmtInt(t.allPubNfP)}</td><td>${fmtInt(t.allPubNfT - t.allPubNfP)}</td><td>${fmtPct(t.allPubNfP, t.allPubNfT)}</td>
-          <td>${fmtInt(t.allPubFP)}</td><td>${fmtInt(t.allPubFT - t.allPubFP)}</td><td>${fmtPct(t.allPubFP, t.allPubFT)}</td>
+          <td>TOTAL GÉNÉRAL PARU (${fmtInt(t.allPubPoss)} / ${fmtInt(t.allPubTot)} possédées · ${fmtInt(t.allPubMiss)} manquantes)</td>
+          <td>${fmtInt(t.allPubNfP)} / ${fmtInt(t.allPubNfT)}</td><td>${fmtInt(t.allPubNfT - t.allPubNfP)}</td><td>${fmtPct(t.allPubNfP, t.allPubNfT)}</td>
+          <td>${fmtInt(t.allPubFP)} / ${fmtInt(t.allPubFT)}</td><td>${fmtInt(t.allPubFT - t.allPubFP)}</td><td>${fmtPct(t.allPubFP, t.allPubFT)}</td>
           <td>${t.sP14} / ${t.sec14}</td><td>${fmtInt(t.sM14)}</td>
         </tr>
         <tr class="row-total">
-          <td>TOTAL AVEC SET 15 PRÉ-AJOUTÉ (Sets 1–15)</td>
-          <td>${fmtInt(t.nfP14)}</td><td>${fmtInt(t.nfM14 + t.upBase)}</td><td>${fmtPct(t.nfP14, t.base14 + t.upBase)}</td>
-          <td>${fmtInt(t.fP14)}</td><td>${fmtInt(t.fM14 + t.upBase)}</td><td>${fmtPct(t.fP14, t.base14 + t.upBase)}</td>
+          <td>PROJECTION AVEC CHAPITRE 15 (12/02/2027)</td>
+          <td>${fmtInt(t.nfP14)} / ${fmtInt(t.base14 + t.upBase)}</td><td>${fmtInt(t.nfM14 + t.upBase)}</td><td>${fmtPct(t.nfP14, t.base14 + t.upBase)}</td>
+          <td>${fmtInt(t.fP14)} / ${fmtInt(t.base14 + t.upBase)}</td><td>${fmtInt(t.fM14 + t.upBase)}</td><td>${fmtPct(t.fP14, t.base14 + t.upBase)}</td>
           <td>${t.sP14} / ${t.sec14 + t.upSec}</td><td>${fmtInt(t.sM14 + t.upSec)}</td>
         </tr>
       `;
@@ -1337,54 +1701,53 @@
           <table>
             <thead>
               <tr>
-                <th>Chapitre / Catégorie</th>
-                <th>NF Poss.</th><th>NF Manq.</th><th>% NF</th>
-                <th>Foils Poss.</th><th>Foils Manq.</th><th>% Foil</th>
-                <th>Secrètes Poss./Tot.</th><th>Sec. Manq.</th>
+                <th>Chapitre ou Catégorie</th>
+                <th>Standards Poss.</th><th>Standards Manq.</th><th>% Standard</th>
+                <th>✦ Foils Poss.</th><th>✦ Foils Manq.</th><th>% Foil</th>
+                <th>❖ Secrètes Poss.</th><th>❖ Secrètes Manq.</th>
               </tr>
             </thead>
             <tbody>${rows}${qRows}${prRow}${totalsRows}</tbody>
           </table>
         </div>
-        <p class="footnote">
-          <strong>Hors-grille (${STATE.overMax.length}) :</strong> cartes Foil numérotées au-delà de la grille standard des secrètes, non comptées dans les ${t.sec14} secrètes : ${esc(overStr)}.<br/>
-          <strong>Cas particuliers officiels intégrés :</strong> Set 3 inclut les 5 illustrations <em>Chiot dalmatien</em> (4a à 4e en NF &amp; Foil = 208 cartes de base) ; Set 9 inclut la carte secrète <em>0/204 Bruno Madrigal</em> (NF &amp; Foil = 205 cartes de base). Les 6 cartes <em>Illustrious</em> (/23) du Set 15 (Collector Boosters) sont suivies en note hors grille standard.<br/>
-          <strong>Stock &amp; langues :</strong> ${STATE.autoCorrectedEnStock.length
-            ? `${STATE.autoCorrectedEnStock.length} carte(s) du CSV actuel n'existant qu'en anglais (${esc(STATE.autoCorrectedEnStock.map(x => x.ref).join(", "))}) sont automatiquement comptabilisées en <strong>EN</strong> malgré l'étiquette <code>fr</code> par défaut de Lorcery.`
-            : `Inventaire langues 100 % conforme (${t.prNonFrPoss} promos exclusives enregistrées en <code>en</code>, toutes les cartes éditées en français enregistrées en <code>fr</code>).`}
-        </p>
+        <div class="card" style="margin-top:12px;font-size:.79rem;color:var(--muted);line-height:1.6;">
+          <div><strong>✦ Cartes spéciales hors-grille possédées (${STATE.overMax.length}) :</strong> cartes numérotées au-delà des secrètes standard (issues de coffrets Quêtes / produits spéciaux) : ${esc(overStr)}.</div>
+          <div><strong>✦ Cas particuliers officiels inclus :</strong> Chapitre 3 inclut les 5 illustrations <em>Chiot dalmatien</em> (<code>4a</code> à <code>4e</code> en Standard &amp; Foil, soit 208 cartes) · Chapitre 9 inclut la carte secrète <code>0/204</code> <em>Bruno Madrigal - Oncle inaperçu</em> (Améthyste, Standard &amp; Foil, soit 205 cartes) · Chapitre 13 inclut la base étendue <code>1–207</code>.</div>
+          <div><strong>✦ Conformité linguistique du stock :</strong> ${STATE.autoCorrectedEnStock.length
+            ? `${STATE.autoCorrectedEnStock.length} promo(s) exclusivement anglaises (${esc(STATE.autoCorrectedEnStock.map(x => x.ref).join(", "))}) sont comptabilisées en <strong>EN</strong>.`
+            : `Inventaire 100 % conforme (${t.prNonFrPoss} promos exclusives enregistrées en <code>en</code>, toutes les cartes éditées en français enregistrées en <code>fr</code>).`}</div>
+        </div>
       `;
     }
 
-    // Rendu Onglet 5 : Mettre à jour (Admin / Import CSV + Export autonome)
+    // Rendu Onglet 4 : Mise à jour CSV
     function renderAdmin() {
       const container = document.getElementById("tabContent");
       const diffHtml = lastDiff ? `
         <div class="diff-box">
-          <strong>Comparaison avec l'état précédent :</strong>
+          <strong>Comparaison avec l'inventaire précédent :</strong>
           <span style="color:var(--green);font-weight:700;">+${lastDiff.added.length} ajoutée(s)</span> ·
           <span style="color:#dc2626;font-weight:700;">-${lastDiff.removed.length} retirée(s)</span>
-          ${lastDiff.added.length ? `<div style="margin-top:6px;max-height:140px;overflow:auto;">${lastDiff.added.slice(0,40).map(x => `+ ${esc(x)}`).join("<br/>")}${lastDiff.added.length>40?`<br/>… et ${lastDiff.added.length-40} autres`:""}</div>` : ""}
+          ${lastDiff.added.length ? `<div style="margin-top:6px;max-height:150px;overflow:auto;">${lastDiff.added.slice(0,40).map(x => `+ ${esc(x)}`).join("<br/>")}${lastDiff.added.length>40?`<br/>… et ${lastDiff.added.length-40} autres`:""}</div>` : ""}
         </div>
       ` : "";
 
       container.innerHTML = `
         <div class="card">
-          <h3 style="margin:0 0 8px;">Mise à jour live de la wantlist</h3>
-          <p style="margin:0 0 12px;color:var(--muted);font-size:.84rem;">
-            Une fois hébergé sur GitHub Pages, Netlify ou Cloudflare Pages, ce site charge automatiquement
-            <span class="code-inline">lorcery_collection.csv</span> et <span class="code-inline">meta.json</span> au chargement.
-            Pour mettre à jour le lien public pour tous vos vendeurs, il suffit de remplacer <span class="code-inline">lorcery_collection.csv</span> dans le dépôt et de pousser la modification.
+          <h3 style="margin:0 0 8px;font-family:var(--font-display);">Tester ou préparer un nouvel export Lorcery</h3>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:.84rem;">
+            Ce site lit directement <span class="code-inline">lorcery_collection.csv</span> et <span class="code-inline">meta.json</span>.
+            Vous pouvez glisser un nouvel export CSV de l'application <strong>Lorcery</strong> ci-dessous pour prévisualiser instantanément vos nouvelles cartes acquises et vérifier le différentiel avant publication.
           </p>
           <div class="dropzone" id="dropzone">
-            <strong>Tester un nouvel export Lorcery (.csv) ici</strong>
-            <div style="font-size:.78rem;color:var(--muted);margin-top:4px;">Glissez-déposez un fichier CSV ou cliquez pour le sélectionner (calcul instantané en local, rien n'est envoyé sur un serveur tiers).</div>
+            <strong style="font-size:.95rem;">📂 Glissez votre fichier lorcery_collection.csv ici</strong>
+            <div style="font-size:.79rem;color:var(--muted);margin-top:5px;">ou cliquez pour parcourir vos fichiers (traitement 100 % local dans votre navigateur).</div>
             <input type="file" id="csvInput" accept=".csv,text/csv" style="display:none;" />
           </div>
           ${diffHtml}
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <button class="btn-primary" id="dlMetaBtn" type="button">Télécharger meta.json à jour</button>
-            <button class="btn-sm" id="dlHtmlBtn" type="button" style="padding:8px 14px;">Télécharger un index.html autonome</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+            <button class="btn-primary" id="dlMetaBtn" type="button">Télécharger meta.json mis à jour</button>
+            <button class="btn-sm" id="dlHtmlBtn" type="button" style="padding:8px 14px;">Télécharger une copie HTML autonome</button>
           </div>
         </div>
       `;
@@ -1427,19 +1790,19 @@
       reader.onload = () => {
         try {
           const parsed = parseCSV(String(reader.result));
-          if (!parsed.rows.length) { toast("CSV vide ou invalide."); return; }
+          if (!parsed.rows.length) { toast("Fichier CSV vide ou non reconnu."); return; }
           const prevKeys = STATE.rowKeys;
           const nextState = computeState(parsed.rows, parsed.physical);
           const added = [], removed = [];
           for (const r of parsed.rows) {
             const k = `${r.setNo}|${r.cardNo}|${r.variant}`;
-            if (!prevKeys.has(k)) added.push(`Set ${r.setNo} #${r.cardNo} (${r.variant==="normal"?"NF":"Foil"})${r.name?" — "+r.name:""}`);
+            if (!prevKeys.has(k)) added.push(`Chap. ${r.setNo} #${r.cardNo} (${r.variant==="normal"?"Non-Foil":"Foil"})${r.name?" — "+r.name:""}`);
           }
           for (const k of prevKeys) {
             if (!nextState.rowKeys.has(k)) removed.push(k);
           }
           lastDiff = { added, removed };
-          window.__CURRENT_ROWS_ARRAY__ = parsed.rows.map(r => [r.setNo, r.cardNo, r.variant === "foil" ? 1 : 0, r.count]);
+          window.__CURRENT_ROWS_ARRAY__ = parsed.rows.map(r => r.lang !== "fr" ? [r.setNo, r.cardNo, r.variant === "foil" ? 1 : 0, r.count, r.lang] : [r.setNo, r.cardNo, r.variant === "foil" ? 1 : 0, r.count]);
           const today = new Date();
           const isoDate = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
           META = {
@@ -1453,7 +1816,7 @@
           STATE = nextState;
           SOURCE_MODE = "custom";
           renderAll();
-          toast(`Import réussi : ${added.length} nouvelle(s) carte(s) !`);
+          toast(`Aperçu chargé : ${added.length} nouvelle(s) référence(s) !`);
         } catch (err) {
           toast("Erreur CSV : " + err.message);
         }
@@ -1461,19 +1824,19 @@
       reader.readAsText(file, "utf-8");
     }
 
-    // Recherche instantanée globale
+    // Recherche instantanée globale (par nom FR, numéro, chapitre+numéro, encre, série promo ou langue)
     function renderSearch(qRaw) {
       const box = document.getElementById("searchResultsBox");
       const clearBtn = document.getElementById("clearSearchBtn");
       const q = qRaw.trim().toLowerCase();
-      clearBtn.style.display = q ? "block" : "none";
+      clearBtn.style.display = q ? "grid" : "none";
       if (!q) { box.innerHTML = ""; return; }
 
+      const qNorm = normSearch(qRaw.trim());
       const hits = [];
-      // Pattern "s5 14", "set 5 14", "s3 4a", "s9 0"
-      const mSetNum = q.match(/^(?:set\s*|s)?(\d{1,2})\s+#?(\d{1,3}[a-z]?)$/);
+      const mSetNum = q.match(/^(?:chapitre\s*|chap\.?\s*|set\s*|s)?(\d{1,2})\s+#?(\d{1,3}[a-z]?)$/);
       const isCardTok = /^\d{1,3}[a-z]?$/.test(q);
-      const inkMatch = CATALOG.inks.find(i => i.name.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"").includes(q.normalize("NFD").replace(/\p{Diacritic}/gu,"")));
+      const inkMatch = CATALOG.inks.find(i => i.name !== "Base sup." && normSearch(i.name) === qNorm);
 
       const matchSetToken = (arr, tokStr) => {
         if (/^\d+$/.test(tokStr)) {
@@ -1483,77 +1846,129 @@
         return arr.filter(x => String(x).toLowerCase() === tokStr);
       };
 
+      const pushChapterHit = (s, t, fin) => {
+        const cName = getCardName(s.code, t);
+        const isFoil = fin === "Foil";
+        const isSec = fin === "SEC";
+        const finBadge = isSec ? "❖ Secrète" : (isFoil ? "✦ Foil" : "NF");
+        const finGroup = isSec ? "Secrètes" : (isFoil ? "Brillante Foil" : "Standard Non-Foil");
+        const disp = cName ? `#${t} ${isSec ? "Secrète" : (isFoil ? "Foil" : "Non-Foil")} (${cName})` : `#${t} ${isSec ? "Secrète" : (isFoil ? "Foil" : "Non-Foil")}`;
+        hits.push({
+          key: `S${s.num}|${t}|${fin}`,
+          label: `Chap. ${s.num} #${t}`,
+          cardName: cName,
+          finish: finBadge,
+          cls: isSec ? "sec-chip" : (isFoil ? "foil-chip" : ""),
+          group: `Chapitre ${s.num} — ${s.name} (${finGroup})`,
+          sortNum: tokenSortVal(t),
+          display: disp,
+          showNameInline: true
+        });
+      };
+
       if (mSetNum) {
         const sn = Number(mSetNum[1]), tokStr = mSetNum[2];
         const s = STATE.sets.find(x => x.num === sn);
         if (s) {
-          for (const t of matchSetToken(s.nfMiss, tokStr)) hits.push({ key:`S${s.num}|${t}|NF`, label:`Set ${s.num} #${t}`, finish:"NF", group:`Set ${s.num} — ${s.name} (Non-Foil)`, sortNum:tokenSortVal(t), display:`#${t} NF` });
-          for (const t of matchSetToken(s.fMiss, tokStr)) hits.push({ key:`S${s.num}|${t}|Foil`, label:`Set ${s.num} #${t}`, finish:"Foil", cls:"foil-chip", group:`Set ${s.num} — ${s.name} (Foil)`, sortNum:tokenSortVal(t), display:`#${t} Foil` });
-          for (const t of matchSetToken(s.sMiss, tokStr)) hits.push({ key:`S${s.num}|${t}|SEC`, label:`Set ${s.num} #${t}`, finish:"Sec", cls:"sec-chip", group:`Set ${s.num} — ${s.name} (Secrètes)`, sortNum:tokenSortVal(t), display:`#${t} Secrète` });
+          for (const t of matchSetToken(s.nfMiss, tokStr)) pushChapterHit(s, t, "NF");
+          for (const t of matchSetToken(s.fMiss, tokStr)) pushChapterHit(s, t, "Foil");
+          for (const t of matchSetToken(s.sMiss, tokStr)) pushChapterHit(s, t, "SEC");
         }
       } else if (isCardTok) {
         for (const s of STATE.sets) {
           if (s.upcoming) continue;
-          for (const t of matchSetToken(s.nfMiss, q)) hits.push({ key:`S${s.num}|${t}|NF`, label:`Set ${s.num} #${t}`, finish:"NF", group:`Set ${s.num} — ${s.name} (Non-Foil)`, sortNum:tokenSortVal(t), display:`#${t} NF` });
-          for (const t of matchSetToken(s.fMiss, q)) hits.push({ key:`S${s.num}|${t}|Foil`, label:`Set ${s.num} #${t}`, finish:"Foil", cls:"foil-chip", group:`Set ${s.num} — ${s.name} (Foil)`, sortNum:tokenSortVal(t), display:`#${t} Foil` });
-          for (const t of matchSetToken(s.sMiss, q)) hits.push({ key:`S${s.num}|${t}|SEC`, label:`Set ${s.num} #${t}`, finish:"Sec", cls:"sec-chip", group:`Set ${s.num} — ${s.name} (Secrètes)`, sortNum:tokenSortVal(t), display:`#${t} Secrète` });
+          for (const t of matchSetToken(s.nfMiss, q)) pushChapterHit(s, t, "NF");
+          for (const t of matchSetToken(s.fMiss, q)) pushChapterHit(s, t, "Foil");
+          for (const t of matchSetToken(s.sMiss, q)) pushChapterHit(s, t, "SEC");
         }
         for (const pr of STATE.promos) {
           for (const e of pr.missing) {
             if (e.ref.toLowerCase().startsWith(q + "/") || e.ref.toLowerCase().startsWith(q + "a/") || e.ref.toLowerCase().startsWith(q + "b/")) {
-              hits.push({ key:`PR|${e.ref}|${e.variant}`, label:e.ref, finish:e.finish==="Unique"?"":e.finish, langTag:e.lang&&e.lang!=="FR"?e.lang:"", title:promoTitleStr(e), cls:e.variant==="foil"?"foil-chip":"", group:`Promo ${pr.code} — ${pr.name}`, sortNum:parseInt(e.ref,10)||0, display:promoDisplayStr(e) });
+              hits.push({
+                key: `PR|${e.ref}|${e.variant}`,
+                label: e.ref,
+                cardName: e.name || "",
+                finish: e.finish === "Unique" ? "" : (e.variant === "foil" ? `✦ ${e.finish}` : e.finish),
+                langTag: e.lang && e.lang !== "FR" ? e.lang : "",
+                title: promoTitleStr(e),
+                cls: e.variant === "foil" ? "foil-chip" : "",
+                group: `Promo ${pr.code} — ${pr.name}`,
+                sortNum: parseInt(e.ref, 10) || 0,
+                display: e.name ? `${promoDisplayStr(e)} (${e.name})` : promoDisplayStr(e),
+                showNameInline: true
+              });
             }
           }
         }
       } else {
-        // Search promos & sets by code, card name, or language tag ([en], jp, zh, bruno, dalmatien...)
-        const qClean = q.replace(/^\[|\]$/g, "");
-        if (qClean.includes("bruno")) {
-          const s9 = STATE.sets.find(x => x.num === 9);
-          if (s9) {
-            if (s9.nfMiss.includes(0)) hits.push({ key:`S9|0|NF`, label:`Set 9 #0 (Bruno)`, finish:"NF", group:`Set 9 — ${s9.name} (Non-Foil)`, sortNum:0, display:`#0 NF` });
-            if (s9.fMiss.includes(0)) hits.push({ key:`S9|0|Foil`, label:`Set 9 #0 (Bruno)`, finish:"Foil", cls:"foil-chip", group:`Set 9 — ${s9.name} (Foil)`, sortNum:0, display:`#0 Foil` });
+        const qClean = qNorm.replace(/^\[|\]$/g, "");
+        // 1. Recherche dans les noms FR des chapitres 1–14
+        if (qClean.length >= 2 && !inkMatch) {
+          for (const s of STATE.sets) {
+            if (s.upcoming) continue;
+            const setHit = normSearch(s.name).includes(qClean);
+            const map = CARD_NAMES[s.code] || {};
+            if (setHit || Object.keys(map).length) {
+              for (const t of s.nfMiss) {
+                const nm = getCardName(s.code, t);
+                if (setHit || (nm && normSearch(nm).includes(qClean))) pushChapterHit(s, t, "NF");
+              }
+              for (const t of s.fMiss) {
+                const nm = getCardName(s.code, t);
+                if (setHit || (nm && normSearch(nm).includes(qClean))) pushChapterHit(s, t, "Foil");
+              }
+              for (const t of s.sMiss) {
+                const nm = getCardName(s.code, t);
+                if (setHit || (nm && normSearch(nm).includes(qClean))) pushChapterHit(s, t, "SEC");
+              }
+            }
+            if (hits.length >= 160) break;
           }
         }
-        if (qClean.includes("dalmat")) {
-          const s3 = STATE.sets.find(x => x.num === 3);
-          if (s3) {
-            for (const t of s3.nfMiss.filter(x => typeof x === "string")) hits.push({ key:`S3|${t}|NF`, label:`Set 3 #${t}`, finish:"NF", group:`Set 3 — ${s3.name} (Non-Foil)`, sortNum:tokenSortVal(t), display:`#${t} NF` });
-            for (const t of s3.fMiss.filter(x => typeof x === "string")) hits.push({ key:`S3|${t}|Foil`, label:`Set 3 #${t}`, finish:"Foil", cls:"foil-chip", group:`Set 3 — ${s3.name} (Foil)`, sortNum:tokenSortVal(t), display:`#${t} Foil` });
-          }
-        }
+        // 2. Recherche dans les séries Promos
         for (const pr of STATE.promos) {
-          const catHit = pr.code.toLowerCase() === qClean || pr.name.toLowerCase().includes(qClean);
+          const catHit = normSearch(pr.code) === qClean || normSearch(pr.name).includes(qClean);
           for (const e of pr.missing) {
-            const nameHit = (e.name || "").toLowerCase().includes(qClean);
-            const langHit = (e.lang || "FR").toLowerCase() === qClean;
-            if (catHit || e.ref.toLowerCase().includes(qClean) || nameHit || langHit) {
-              hits.push({ key:`PR|${e.ref}|${e.variant}`, label:e.ref, finish:e.finish==="Unique"?"":e.finish, langTag:e.lang&&e.lang!=="FR"?e.lang:"", title:promoTitleStr(e), cls:e.variant==="foil"?"foil-chip":"", group:`Promo ${pr.code} — ${pr.name}`, sortNum:parseInt(e.ref,10)||0, display:promoDisplayStr(e) });
+            const nameHit = normSearch(e.name || "").includes(qClean);
+            const langHit = normSearch(e.lang || "FR") === qClean;
+            if (catHit || normSearch(e.ref).includes(qClean) || nameHit || langHit) {
+              hits.push({
+                key: `PR|${e.ref}|${e.variant}`,
+                label: e.ref,
+                cardName: e.name || "",
+                finish: e.finish === "Unique" ? "" : (e.variant === "foil" ? `✦ ${e.finish}` : e.finish),
+                langTag: e.lang && e.lang !== "FR" ? e.lang : "",
+                title: promoTitleStr(e),
+                cls: e.variant === "foil" ? "foil-chip" : "",
+                group: `Promo ${pr.code} — ${pr.name}`,
+                sortNum: parseInt(e.ref, 10) || 0,
+                display: e.name ? `${promoDisplayStr(e)} (${e.name})` : promoDisplayStr(e),
+                showNameInline: true
+              });
             }
           }
         }
-        if (inkMatch && hits.length < 150) {
+        // 3. Recherche exacte d'une couleur d'encre
+        if (inkMatch) {
           for (const s of STATE.sets.filter(x => !x.upcoming)) {
             for (const n of s.nfMiss) {
               const bn = tokenBaseNum(n);
               const inInk = bn === 0 ? (s.zeroInk === inkMatch.name) : (bn >= inkMatch.min && bn <= inkMatch.max);
-              if (inInk) {
-                hits.push({ key:`S${s.num}|${n}|NF`, label:`Set ${s.num} #${n}`, finish:"NF", group:`Set ${s.num} — ${s.name} (Non-Foil)`, sortNum:tokenSortVal(n), display:`#${n} NF` });
-              }
+              if (inInk) pushChapterHit(s, n, "NF");
             }
           }
         }
       }
 
-      const limited = hits.slice(0, 80);
+      const limited = hits.slice(0, 90);
       box.innerHTML = `
         <div class="search-results">
           <div class="sr-title">
-            <span>Résultats de recherche pour « ${esc(qRaw)} » (${hits.length}${hits.length>80?" — 80 affichés":""})</span>
-            <button class="btn-sm" type="button" id="closeSrBtn">Fermer</button>
+            <span>🔎 Résultats parmi mes cartes manquantes pour « ${esc(qRaw)} » (${hits.length}${hits.length>90?" — 90 premiers affichés":""})</span>
+            <button class="btn-sm" type="button" id="closeSrBtn">Fermer ✕</button>
           </div>
           ${limited.length === 0
-            ? `<div style="font-size:.82rem;color:var(--green);font-weight:600;">Aucune carte manquante trouvée (déjà possédée ou recherche invalide).</div>`
+            ? `<div style="font-size:.84rem;color:var(--green);font-weight:700;">✓ Aucune carte manquante ne correspond (carte déjà dans ma collection ou terme introuvable).</div>`
             : `<div class="chips-wrap">${limited.map(h => cardChipHtml(h)).join("")}</div>`
           }
         </div>
@@ -1564,14 +1979,14 @@
       bindChips(box);
     }
 
-    // Panier vendeur
+    // Panier de sélection
     function updateCartUI() {
       const n = cart.size;
       document.getElementById("fabCount").textContent = n;
       document.getElementById("cartSub").textContent = `${n} carte${n>1?"s":""} sélectionnée${n>1?"s":""}`;
       const wrap = document.getElementById("cartItems");
       if (!n) {
-        wrap.innerHTML = `<div style="font-size:.82rem;color:var(--muted);text-align:center;padding:24px 0;">Cliquez sur des numéros de cartes manquantes pour construire votre proposition.</div>`;
+        wrap.innerHTML = `<div style="font-size:.83rem;color:var(--muted);text-align:center;padding:28px 10px;">Cliquez sur n'importe quelle puce de carte manquante pour préparer votre liste d'échange ou de vente.</div>`;
         return;
       }
       const groups = new Map();
@@ -1587,7 +2002,7 @@
             ${items.map(it => `
               <div class="cart-item">
                 <span>${esc(it.display || it.label)}</span>
-                <button class="cart-remove" type="button" data-rm="${esc(it.key)}" title="Retirer">✕</button>
+                <button class="cart-remove" type="button" data-rm="${esc(it.key)}" title="Retirer de la sélection">✕</button>
               </div>
             `).join("")}
           </div>
@@ -1612,18 +2027,18 @@
         groups.get(item.group).push(item);
       }
       const hasNonFr = [...cart.values()].some(it => it.langTag);
-      const langHeader = hasNonFr ? "FR (et exclusivités [EN/JP/ZH] signalées)" : "FR";
+      const langHeader = hasNonFr ? "FR (+ promos exclusives [EN/JP/ZH] indiquées)" : "FR, Near Mint";
       const lines = [
-        `Bonjour, voici les ${cart.size} carte${cart.size>1?"s":""} Disney Lorcana (${langHeader}) disponibles de ta wantlist (${META.exportLabel || "Export"}) :`
+        `Bonjour, j'ai ${cart.size} carte${cart.size>1?"s":""} Disney Lorcana (${langHeader}) de ta liste de manquantes :`
       ];
-      if (seller) lines.push(`Vendeur : ${seller}`);
+      if (seller) lines.push(`Contact / Pseudo : ${seller}`);
       lines.push("");
       for (const [g, items] of groups.entries()) {
         items.sort((a, b) => (a.sortNum || 0) - (b.sortNum || 0));
         lines.push(`• ${g} : ${items.map(it => it.display || it.label).join(", ")}`);
       }
-      if (offer) { lines.push(""); lines.push(`Prix proposé : ${offer}`); }
-      if (note) { lines.push(`Remarques : ${note}`); }
+      if (offer) { lines.push(""); lines.push(`Proposition : ${offer}`); }
+      if (note) { lines.push(`Précisions : ${note}`); }
       return lines.join("\n");
     }
 
@@ -1642,47 +2057,62 @@
       if (q.trim()) renderSearch(q);
     }
 
-    // Chargement live au démarrage (CSV + meta.json + promos_catalog.json, sinon fallback intégré)
     async function init() {
-      // Thème
+      // Thème Parchemin Clair / Nuit d'Encre
       const savedTheme = localStorage.getItem("lorcana_theme");
+      const applyThemeLabel = isDark => {
+        document.getElementById("themeBtn").textContent = isDark ? "☀️ Parchemin Clair" : "🌙 Nuit d'Encre";
+      };
       if (savedTheme === "dark") {
         document.documentElement.setAttribute("data-theme", "dark");
-        document.getElementById("themeBtn").textContent = "☀️ Clair";
+        applyThemeLabel(true);
       }
       document.getElementById("themeBtn").addEventListener("click", () => {
         const isDark = document.documentElement.getAttribute("data-theme") === "dark";
         if (isDark) {
           document.documentElement.removeAttribute("data-theme");
           localStorage.setItem("lorcana_theme", "light");
-          document.getElementById("themeBtn").textContent = "🌙 Sombre";
+          applyThemeLabel(false);
         } else {
           document.documentElement.setAttribute("data-theme", "dark");
           localStorage.setItem("lorcana_theme", "dark");
-          document.getElementById("themeBtn").textContent = "☀️ Clair";
+          applyThemeLabel(true);
         }
       });
 
-      // Tabs
+      // Bandeau d'aide masquable
+      const guideEl = document.getElementById("modeGuide");
+      if (localStorage.getItem("lorcana_hide_guide") === "1") {
+        guideEl.style.display = "none";
+      }
+      document.getElementById("hideGuideBtn").addEventListener("click", () => {
+        guideEl.style.display = "none";
+        localStorage.setItem("lorcana_hide_guide", "1");
+      });
+      document.getElementById("toggleGuideBtn").addEventListener("click", () => {
+        const hidden = guideEl.style.display === "none";
+        guideEl.style.display = hidden ? "flex" : "none";
+        localStorage.setItem("lorcana_hide_guide", hidden ? "0" : "1");
+      });
+
+      // Navigation onglets
       document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
-        activeTab = btn.dataset.tab;
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-        renderActiveTab();
+        switchTab(btn.dataset.tab);
       }));
 
-      // Search
+      // Recherche
       const si = document.getElementById("searchInput");
       si.addEventListener("input", () => renderSearch(si.value));
       document.getElementById("clearSearchBtn").addEventListener("click", () => { si.value = ""; renderSearch(""); si.focus(); });
 
-      // Cart drawer
+      // Panier
       const bd = document.getElementById("cartBackdrop");
       document.getElementById("openCartBtn").addEventListener("click", () => bd.classList.add("open"));
       document.getElementById("closeCartBtn").addEventListener("click", () => bd.classList.remove("open"));
       bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); });
       document.getElementById("copyCartBtn").addEventListener("click", () => {
-        if (!cart.size) { toast("Sélectionnez d'abord au moins une carte."); return; }
-        copyText(buildCartText(), "Proposition vendeur copiée !");
+        if (!cart.size) { toast("Cliquez d'abord sur au moins une carte manquante."); return; }
+        copyText(buildCartText(), "Message copié dans le presse-papiers !");
       });
       document.getElementById("clearCartBtn").addEventListener("click", () => {
         cart.clear(); saveCart();
@@ -1691,28 +2121,32 @@
       });
 
       const ts = Date.now();
-      // 1. Catalogue optionnel
+      // Chargement parallèle du catalogue, des noms officiels FR, des métadonnées et du CSV
+      const [catRes, namesRes, metaRes, csvRes] = await Promise.allSettled([
+        fetch(`./promos_catalog.json?t=${ts}`, { cache: "no-store" }),
+        fetch(`./cards_names_fr.json?t=${ts}`, { cache: "no-store" }),
+        fetch(`./meta.json?t=${ts}`, { cache: "no-store" }),
+        fetch(`./lorcery_collection.csv?t=${ts}`, { cache: "no-store" })
+      ]);
+
       try {
-        const catRes = await fetch(`./promos_catalog.json?t=${ts}`, { cache: "no-store" });
-        if (catRes.ok) CATALOG = await catRes.json();
+        if (catRes.status === "fulfilled" && catRes.value.ok) CATALOG = await catRes.value.json();
+      } catch (_) {}
+      try {
+        if (namesRes.status === "fulfilled" && namesRes.value.ok) CARD_NAMES = await namesRes.value.json();
+      } catch (_) {}
+      try {
+        if (metaRes.status === "fulfilled" && metaRes.value.ok) META = { ...DEFAULT_META, ...(await metaRes.value.json()) };
       } catch (_) {}
 
-      // 2. Meta optionnelle
       try {
-        const metaRes = await fetch(`./meta.json?t=${ts}`, { cache: "no-store" });
-        if (metaRes.ok) META = { ...DEFAULT_META, ...(await metaRes.json()) };
-      } catch (_) {}
-
-      // 3. CSV live (prioritaire)
-      try {
-        const csvRes = await fetch(`./lorcery_collection.csv?t=${ts}`, { cache: "no-store" });
-        if (csvRes.ok) {
-          const parsed = parseCSV(await csvRes.text());
+        if (csvRes.status === "fulfilled" && csvRes.value.ok) {
+          const parsed = parseCSV(await csvRes.value.text());
           if (parsed.rows.length > 0) {
             STATE = computeState(parsed.rows, parsed.physical);
             SOURCE_MODE = "live";
-            window.__CURRENT_ROWS_ARRAY__ = parsed.rows.map(r => [r.setNo, r.cardNo, r.variant === "foil" ? 1 : 0, r.count]);
-            const lm = csvRes.headers.get("Last-Modified");
+            window.__CURRENT_ROWS_ARRAY__ = parsed.rows.map(r => r.lang !== "fr" ? [r.setNo, r.cardNo, r.variant === "foil" ? 1 : 0, r.count, r.lang] : [r.setNo, r.cardNo, r.variant === "foil" ? 1 : 0, r.count]);
+            const lm = csvRes.value.headers.get("Last-Modified");
             if (lm && !META.updatedAt) {
               const d = new Date(lm);
               if (!isNaN(d)) META.updatedAt = d.toISOString().slice(0, 10);
@@ -1723,8 +2157,11 @@
         }
       } catch (_) {}
 
-      // 4. Fallback intégré (mode aperçu local file://)
-      const fbRows = FALLBACK_ROWS.map(a => { const lg = a[4] || "fr"; return { setNo: a[0], cardNo: a[1], variant: a[2] ? "foil" : "normal", count: a[3] || 1, lang: lg, hasFr: lg === "fr", langs: [lg], name: "" }; });
+      // Fallback intégré (mode hors-ligne file://)
+      const fbRows = FALLBACK_ROWS.map(a => {
+        const lg = a[4] || "fr";
+        return { setNo: a[0], cardNo: a[1], variant: a[2] ? "foil" : "normal", count: a[3] || 1, lang: lg, hasFr: lg === "fr", langs: [lg], name: "" };
+      });
       const fbPhys = fbRows.reduce((acc, r) => acc + r.count, 0);
       STATE = computeState(fbRows, fbPhys);
       SOURCE_MODE = "local";
