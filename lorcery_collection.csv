@@ -1,4 +1,18 @@
 Set Number,Card Number,Variant,Count,Language,Name
+002,6/CC2,foil,1,en,Beast - Tragic Hero
+002,5/CC2,foil,1,en,Gaston - Intellectual Powerhouse
+009,4/CC2,foil,1,en,Lumiere - Fiery Friend
+002,3/CC2,foil,1,en,Belle - Hidden Archer
+004,2/CC2,foil,1,en,Mrs. Potts - Enchanted Teapot
+009,1/CC2,foil,1,en,Be Our Guest
+012,15/D23,foil,1,en,Mr. Incredible - Taking Out the Trash
+010,14/D23,foil,1,en,Judy Hopps - Uncovering Clues
+014,13/D23,foil,1,en,Héctor Rivera - Gone to Pieces
+013,12/D23,foil,1,en,Mushu - Stealthy Dragon
+011,11/D23,foil,1,en,Pocahontas - Following the Wind
+011,10/D23,foil,1,en,Angel - Siren Singer
+001,36/P2,foil,1,en,Mickey Mouse - True Friend
+001,10/C1,normal,1,en,A Whole New World
 001,71,foil,1,fr,Cheshire Cat - Not All There
 001,83,foil,1,fr,Jumba Jookiba - Renegade Scientist
 001,117,foil,1,fr,Moana - Chosen by the Ocean
@@ -39,7 +53,6 @@ Set Number,Card Number,Variant,Count,Language,Name
 007,69,foil,1,fr,Elsa - Ice Maker
 011,16,foil,1,fr,Timon - Snowball Swiper
 012,137,foil,1,fr,Robin Hood - Desert Wanderer
-001,10/C1,normal,1,fr,A Whole New World
 004,219,foil,1,fr,Ariel's Grotto - A Secret Place
 004,119,foil,1,fr,Noi - Acrobatic Baby
 004,10,foil,1,fr,Gaston - Despicable Dealer
@@ -71,12 +84,6 @@ Set Number,Card Number,Variant,Count,Language,Name
 001,89,foil,1,fr,Mickey Mouse - Steamboat Pilot
 001,196,foil,1,fr,Break
 001,14,foil,1,fr,Moana - Of Motunui
-002,6/CC2,foil,1,fr,Beast - Tragic Hero
-002,5/CC2,foil,1,fr,Gaston - Intellectual Powerhouse
-009,4/CC2,foil,1,fr,Lumiere - Fiery Friend
-002,3/CC2,foil,1,fr,Belle - Hidden Archer
-004,2/CC2,foil,1,fr,Mrs. Potts - Enchanted Teapot
-009,1/CC2,foil,1,fr,Be Our Guest
 014,101,foil,1,fr,Leaning Tower of Cheese-a
 014,213,foil,1,fr,Baymax - Lab Assistant
 014,211,foil,1,fr,Go Go Tomago - Extreme Tester
@@ -1608,12 +1615,6 @@ Q1,1,normal,1,fr,Anna - Ensnared Sister
 013,28,foil,1,fr,Woody & Buzz Lightyear - Best Buddies
 013,61,foil,1,fr,Christopher Robin - Hunny Sage
 013,61,normal,1,fr,Christopher Robin - Hunny Sage
-012,15/D23,foil,1,fr,Mr. Incredible - Taking Out the Trash
-010,14/D23,foil,1,fr,Judy Hopps - Uncovering Clues
-014,13/D23,foil,1,fr,Héctor Rivera - Gone to Pieces
-013,12/D23,foil,1,fr,Mushu - Stealthy Dragon
-011,11/D23,foil,1,fr,Pocahontas - Following the Wind
-011,10/D23,foil,1,fr,Angel - Siren Singer
 011,152,normal,1,fr,Scrooge McDuck - Reformed Ebenezer
 006,86,foil,1,fr,Hercules - Baby Demigod
 006,53,foil,1,fr,Genie - Wish Fulfilled
@@ -2056,7 +2057,6 @@ Q1,1,normal,1,fr,Anna - Ensnared Sister
 013,169,foil,1,fr,Startle
 013,23,foil,1,fr,Kanga - Hunny Bard
 013,8,foil,1,fr,Priya Mangal - Serious Music Lover
-001,36/P2,foil,1,fr,Mickey Mouse - True Friend
 013,11/P4,foil,1,fr,Randall Boggs - Scary Smart
 013,10/P4,foil,1,fr,Meilin Lee - Lead Vocalist
 013,14/P4,foil,1,fr,If I Didn't Have You
