@@ -42,6 +42,8 @@ Application web statique **sans build, sans serveur backend et sans clé API**, 
 4. `git add lorcery_collection.csv meta.json && git commit -m "Update Export #X" && git push`
    → Le site public se met à jour en ~1 minute, sans jamais rebuilder ni retoucher `index.html`.
 
+> Pour automatiser ce flux (GitHub Actions + Google Drive, Google Apps Script, ou mise à jour locale), voir [MISE_A_JOUR_AUTO.md](./MISE_A_JOUR_AUTO.md).
+
 *(Astuce : si le site est ouvert localement en double-cliquant sur `index.html` sans serveur web, il bascule automatiquement sur l'aperçu intégré Export #26. L'onglet **Mettre à jour** permet aussi de tester un nouveau CSV par glisser-déposer, de voir le diff exact et de télécharger `meta.json`.)*
 
 ## Règles de comptage intégrées
