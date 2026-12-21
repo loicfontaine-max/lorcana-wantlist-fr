@@ -128,6 +128,9 @@ Sans automatisation cloud, la mise à jour manuelle depuis ce dossier prend quel
 
 - **Doublon de numéro d'export** : si deux fichiers portent le même numéro (ex. `lorcery_collection (18).csv`), toujours départager par `modifiedTime` décroissant.
 - **Encodage** : conserver l'UTF-8 sans modifier les noms de colonnes (`Set Number,Card Number,Variant,Count,Language,Name`).
+- **Gestion des langues (`Language` dans Lorcery)** :
+  - Pour toutes les cartes éditées en français (Sets 1–15, Quêtes `Q1–Q3` et les 169 promos FR), garder `Language = fr` dans Lorcery (une carte de chapitre saisie en `en` ne validera pas une carte FR manquante).
+  - Pour les **promos exclusives hors-FR (`[EN]`, `[JP]`, `[ZH]`)**, tu peux désormais saisir leur vraie langue (`en`, `ja`, `zh`) dans Lorcery lors des prochains ajouts : le site accepte aussi bien `en`/`ja`/`zh` que `fr` (utilisé par défaut par Lorcery sur les 14 promos EN du stock existant, que le site corrige automatiquement en **EN**).
 - **Sécurité** : ne jamais committer de fichier `.json` de compte de service ni de token GitHub dans le dépôt public. Tout doit passer par **GitHub Secrets** ou les **Propriétés du script** Apps Script.
 - **Vérification après déploiement** : contrôler que le site et les données répondent bien en HTTP 200 :
   - `https://loicfontaine-max.github.io/lorcana-wantlist-fr/`

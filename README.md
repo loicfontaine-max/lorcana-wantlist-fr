@@ -7,7 +7,7 @@ Application web statique **sans build, sans serveur backend et sans clé API**, 
 - `index.html` — Application complète (HTML/CSS/JS natifs, mobile-first, mode sombre, recherche instantanée, panier de proposition vendeur).
 - `lorcery_collection.csv` — Export Lorcery brut (lu **dynamiquement en live** au chargement de la page via `fetch('./lorcery_collection.csv')`).
 - `meta.json` — Métadonnées affichées dans l'en-tête (`exportLabel`, `updatedAt`, `deltaLabel`, `language`, `condition`).
-- `promos_catalog.json` — Référentiel des 15 chapitres (Sets 1 à 15), des 3 quêtes (`Q1–Q3`) et des 14 séries promotionnelles (avec variantes vérifiées NF / Foil).
+- `promos_catalog.json` — Référentiel complet vérifié : 15 chapitres (Sets 1 à 15, incluant `4a–4e` sur Set 3 et `0/204` Bruno sur Set 9), 3 quêtes (`Q1–Q3`) et **18 séries promotionnelles** (`338` références vérifiées : `169` éditées en FR + `169` exclusivités internationales badgées `[EN]`, `[JP]`, `[ZH]`).
 - `.nojekyll` — Désactive le traitement Jekyll sur GitHub Pages pour servir tous les fichiers tels quels.
 
 ## Déploiement rapide (pour Antigravity / Codex / manuel)
@@ -46,14 +46,18 @@ Application web statique **sans build, sans serveur backend et sans clé API**, 
 
 *(Astuce : si le site est ouvert localement en double-cliquant sur `index.html` sans serveur web, il bascule automatiquement sur l'aperçu intégré Export #26. L'onglet **Mettre à jour** permet aussi de tester un nouveau CSV par glisser-déposer, de voir le diff exact et de télécharger `meta.json`.)*
 
-## Règles de comptage intégrées
+## Règles de comptage & de langue intégrées
 
-- **Sets 1–14** : Base `1–204` (`1–207` sur **Set 13 — Invasion Épineuse**).
-- **Set 3 `#4`** : couvert automatiquement par les variantes `4d` / `4e`.
-- **Cartes hors-grille** : les 13 cartes Foil numérotées au-delà de `222 / 242 / 245` sont isolées en note de bas de tableau (non mélangées aux `360` secrètes standard).
+- **Sets 1–14 (2 864 cartes de base + 360 secrètes)** : Base `1–204` standard, avec 3 cas particuliers officiels intégrés :
+  - **Set 3 (*Les Terres d'Encres*)** : `208` cartes de base (les 5 illustrations *Chiot dalmatien* `4a, 4b, 4c, 4d, 4e` suivies individuellement en NF et Foil).
+  - **Set 9 (*Fabuleux*)** : `205` cartes de base (`0–204`, incluant la carte secrète `0/204` *Bruno Madrigal - Oncle inaperçu* rattachée à l'encre Améthyste en NF et Foil).
+  - **Set 13 (*Invasion Épineuse !*)** : `207` cartes de base (`1–207`).
+- **Cartes hors-grille** : les 13 cartes Foil numérotées au-delà de `222 / 242 / 245` (toutes possédées) sont isolées en note de bas de tableau (non mélangées aux `360` secrètes standard).
 - **Set 15 (*Entrez en Encresombre*, sortie FR 12/02/2027)** : pré-ajouté automatiquement tant qu'il est absent du CSV, puis basculé en suivi réel dès qu'une carte `015` apparaît.
 - **Quêtes `Q1`, `Q2`, `Q3`** : `104 / 104` complètes (`Q3` numérotée `0–37`).
-- **Promos (14 séries · 298 variantes vérifiées)** : finitions **NF** et **Foil** séparées sur `C1` (`3, 4, 8, 9, 10`) et numéros distincts (`24A/24B P2`, `32/33 P2`, `4/5 P3`, `15/16 P4`, `6/7 RPH`, `1/5 C2`).
+- **Promos (18 séries · 338 références vérifiées : 169 FR + 169 hors-FR)** :
+  - Finitions **NF** et **Foil** vérifiées carte par carte (incluant `1/P1` & `11–13/P1` NF, `15–17/P2` · `24A/P2` · `32/P2` · `38/P2` NF, les promos de participation Set Championship `4/P3` · `23/P3` · `33/P3` · `53/P3` · `61/P3` NF, `7/P4` · `15/P4` NF, `6/RPH` NF, doubles finitions `C1`, `C2`, `C3`, ainsi que `1/PD2`, `P5`, `RAV`, `20–23/PD1`, `9–23/DIS`).
+  - **Badges de langue (`[EN]`, `[JP]`, `[ZH]`) & stock Lorcery** : les cartes de chapitres et promos éditées en français exigent `Language = fr`. Pour les promos qui **n'existent pas en français** (exclusivités EN/JP/ZH), le moteur accepte aussi bien `Language = fr` (étiquette mise par défaut par l'app Lorcery sur les 14 promos EN du stock existant : `36/P2`, `10–15/D23`, `10/C1`, `1–6/CC2`, comptées automatiquement comme EN) que `Language = en / ja / zh` sur les prochains ajouts Lorcery.
 
 ## Évolution optionnelle (import direct depuis téléphone)
 
