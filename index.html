@@ -1931,7 +1931,7 @@
           const catHit = normSearch(pr.code) === qClean || normSearch(pr.name).includes(qClean);
           for (const e of pr.missing) {
             const nameHit = normSearch(e.name || "").includes(qClean);
-            const langHit = normSearch(e.lang || "FR") === qClean;
+            const langHit = Array.isArray(e.langs) ? e.langs.some(l => normSearch(l) === qClean) : normSearch(e.lang || "FR") === qClean;
             if (catHit || normSearch(e.ref).includes(qClean) || nameHit || langHit) {
               hits.push({
                 key: `PR|${e.ref}|${e.variant}`,
