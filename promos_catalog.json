@@ -11,7 +11,17 @@
       "upcoming": false,
       "note": "",
       "baseMin": 1,
-      "baseCount": 204
+      "baseCount": 204,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "JP",
+        "ZH"
+      ],
+      "langsPartial": {
+        "IT": "49 cartes uniquement (coffret Preludio / Gateway, pas de boosters IT)"
+      }
     },
     {
       "code": "002",
@@ -23,7 +33,17 @@
       "upcoming": false,
       "note": "",
       "baseMin": 1,
-      "baseCount": 204
+      "baseCount": 204,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "JP",
+        "ZH"
+      ],
+      "langsPartial": {
+        "IT": "34 cartes uniquement (coffret Preludio / Gateway, pas de boosters IT)"
+      }
     },
     {
       "code": "003",
@@ -44,7 +64,15 @@
           "4d",
           "4e"
         ]
-      }
+      },
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "JP",
+        "ZH"
+      ]
     },
     {
       "code": "004",
@@ -56,7 +84,15 @@
       "upcoming": false,
       "note": "",
       "baseMin": 1,
-      "baseCount": 204
+      "baseCount": 204,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "JP",
+        "ZH"
+      ]
     },
     {
       "code": "005",
@@ -68,7 +104,15 @@
       "upcoming": false,
       "note": "",
       "baseMin": 1,
-      "baseCount": 204
+      "baseCount": 204,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "JP",
+        "ZH"
+      ]
     },
     {
       "code": "006",
@@ -80,7 +124,15 @@
       "upcoming": false,
       "note": "",
       "baseMin": 1,
-      "baseCount": 204
+      "baseCount": 204,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "JP",
+        "ZH"
+      ]
     },
     {
       "code": "007",
@@ -92,7 +144,18 @@
       "upcoming": false,
       "note": "",
       "baseMin": 1,
-      "baseCount": 204
+      "baseCount": 204,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "JP",
+        "ZH"
+      ],
+      "langsPartial": {
+        "IT": "222/224 (les 2 hors-grille 223–224 liées à Q2 n'existent pas en IT)"
+      }
     },
     {
       "code": "008",
@@ -104,7 +167,18 @@
       "upcoming": false,
       "note": "",
       "baseMin": 1,
-      "baseCount": 204
+      "baseCount": 204,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "JP",
+        "ZH"
+      ],
+      "langsPartial": {
+        "IT": "222/224 (les 2 hors-grille 223–224 liées à Q2 n'existent pas en IT)"
+      }
     },
     {
       "code": "009",
@@ -117,7 +191,17 @@
       "note": "Base 205 cartes (inclut n°0 Bruno Madrigal en Améthyste)",
       "baseMin": 0,
       "baseCount": 205,
-      "zeroInk": "Améthyste"
+      "zeroInk": "Améthyste",
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "ZH"
+      ],
+      "langsPartial": {
+        "JP": "Sélection compilée Takara Tomy avant synchro mondiale au Set 12"
+      }
     },
     {
       "code": "010",
@@ -129,7 +213,17 @@
       "upcoming": false,
       "note": "",
       "baseMin": 1,
-      "baseCount": 204
+      "baseCount": 204,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "ZH"
+      ],
+      "langsPartial": {
+        "JP": "Sélection compilée Takara Tomy avant synchro mondiale au Set 12"
+      }
     },
     {
       "code": "011",
@@ -141,7 +235,18 @@
       "upcoming": false,
       "note": "",
       "baseMin": 1,
-      "baseCount": 204
+      "baseCount": 204,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "ZH"
+      ],
+      "langsPartial": {
+        "JP": "Sélection compilée Takara Tomy avant synchro mondiale au Set 12",
+        "IT": "242/243 (hors-grille 243 liée à Q3 absente en IT)"
+      }
     },
     {
       "code": "012",
@@ -153,7 +258,18 @@
       "upcoming": false,
       "note": "",
       "baseMin": 1,
-      "baseCount": 204
+      "baseCount": 204,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "JP",
+        "ZH"
+      ],
+      "langsPartial": {
+        "IT": "Hors-grille Q3 (243 Set 12, 246–247 Set 13) absentes en IT"
+      }
     },
     {
       "code": "013",
@@ -165,7 +281,18 @@
       "upcoming": false,
       "note": "Base étendue 1–207",
       "baseMin": 1,
-      "baseCount": 207
+      "baseCount": 207,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "JP",
+        "ZH"
+      ],
+      "langsPartial": {
+        "IT": "Hors-grille Q3 (243 Set 12, 246–247 Set 13) absentes en IT"
+      }
     },
     {
       "code": "014",
@@ -177,7 +304,15 @@
       "upcoming": false,
       "note": "",
       "baseMin": 1,
-      "baseCount": 204
+      "baseCount": 204,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "JP",
+        "ZH"
+      ]
     },
     {
       "code": "015",
@@ -189,7 +324,15 @@
       "upcoming": true,
       "note": "Sortie FR le 12/02/2027 (+ 6 cartes Illustrious /23 en Collector Boosters)",
       "baseMin": 1,
-      "baseCount": 204
+      "baseCount": 204,
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT",
+        "JP",
+        "ZH"
+      ]
     }
   ],
   "quests": [
@@ -199,7 +342,13 @@
       "min": 1,
       "max": 31,
       "total": 31,
-      "note": "édition unique"
+      "note": "édition unique",
+      "langs": [
+        "FR",
+        "EN",
+        "DE",
+        "IT"
+      ]
     },
     {
       "code": "Q2",
@@ -207,7 +356,12 @@
       "min": 1,
       "max": 35,
       "total": 35,
-      "note": "édition unique"
+      "note": "édition unique",
+      "langs": [
+        "FR",
+        "EN",
+        "DE"
+      ]
     },
     {
       "code": "Q3",
@@ -215,7 +369,12 @@
       "min": 0,
       "max": 37,
       "total": 38,
-      "note": "n° 0 à 37"
+      "note": "n° 0 à 37",
+      "langs": [
+        "FR",
+        "EN",
+        "DE"
+      ]
     }
   ],
   "promos": [
@@ -229,287 +388,497 @@
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "Mickey Mouse - Brave Little Tailor"
+          "name": "Mickey Mouse - Brave Little Tailor",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "2/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Stitch - Rock Star"
+          "name": "Stitch - Rock Star",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "3/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Elsa - Snow Queen"
+          "name": "Elsa - Snow Queen",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "4/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Cruella de Vil - Miserable as Usual"
+          "name": "Cruella de Vil - Miserable as Usual",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "5/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Maleficent - Monstrous Dragon"
+          "name": "Maleficent - Monstrous Dragon",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "6/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Robin Hood - Unrivaled Archer"
+          "name": "Robin Hood - Unrivaled Archer",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "7/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Captain Hook - Forceful Duelist"
+          "name": "Captain Hook - Forceful Duelist",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "8/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Mickey Mouse - Detective"
+          "lang": "EN/JP/ZH",
+          "name": "Mickey Mouse - Detective",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "9/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Heihei - Boat Snack"
+          "lang": "EN/JP/ZH",
+          "name": "Heihei - Boat Snack",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "10/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Yzma - Alchemist"
+          "lang": "EN/JP/ZH",
+          "name": "Yzma - Alchemist",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "11/P1",
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "Mickey Mouse - Musketeer"
+          "name": "Mickey Mouse - Musketeer",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "12/P1",
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "Goofy - Musketeer"
+          "name": "Goofy - Musketeer",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "13/P1",
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "Donald Duck - Musketeer"
+          "name": "Donald Duck - Musketeer",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "14/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Cinderella - Knight In Training"
+          "lang": "EN/JP/ZH",
+          "name": "Cinderella - Knight In Training",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "15/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Bucky - Squirrel Squeak Tutor"
+          "lang": "EN/JP/ZH",
+          "name": "Bucky - Squirrel Squeak Tutor",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "16/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Minnie Mouse - Wide-Eyed Diver"
+          "lang": "EN/JP/ZH",
+          "name": "Minnie Mouse - Wide-Eyed Diver",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "17/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Robin Hood - Capable Fighter"
+          "lang": "EN/JP/ZH",
+          "name": "Robin Hood - Capable Fighter",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "18/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Mickey Mouse - Visage amical"
+          "name": "Mickey Mouse - Visage amical",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
         },
         {
           "ref": "19/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Elsa - Sans gants"
+          "name": "Elsa - Sans gants",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
         },
         {
           "ref": "20/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Génie - Déchaîne ses pouvoirs"
+          "name": "Génie - Déchaîne ses pouvoirs",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
         },
         {
           "ref": "21/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Stitch - Abominable créature"
+          "name": "Stitch - Abominable créature",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
         },
         {
           "ref": "22/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Maléfique - Indésirable"
+          "name": "Maléfique - Indésirable",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
         },
         {
           "ref": "23/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Maui - Demi-dieu"
+          "name": "Maui - Demi-dieu",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
         },
         {
           "ref": "24/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Gaston - Arrogant Hunter"
+          "lang": "EN/JP",
+          "name": "Gaston - Arrogant Hunter",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "25/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "JP/ZH",
-          "name": "Mickey Mouse - True Friend"
+          "name": "Mickey Mouse - True Friend",
+          "langs": [
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "26/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Kit - Dur à cuire"
+          "name": "Kit - Dur à cuire",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "27/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Jolly Roger - Navire du Capitaine Crochet"
+          "name": "Jolly Roger - Navire du Capitaine Crochet",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "28/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Le bleu lumière"
+          "name": "Le bleu lumière",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "29/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "John Silver - Chasseur de trésor avide"
+          "name": "John Silver - Chasseur de trésor avide",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "30/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Stitch - Rock Star"
+          "name": "Stitch - Rock Star",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "31/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Rapunzel - Gifted Artist"
+          "lang": "EN/JP/ZH",
+          "name": "Rapunzel - Gifted Artist",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "32/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Pinocchio - Talkative Puppet"
+          "lang": "EN/JP/ZH",
+          "name": "Pinocchio - Talkative Puppet",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "33/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Four Dozen Eggs"
+          "lang": "EN/JP",
+          "name": "Four Dozen Eggs",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "34/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Mickey Mouse - Chef de la fanfare"
+          "name": "Mickey Mouse - Chef de la fanfare",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "35/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Le Repaire d'Ursula - L'œil du cyclone"
+          "name": "Le Repaire d'Ursula - L'œil du cyclone",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "36/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Invocateur d'encre caché"
+          "name": "Invocateur d'encre caché",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "37/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Mulan - Ennemie de l'envoutement"
+          "name": "Mulan - Ennemie de l'envoutement",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "38/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Ursula - Reine-Sorcière des Mers"
+          "name": "Ursula - Reine-Sorcière des Mers",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "39/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Scrooge McDuck - Uncle Moneybags"
+          "lang": "EN/JP/ZH",
+          "name": "Scrooge McDuck - Uncle Moneybags",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "40/P1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Flotsam & Jetsam - Entangling Eels"
+          "lang": "EN/JP/ZH",
+          "name": "Flotsam & Jetsam - Entangling Eels",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "41/P1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "JP",
-          "name": "Snow White - Unexpected Houseguest"
+          "name": "Snow White - Unexpected Houseguest",
+          "langs": [
+            "JP"
+          ]
         }
       ]
     },
@@ -523,287 +892,550 @@
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Prince Jean - Amateur d'or"
+          "name": "Prince Jean - Amateur d'or",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "2/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Kristoff - Garde-rennes"
+          "name": "Kristoff - Garde-rennes",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "3/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Nala - Lionçonne malicieuse"
+          "name": "Nala - Lionçonne malicieuse",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "4/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Qui trouve, garde"
+          "name": "Qui trouve, garde",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "5/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Chicha - Maman dévouée"
+          "name": "Chicha - Maman dévouée",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "6/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Stitch - Outsider de l'équipe"
+          "name": "Stitch - Outsider de l'équipe",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "7/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Mirabel Madrigal - Rassembleuse de la Famille"
+          "name": "Mirabel Madrigal - Rassembleuse de la Famille",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "8/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Stitch - Boucanier alien"
+          "name": "Stitch - Boucanier alien",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "9/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Aladdin - Commandant intrépide"
+          "name": "Aladdin - Commandant intrépide",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "10/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Rangers du risque à la rescousse !"
+          "name": "Rangers du risque à la rescousse !",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "11/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Honey Lemon - Génie de la chimie"
+          "name": "Honey Lemon - Génie de la chimie",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "12/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Minnie - Vigie pirate"
+          "name": "Minnie - Vigie pirate",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "13/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Wasabi - Ingénieur méthodique"
+          "name": "Wasabi - Ingénieur méthodique",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "14/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Scar - Chasseur sans cœur"
+          "name": "Scar - Chasseur sans cœur",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "15/P2",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Mickey Mouse - True Friend"
+          "lang": "EN/JP",
+          "name": "Mickey Mouse - True Friend",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "16/P2",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Elsa - Queen Regent"
+          "lang": "EN/JP",
+          "name": "Elsa - Queen Regent",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "17/P2",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Anna - Braving the Storm"
+          "lang": "EN/JP",
+          "name": "Anna - Braving the Storm",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "18/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mickey Mouse - Pirate Captain"
+          "name": "Mickey Mouse - Pirate Captain",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "19/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Anna - Briseuse de glace"
+          "name": "Anna - Briseuse de glace",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "20/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Kronk - Décontracté"
+          "name": "Kronk - Décontracté",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "21/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Perdita - Mère joueuse"
+          "name": "Perdita - Mère joueuse",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "22/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Li Shang - Nouvellement promu"
+          "name": "Li Shang - Nouvellement promu",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "23/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Blanche-Neige - Plus belle que jamais"
+          "name": "Blanche-Neige - Plus belle que jamais",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "24A/P2",
           "variant": "normal",
           "finish": "NF",
           "lang": "FR",
-          "name": "Hiro Hamada - Concepteur d'armures"
+          "name": "Hiro Hamada - Concepteur d'armures",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "24B/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Hiro Hamada - Concepteur d'armures"
+          "name": "Hiro Hamada - Concepteur d'armures",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "25/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Lilo - Reine de l'évasion"
+          "name": "Lilo - Reine de l'évasion",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "26/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Vaiana - Aventurière de la terre et de la mer"
+          "name": "Vaiana - Aventurière de la terre et de la mer",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "27/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Pluto - Ayant fait ses preuves"
+          "name": "Pluto - Ayant fait ses preuves",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "28/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Lady - Chienne décidée"
+          "name": "Lady - Chienne décidée",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "29/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Aladdin - Protecteur vigilant"
+          "name": "Aladdin - Protecteur vigilant",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "30/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Patch - Chiot joueur"
+          "name": "Patch - Chiot joueur",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "31/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Abaisse le levier !"
+          "name": "Abaisse le levier !",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "32/P2",
           "variant": "normal",
           "finish": "NF",
           "lang": "FR",
-          "name": "Jafar - Grand Sultan de Lorcana"
+          "name": "Jafar - Grand Sultan de Lorcana",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "33/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Jafar - Grand Sultan de Lorcana"
+          "name": "Jafar - Grand Sultan de Lorcana",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "34/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Archimède - Hibou ingénieux"
+          "name": "Archimède - Hibou ingénieux",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
         },
         {
           "ref": "35/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Minnie - Défenseuse hardie"
+          "name": "Minnie - Défenseuse hardie",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "36/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mickey Mouse - True Friend"
+          "name": "Mickey Mouse - True Friend",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "38/P2",
           "variant": "normal",
           "finish": "NF",
           "lang": "ZH",
-          "name": "Elsa - Snow Queen"
+          "name": "Elsa - Snow Queen",
+          "langs": [
+            "ZH"
+          ]
         },
         {
           "ref": "42/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "ZH",
-          "name": "Snow White - Unexpected Houseguest"
+          "name": "Snow White - Unexpected Houseguest",
+          "langs": [
+            "ZH"
+          ]
         },
         {
           "ref": "43/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "ZH",
-          "name": "Stitch - Little Rocket"
+          "name": "Stitch - Little Rocket",
+          "langs": [
+            "ZH"
+          ]
         },
         {
           "ref": "44/P2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "ZH",
-          "name": "Judy Hopps - Optimistic Officer"
+          "name": "Judy Hopps - Optimistic Officer",
+          "langs": [
+            "ZH"
+          ]
         }
       ]
     },
@@ -817,441 +1449,761 @@
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Dumbo - L'éléphant volant"
+          "name": "Dumbo - L'éléphant volant",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "2/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Alice - Accidentellement à la dérive"
+          "name": "Alice - Accidentellement à la dérive",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "3/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "La Reine - Souveraine vaniteuse"
+          "name": "La Reine - Souveraine vaniteuse",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "4/P3",
           "variant": "normal",
           "finish": "NF",
           "lang": "FR",
-          "name": "Maléfique - Dragon monstrueux"
+          "name": "Maléfique - Dragon monstrueux",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "5/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Maléfique - Dragon monstrueux"
+          "name": "Maléfique - Dragon monstrueux",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "6/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Elsa - Le cinquième esprit"
+          "name": "Elsa - Le cinquième esprit",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "7/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Ondins Ensorcelés - Œuvre d'Ursula"
+          "name": "Ondins Ensorcelés - Œuvre d'Ursula",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "8/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Plus ardent que le feu des volcans"
+          "name": "Plus ardent que le feu des volcans",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "9/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Sisu - Visiteuse audacieuse"
+          "name": "Sisu - Visiteuse audacieuse",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "10/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mickey Mouse - True Friend"
+          "name": "Mickey Mouse - True Friend",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "11/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "La Fée Clochette - Fée géante"
+          "name": "La Fée Clochette - Fée géante",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "12/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "The Queen - Mirror Seeker"
+          "name": "The Queen - Mirror Seeker",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "13/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mickey Mouse - Pirate Captain"
+          "name": "Mickey Mouse - Pirate Captain",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "14/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Goofy - Expert Shipwright"
+          "name": "Goofy - Expert Shipwright",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "15/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Donald Duck - Buccaneer"
+          "name": "Donald Duck - Buccaneer",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "16/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Daisy Duck - Pirate Captain"
+          "name": "Daisy Duck - Pirate Captain",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "17/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Minnie Mouse - Pirate Lookout"
+          "name": "Minnie Mouse - Pirate Lookout",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "18/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Zeus - Sans son étincelle"
+          "name": "Zeus - Sans son étincelle",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "19/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Le grand Illuminarium - Laboratoire abandonné"
+          "name": "Le grand Illuminarium - Laboratoire abandonné",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "20/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Le Cavalier attaque !"
+          "name": "Le Cavalier attaque !",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "21/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Scar - Étrangement prêt"
+          "name": "Scar - Étrangement prêt",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "22/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Elsa - Explorant un autre monde"
+          "name": "Elsa - Explorant un autre monde",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "23/P3",
           "variant": "normal",
           "finish": "NF",
           "lang": "FR",
-          "name": "Daisy - Investigatrice du paranormal"
+          "name": "Daisy - Investigatrice du paranormal",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "24/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Daisy - Investigatrice du paranormal"
+          "name": "Daisy - Investigatrice du paranormal",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "25/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Goofy - Emerald Champion"
+          "name": "Goofy - Emerald Champion",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "26/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Jasmine - Princesse apaisante"
+          "name": "Jasmine - Princesse apaisante",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "27/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Rassembler les indices"
+          "name": "Rassembler les indices",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "28/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Grand-mère Tala - En communion avec la nature"
+          "name": "Grand-mère Tala - En communion avec la nature",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "29/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Le lapin blanc - Encore en retard"
+          "name": "Le lapin blanc - Encore en retard",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "30/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Elisa Maza - Transformée en gargouille"
+          "name": "Elisa Maza - Transformée en gargouille",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "31/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "La Bête - Trublion du champ de neige"
+          "name": "La Bête - Trublion du champ de neige",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "32/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Timon - Glisse avec des boules de neige"
+          "name": "Timon - Glisse avec des boules de neige",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "33/P3",
           "variant": "normal",
           "finish": "NF",
           "lang": "FR",
-          "name": "La Fée Clochette - Collectionneuse de flocons de neige"
+          "name": "La Fée Clochette - Collectionneuse de flocons de neige",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "34/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "La Fée Clochette - Collectionneuse de flocons de neige"
+          "name": "La Fée Clochette - Collectionneuse de flocons de neige",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "35/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Stitch - Au niveau de méchanceté élevé"
+          "name": "Stitch - Au niveau de méchanceté élevé",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "36/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Balthazar Picsou - Agent du C.H.U.T."
+          "name": "Balthazar Picsou - Agent du C.H.U.T.",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "37/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Belle - Apprentice Inventor"
+          "name": "Belle - Apprentice Inventor",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "38/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mulan - Disguised Soldier"
+          "name": "Mulan - Disguised Soldier",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "39/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Goofy - Set for Adventure"
+          "name": "Goofy - Set for Adventure",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "40/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Beast - Gracious Prince"
+          "name": "Beast - Gracious Prince",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "41/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Belle - Accomplished Mystic"
+          "name": "Belle - Accomplished Mystic",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "42/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Stitch - Snowboardeur insouciant"
+          "name": "Stitch - Snowboardeur insouciant",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "43/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Ariel - Curious Traveler"
+          "name": "Ariel - Curious Traveler",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "44/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Maleficent - Imperious Traveler"
+          "name": "Maleficent - Imperious Traveler",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "45/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Cruella De Vil - Judgmental Traveler"
+          "name": "Cruella De Vil - Judgmental Traveler",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "46/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Queen of Hearts - Impatient Traveler"
+          "name": "Queen of Hearts - Impatient Traveler",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "47/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Cinderella - Resourceful Traveler"
+          "name": "Cinderella - Resourceful Traveler",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "48/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Pocahontas - Steadfast Traveler"
+          "name": "Pocahontas - Steadfast Traveler",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "49/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Lenny - Jumelles jouet"
+          "name": "Lenny - Jumelles jouet",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "50/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Ruzor - Assistant minuscule"
+          "name": "Ruzor - Assistant minuscule",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "51/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Feux follets - Esprit de la forêt"
+          "name": "Feux follets - Esprit de la forêt",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "52/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Flèche Parr - Court sur la lave"
+          "name": "Flèche Parr - Court sur la lave",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "53/P3",
           "variant": "normal",
           "finish": "NF",
           "lang": "FR",
-          "name": "Woody - Guide de la jungle"
+          "name": "Woody - Guide de la jungle",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "54/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Woody - Guide de la jungle"
+          "name": "Woody - Guide de la jungle",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "55/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Violette Parr - Apprend de nouveaux pouvoirs"
+          "name": "Violette Parr - Apprend de nouveaux pouvoirs",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "56/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Buzz Lightyear - On the Way"
+          "name": "Buzz Lightyear - On the Way",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "57/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Buzz l'Éclair - Ranger de l'espace"
+          "name": "Buzz l'Éclair - Ranger de l'espace",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "58/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Sulli - Le nouveau Boss"
+          "name": "Sulli - Le nouveau Boss",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "59/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "JP",
-          "name": "Elsa - Exploring the Unknown"
+          "name": "Elsa - Exploring the Unknown",
+          "langs": [
+            "JP"
+          ]
         },
         {
           "ref": "60/P3",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Woody - Helping a Friend"
+          "lang": "EN/JP",
+          "name": "Woody - Helping a Friend",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "61/P3",
           "variant": "normal",
           "finish": "NF",
           "lang": "JP",
-          "name": "Maleficent - Monstrous Dragon"
+          "name": "Maleficent - Monstrous Dragon",
+          "langs": [
+            "JP"
+          ]
         },
         {
           "ref": "62/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "JP",
-          "name": "Maleficent - Monstrous Dragon"
+          "name": "Maleficent - Monstrous Dragon",
+          "langs": [
+            "JP"
+          ]
         },
         {
           "ref": "63/P3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "JP",
-          "name": "Buzz Lightyear - Space Ranger"
+          "name": "Buzz Lightyear - Space Ranger",
+          "langs": [
+            "JP"
+          ]
         }
       ]
     },
@@ -1265,84 +2217,154 @@
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Donald Duck - Taxi Driver"
+          "name": "Donald Duck - Taxi Driver",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "7/P4",
           "variant": "normal",
           "finish": "NF",
           "lang": "JP",
-          "name": "Daisy Duck - Paranormal Investigator"
+          "name": "Daisy Duck - Paranormal Investigator",
+          "langs": [
+            "JP"
+          ]
         },
         {
           "ref": "8/P4",
           "variant": "foil",
           "finish": "Foil",
           "lang": "JP",
-          "name": "Daisy Duck - Paranormal Investigator"
+          "name": "Daisy Duck - Paranormal Investigator",
+          "langs": [
+            "JP"
+          ]
         },
         {
           "ref": "9/P4",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Morph - Petit imitateur"
+          "name": "Morph - Petit imitateur",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "10/P4",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Meilin Lee - Chanteuse principale"
+          "name": "Meilin Lee - Chanteuse principale",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "11/P4",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Léon Bogue - Effroyablement intelligent"
+          "name": "Léon Bogue - Effroyablement intelligent",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "12/P4",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Tigrou - Barbare mellifique"
+          "name": "Tigrou - Barbare mellifique",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "13/P4",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Belle - Toujours en train de lire"
+          "name": "Belle - Toujours en train de lire",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "14/P4",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Si je ne t'avais pas"
+          "name": "Si je ne t'avais pas",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "15/P4",
           "variant": "normal",
           "finish": "NF",
           "lang": "FR",
-          "name": "Raiponce - S'échappe de la tour"
+          "name": "Raiponce - S'échappe de la tour",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "16/P4",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Raiponce - S'échappe de la tour"
+          "name": "Raiponce - S'échappe de la tour",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "17/P4",
           "variant": "foil",
           "finish": "Foil",
           "lang": "JP",
-          "name": "Minnie Mouse - Urban Visionary"
+          "name": "Minnie Mouse - Urban Visionary",
+          "langs": [
+            "JP"
+          ]
         }
       ]
     },
@@ -1356,7 +2378,10 @@
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mickey Mouse - Brave Little Prince"
+          "name": "Mickey Mouse - Brave Little Prince",
+          "langs": [
+            "EN"
+          ]
         }
       ]
     },
@@ -1370,161 +2395,279 @@
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "La Bête - Trublion du champ de neige"
+          "name": "La Bête - Trublion du champ de neige",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "2/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Raiponce - Protectrice éthérée"
+          "name": "Raiponce - Protectrice éthérée",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "3/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Pocahontas - Guide la tribu"
+          "name": "Pocahontas - Guide la tribu",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "4/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Vixy - Pêcheuse experte"
+          "name": "Vixy - Pêcheuse experte",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "5/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Buzz l'Éclair - Assure la couverture"
+          "name": "Buzz l'Éclair - Assure la couverture",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "6/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Bouh - Enfant énergique"
+          "name": "Bouh - Enfant énergique",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "7/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Merlin - Envisage l'avenir"
+          "name": "Merlin - Envisage l'avenir",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "8/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Maximus - Étalon implacable"
+          "name": "Maximus - Étalon implacable",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "9/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Nick Wilde - Garde-côte inquisitif"
+          "name": "Nick Wilde - Garde-côte inquisitif",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "10/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Merlin - Bidouilleur de gouttes d'encre"
+          "name": "Merlin - Bidouilleur de gouttes d'encre",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "11/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Above the Crowd"
+          "name": "Above the Crowd",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "12/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Dingo - Superstar de la danse"
+          "name": "Dingo - Superstar de la danse",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "13/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Judy Hopps - Instructrice en centre de loisirs"
+          "name": "Judy Hopps - Instructrice en centre de loisirs",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "14/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Berlioz - Petit chenapan"
+          "name": "Berlioz - Petit chenapan",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "15/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Pégase - Cherche entre ciel et terre"
+          "name": "Pégase - Cherche entre ciel et terre",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
         },
         {
           "ref": "16/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Deux trois bons amis"
+          "name": "Deux trois bons amis",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
         },
         {
           "ref": "17/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Le Haricot magique - Plus loin et plus haut"
+          "name": "Le Haricot magique - Plus loin et plus haut",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
         },
         {
           "ref": "18/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Sulley - Protective Monster"
+          "name": "Sulley - Protective Monster",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "19/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Violet Parr - Super Resilient"
+          "name": "Violet Parr - Super Resilient",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "20/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "JP",
-          "name": "Mickey Mouse - True Friend"
+          "name": "Mickey Mouse - True Friend",
+          "langs": [
+            "JP"
+          ]
         },
         {
           "ref": "21/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "JP",
-          "name": "Tinker Bell - Giant Fairy"
+          "name": "Tinker Bell - Giant Fairy",
+          "langs": [
+            "JP"
+          ]
         },
         {
           "ref": "22/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "JP",
-          "name": "Mickey Mouse - Pirate Captain"
+          "name": "Mickey Mouse - Pirate Captain",
+          "langs": [
+            "JP"
+          ]
         },
         {
           "ref": "23/PD1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "JP",
-          "name": "The Queen - Mirror Seeker"
+          "name": "The Queen - Mirror Seeker",
+          "langs": [
+            "JP"
+          ]
         }
       ]
     },
@@ -1538,7 +2681,12 @@
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Mickey Mouse - Expedition Leader"
+          "name": "Mickey Mouse - Expedition Leader",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
         }
       ]
     },
@@ -1552,49 +2700,96 @@
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Tout le monde connaît Juanita"
+          "name": "Tout le monde connaît Juanita",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "2/RPH",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Clochard - Prompt à réagir"
+          "name": "Clochard - Prompt à réagir",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "3/RPH",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Arthur - Apprenti forgeron"
+          "name": "Arthur - Apprenti forgeron",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "4/RPH",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Minnie - Visionnaire urbaniste"
+          "name": "Minnie - Visionnaire urbaniste",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "5/RPH",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Nick Wilde - Apporte du renfort"
+          "name": "Nick Wilde - Apporte du renfort",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
         },
         {
           "ref": "6/RPH",
           "variant": "normal",
           "finish": "NF",
           "lang": "FR",
-          "name": "Honey Lemon - Teste les limites"
+          "name": "Honey Lemon - Teste les limites",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         },
         {
           "ref": "7/RPH",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Honey Lemon - Teste les limites"
+          "name": "Honey Lemon - Teste les limites",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP"
+          ]
         }
       ]
     },
@@ -1608,154 +2803,223 @@
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Rapunzel - Appreciative Artist"
+          "name": "Rapunzel - Appreciative Artist",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "2/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Donald Duck - Pie Slinger"
+          "name": "Donald Duck - Pie Slinger",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "3/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Stitch - Rock Star"
+          "name": "Stitch - Rock Star",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "4/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Maleficent - Exultant Spellcaster"
+          "name": "Maleficent - Exultant Spellcaster",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "5/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Baymax - Lab Assistant"
+          "name": "Baymax - Lab Assistant",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "6/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Mickey Mouse - Champion Ambre"
+          "name": "Mickey Mouse - Champion Ambre",
+          "langs": [
+            "FR",
+            "EN"
+          ]
         },
         {
           "ref": "7/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Elsa - Le cinquième esprit"
+          "name": "Elsa - Le cinquième esprit",
+          "langs": [
+            "FR",
+            "EN"
+          ]
         },
         {
           "ref": "8/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "FR",
-          "name": "Buzz l'Éclair - Assure la couverture"
+          "name": "Buzz l'Éclair - Assure la couverture",
+          "langs": [
+            "FR",
+            "EN"
+          ]
         },
         {
           "ref": "9/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Tamatoa - So Shiny!"
+          "name": "Tamatoa - So Shiny!",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "10/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Moana - Kakamora Leader"
+          "name": "Moana - Kakamora Leader",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "11/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Maui - Stubborn Trickster"
+          "name": "Maui - Stubborn Trickster",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "12/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Lilo - Patient Weaver"
+          "name": "Lilo - Patient Weaver",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "13/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Stitch - Little Trickster"
+          "name": "Stitch - Little Trickster",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "15/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Minnie Mouse - Musical Artist"
+          "name": "Minnie Mouse - Musical Artist",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "16/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Alice - Tea Alchemist"
+          "name": "Alice - Tea Alchemist",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "17/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Belle - Reflective Writer"
+          "name": "Belle - Reflective Writer",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "18/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mickey Mouse - Leader of the Band"
+          "name": "Mickey Mouse - Leader of the Band",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "19/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Creative Inspiration"
+          "name": "Creative Inspiration",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "20/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Little John - Camp Cook"
+          "name": "Little John - Camp Cook",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "21/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Powerline - Taking the Stage"
+          "name": "Powerline - Taking the Stage",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "22/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Piglet - Cocoa Maker"
+          "name": "Piglet - Cocoa Maker",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "23/DIS",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Tiana - Diligent Waitress"
+          "name": "Tiana - Diligent Waitress",
+          "langs": [
+            "EN"
+          ]
         }
       ]
     },
@@ -1769,112 +3033,160 @@
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mickey Mouse - Brave Little Tailor"
+          "name": "Mickey Mouse - Brave Little Tailor",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "2/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Cinderella - Stouthearted"
+          "name": "Cinderella - Stouthearted",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "3/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Ursula - Deceiver"
+          "name": "Ursula - Deceiver",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "4/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Bruno Madrigal - Undetected Uncle"
+          "name": "Bruno Madrigal - Undetected Uncle",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "5/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Vanellope von Schweetz - Sugar Rush Princess"
+          "name": "Vanellope von Schweetz - Sugar Rush Princess",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "6/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Oswald - The Lucky Rabbit"
+          "name": "Oswald - The Lucky Rabbit",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "7/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mickey Mouse - Playful Sorcerer"
+          "name": "Mickey Mouse - Playful Sorcerer",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "8/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Iago - Out of Reach"
+          "name": "Iago - Out of Reach",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "9/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Woody - Leader of the Toys"
+          "name": "Woody - Leader of the Toys",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "10/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Angel - Siren Singer"
+          "name": "Angel - Siren Singer",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "11/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Pocahontas - Following the Wind"
+          "name": "Pocahontas - Following the Wind",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "12/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mushu - Stealthy Dragon"
+          "name": "Mushu - Stealthy Dragon",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "13/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Hector Rivera - Gone to Pieces"
+          "name": "Hector Rivera - Gone to Pieces",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "14/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Judy Hopps - Uncovering Clues"
+          "name": "Judy Hopps - Uncovering Clues",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "15/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mr. Incredible - Taking Out the Trash"
+          "name": "Mr. Incredible - Taking Out the Trash",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "16/D23",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mad Hatter - Unruly Eccentric"
+          "name": "Mad Hatter - Unruly Eccentric",
+          "langs": [
+            "EN"
+          ]
         }
       ]
     },
@@ -1887,106 +3199,163 @@
           "ref": "1/C1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Dragon Fire"
+          "lang": "EN/JP",
+          "name": "Dragon Fire",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "2/C1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Let It Go"
+          "lang": "EN/JP/ZH",
+          "name": "Let It Go",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "3/C1",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Cinderella - Stouthearted"
+          "lang": "EN/ZH",
+          "name": "Cinderella - Stouthearted",
+          "langs": [
+            "EN",
+            "ZH"
+          ]
         },
         {
           "ref": "3/C1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Cinderella - Stouthearted"
+          "lang": "EN/JP",
+          "name": "Cinderella - Stouthearted",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "4/C1",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Rapunzel - Gifted with Healing"
+          "lang": "EN/ZH",
+          "name": "Rapunzel - Gifted with Healing",
+          "langs": [
+            "EN",
+            "ZH"
+          ]
         },
         {
           "ref": "4/C1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Rapunzel - Gifted with Healing"
+          "lang": "EN/JP",
+          "name": "Rapunzel - Gifted with Healing",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "5/C1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mickey Mouse - Brave Little Tailor"
+          "name": "Mickey Mouse - Brave Little Tailor",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "6/C1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Invited to the Ball"
+          "lang": "EN/JP",
+          "name": "Invited to the Ball",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "7/C1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Elsa's Ice Palace - Place of Solitude"
+          "lang": "EN/JP",
+          "name": "Elsa's Ice Palace - Place of Solitude",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "8/C1",
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "Kuzco - Temperamental Emperor"
+          "name": "Kuzco - Temperamental Emperor",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "8/C1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Kuzco - Temperamental Emperor"
+          "lang": "EN/JP",
+          "name": "Kuzco - Temperamental Emperor",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "9/C1",
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "Baymax - Armored Companion"
+          "name": "Baymax - Armored Companion",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "9/C1",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Baymax - Armored Companion"
+          "lang": "EN/JP/ZH",
+          "name": "Baymax - Armored Companion",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "10/C1",
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "A Whole New World"
+          "name": "A Whole New World",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "10/C1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "A Whole New World"
+          "name": "A Whole New World",
+          "langs": [
+            "EN"
+          ]
         }
       ]
     },
@@ -1999,141 +3368,218 @@
           "ref": "1/C2",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Pegasus - Gift for Hercules"
+          "lang": "EN/JP/ZH",
+          "name": "Pegasus - Gift for Hercules",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "2/C2",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Elsa - Ice Maker"
+          "lang": "EN/JP/ZH",
+          "name": "Elsa - Ice Maker",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "3/C2",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Mulan - Charging Ahead"
+          "lang": "EN/JP/ZH",
+          "name": "Mulan - Charging Ahead",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "4/C2",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Simba - Pride Protector"
+          "lang": "EN/JP/ZH",
+          "name": "Simba - Pride Protector",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "5/C2",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Pegasus - Gift for Hercules"
+          "lang": "EN/ZH",
+          "name": "Pegasus - Gift for Hercules",
+          "langs": [
+            "EN",
+            "ZH"
+          ]
         },
         {
           "ref": "6/C2",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Elsa - Ice Maker"
+          "lang": "EN/JP",
+          "name": "Elsa - Ice Maker",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "7/C2",
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "Mulan - Charging Ahead"
+          "name": "Mulan - Charging Ahead",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "8/C2",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Simba - Pride Protector"
+          "lang": "EN/JP/ZH",
+          "name": "Simba - Pride Protector",
+          "langs": [
+            "EN",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "9/C2",
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "Dragon Fire"
+          "name": "Dragon Fire",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "10/C2",
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "Let It Go"
+          "name": "Let It Go",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "11/C2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Stand Out"
+          "name": "Stand Out",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "12/C2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Down In New Orleans"
+          "name": "Down In New Orleans",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "13/C2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "The Headless Horseman - Cursed Rider"
+          "name": "The Headless Horseman - Cursed Rider",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "14/C2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Tinker Bell - Insistent Fairy"
+          "name": "Tinker Bell - Insistent Fairy",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "15/C2",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Stand Out"
+          "lang": "EN/JP",
+          "name": "Stand Out",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "16/C2",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Down In New Orleans"
+          "lang": "EN/JP",
+          "name": "Down In New Orleans",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "17/C2",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "The Headless Horseman - Cursed Rider"
+          "lang": "EN/JP",
+          "name": "The Headless Horseman - Cursed Rider",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "18/C2",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Tinker Bell - Insistent Fairy"
+          "lang": "EN/JP",
+          "name": "Tinker Bell - Insistent Fairy",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "19/C2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Minnie Mouse - Amethyst Champion"
+          "name": "Minnie Mouse - Amethyst Champion",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "20/C2",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Minnie Mouse - Amethyst Champion"
+          "lang": "EN/JP",
+          "name": "Minnie Mouse - Amethyst Champion",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         }
       ]
     },
@@ -2146,120 +3592,180 @@
           "ref": "1/C3",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Mother Knows Best"
+          "lang": "EN/JP",
+          "name": "Mother Knows Best",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "2/C3",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Ursula - Deceiver"
+          "lang": "EN/JP",
+          "name": "Ursula - Deceiver",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "3/C3",
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "Be Prepared"
+          "name": "Be Prepared",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "4/C3",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Gaston - Superior Archer"
+          "lang": "EN/JP",
+          "name": "Gaston - Superior Archer",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "5/C3",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
-          "name": "Madam Mim - Resourceful Trickster"
+          "lang": "EN/JP",
+          "name": "Madam Mim - Resourceful Trickster",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "11/C3",
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "Syndrome - Out for Revenge"
+          "name": "Syndrome - Out for Revenge",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "12/C3",
           "variant": "normal",
           "finish": "NF",
           "lang": "EN",
-          "name": "Mickey Mouse - Brave Little Tailor"
+          "name": "Mickey Mouse - Brave Little Tailor",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "13/C3",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Mother Knows Best"
+          "lang": "EN/JP",
+          "name": "Mother Knows Best",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "14/C3",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Ursula - Deceiver"
+          "lang": "EN/JP",
+          "name": "Ursula - Deceiver",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "15/C3",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Be Prepared"
+          "lang": "EN/JP",
+          "name": "Be Prepared",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "16/C3",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Gaston - Superior Archer"
+          "lang": "EN/JP",
+          "name": "Gaston - Superior Archer",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "17/C3",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "EN",
-          "name": "Madam Mim - Resourceful Trickster"
+          "lang": "EN/JP",
+          "name": "Madam Mim - Resourceful Trickster",
+          "langs": [
+            "EN",
+            "JP"
+          ]
         },
         {
           "ref": "23/C3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Syndrome - Out for Revenge"
+          "name": "Syndrome - Out for Revenge",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "24/C3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mickey Mouse - Brave Little Tailor"
+          "name": "Mickey Mouse - Brave Little Tailor",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "28A/C3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Hades - Dark Usurper"
+          "name": "Hades - Dark Usurper",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "28B/C3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Hades - Dark Usurper"
+          "name": "Hades - Dark Usurper",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "29/C3",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Hades - Dark Usurper"
+          "name": "Hades - Dark Usurper",
+          "langs": [
+            "EN"
+          ]
         }
       ]
     },
@@ -2272,181 +3778,421 @@
           "ref": "1/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "2/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "3/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "4/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "5/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "6/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "7/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "8/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "9/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "10/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "11/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "12/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "13/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "14/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "15/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "16/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "17/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "18/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "19/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "20/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "21/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "22/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "23/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "24/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "25/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "26/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "27/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "28/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "29/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         },
         {
           "ref": "30/FA",
           "variant": "foil",
           "finish": "Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ]
         }
       ]
     },
@@ -2459,97 +4205,209 @@
           "ref": "1/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "2/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "3/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "4/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "5/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "6/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "7/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "8/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "9/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "10/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "11/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "12/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "13/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "14/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "15/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         },
         {
           "ref": "16/RF",
           "variant": "foil",
           "finish": "Rainbow Foil",
-          "lang": "FR"
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "ZH"
+          ]
         }
       ]
     },
@@ -2563,42 +4421,60 @@
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Ariel - Spectacular Singer"
+          "name": "Ariel - Spectacular Singer",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "2/CC1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Elsa - Trusted Sister"
+          "name": "Elsa - Trusted Sister",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "3/CC1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Jasmine - Royal Seafarer"
+          "name": "Jasmine - Royal Seafarer",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "4/CC1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mulan - Elite Archer"
+          "name": "Mulan - Elite Archer",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "5/CC1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Anna - Trusting Sister"
+          "name": "Anna - Trusting Sister",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "6/CC1",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Tinker Bell - Giant Fairy"
+          "name": "Tinker Bell - Giant Fairy",
+          "langs": [
+            "EN"
+          ]
         }
       ]
     },
@@ -2612,42 +4488,60 @@
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Be Our Guest"
+          "name": "Be Our Guest",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "2/CC2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Mrs. Potts - Enchanted Teapot"
+          "name": "Mrs. Potts - Enchanted Teapot",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "3/CC2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Belle - Hidden Archer"
+          "name": "Belle - Hidden Archer",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "4/CC2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Lumiere - Fiery Friend"
+          "name": "Lumiere - Fiery Friend",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "5/CC2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Gaston - Intellectual Powerhouse"
+          "name": "Gaston - Intellectual Powerhouse",
+          "langs": [
+            "EN"
+          ]
         },
         {
           "ref": "6/CC2",
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Beast - Tragic Hero"
+          "name": "Beast - Tragic Hero",
+          "langs": [
+            "EN"
+          ]
         }
       ]
     },
@@ -2661,7 +4555,10 @@
           "variant": "foil",
           "finish": "Foil",
           "lang": "EN",
-          "name": "Scrooge McDuck - Reformed Ebenezer"
+          "name": "Scrooge McDuck - Reformed Ebenezer",
+          "langs": [
+            "EN"
+          ]
         }
       ]
     }
