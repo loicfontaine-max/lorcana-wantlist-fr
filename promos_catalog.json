@@ -1,0 +1,1822 @@
+{
+  "version": "2026-12-18",
+  "sets": [
+    {
+      "code": "001",
+      "num": 1,
+      "name": "Premier Chapitre",
+      "baseMax": 204,
+      "secCount": 12,
+      "release": "2023-08-18",
+      "upcoming": false,
+      "note": ""
+    },
+    {
+      "code": "002",
+      "num": 2,
+      "name": "L'Ascension des Floodborn",
+      "baseMax": 204,
+      "secCount": 12,
+      "release": "2023-11-17",
+      "upcoming": false,
+      "note": ""
+    },
+    {
+      "code": "003",
+      "num": 3,
+      "name": "Les Terres d'Encres",
+      "baseMax": 204,
+      "secCount": 18,
+      "release": "2024-02-23",
+      "upcoming": false,
+      "note": "n°4 couvert par var. 4d/4e"
+    },
+    {
+      "code": "004",
+      "num": 4,
+      "name": "Le Retour d'Ursula",
+      "baseMax": 204,
+      "secCount": 18,
+      "release": "2024-05-17",
+      "upcoming": false,
+      "note": ""
+    },
+    {
+      "code": "005",
+      "num": 5,
+      "name": "Ciel Scintillant",
+      "baseMax": 204,
+      "secCount": 18,
+      "release": "2024-08-23",
+      "upcoming": false,
+      "note": ""
+    },
+    {
+      "code": "006",
+      "num": 6,
+      "name": "La Mer Azurite",
+      "baseMax": 204,
+      "secCount": 18,
+      "release": "2024-11-15",
+      "upcoming": false,
+      "note": ""
+    },
+    {
+      "code": "007",
+      "num": 7,
+      "name": "L'Île d'Archazia",
+      "baseMax": 204,
+      "secCount": 18,
+      "release": "2025-03-07",
+      "upcoming": false,
+      "note": ""
+    },
+    {
+      "code": "008",
+      "num": 8,
+      "name": "Le Règne de Jafar",
+      "baseMax": 204,
+      "secCount": 18,
+      "release": "2025-05-30",
+      "upcoming": false,
+      "note": ""
+    },
+    {
+      "code": "009",
+      "num": 9,
+      "name": "Fabuleux",
+      "baseMax": 204,
+      "secCount": 38,
+      "release": "2025-08-29",
+      "upcoming": false,
+      "note": ""
+    },
+    {
+      "code": "010",
+      "num": 10,
+      "name": "Lueurs dans les Profondeurs",
+      "baseMax": 204,
+      "secCount": 38,
+      "release": "2025-11-07",
+      "upcoming": false,
+      "note": ""
+    },
+    {
+      "code": "011",
+      "num": 11,
+      "name": "Givresort",
+      "baseMax": 204,
+      "secCount": 38,
+      "release": "2026-02-20",
+      "upcoming": false,
+      "note": ""
+    },
+    {
+      "code": "012",
+      "num": 12,
+      "name": "Contrées Inconnues",
+      "baseMax": 204,
+      "secCount": 38,
+      "release": "2026-05-15",
+      "upcoming": false,
+      "note": ""
+    },
+    {
+      "code": "013",
+      "num": 13,
+      "name": "Invasion Épineuse",
+      "baseMax": 207,
+      "secCount": 38,
+      "release": "2026-08-21",
+      "upcoming": false,
+      "note": "Base étendue 1–207"
+    },
+    {
+      "code": "014",
+      "num": 14,
+      "name": "Hyperia City",
+      "baseMax": 204,
+      "secCount": 38,
+      "release": "2026-11-13",
+      "upcoming": false,
+      "note": ""
+    },
+    {
+      "code": "015",
+      "num": 15,
+      "name": "Entrez en Encresombre",
+      "baseMax": 204,
+      "secCount": 38,
+      "release": "2027-02-12",
+      "upcoming": true,
+      "note": "Sortie FR le 12/02/2027 (+ 6 cartes Illustrious /23 en Collector Boosters)"
+    }
+  ],
+  "quests": [
+    {
+      "code": "Q1",
+      "name": "Illumineer's Quest: Deep Trouble",
+      "min": 1,
+      "max": 31,
+      "total": 31,
+      "note": "édition unique"
+    },
+    {
+      "code": "Q2",
+      "name": "Illumineer's Quest: Palace Heist",
+      "min": 1,
+      "max": 35,
+      "total": 35,
+      "note": "édition unique"
+    },
+    {
+      "code": "Q3",
+      "name": "Illumineer's Quest: The Great Hunny Rescue",
+      "min": 0,
+      "max": 37,
+      "total": 38,
+      "note": "n° 0 à 37"
+    }
+  ],
+  "promos": [
+    {
+      "code": "P1",
+      "name": "Promo Set 1 / Année 1",
+      "note": "Finition unique (Foil/Std)",
+      "entries": [
+        {
+          "ref": "1/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "2/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "3/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "4/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "5/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "6/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "7/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "8/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "9/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "10/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "11/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "12/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "13/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "14/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "15/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "16/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "17/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "18/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "19/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "20/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "21/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "22/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "23/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "24/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "25/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "26/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "27/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "28/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "29/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "30/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "31/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "32/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "33/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "34/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "35/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "36/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "37/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "38/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "39/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "40/P1",
+          "variant": "foil",
+          "finish": "Unique"
+        }
+      ]
+    },
+    {
+      "code": "P2",
+      "name": "Promo Set 2 / Année 2",
+      "note": "Numéros distincts : 24A/P2 (NF) vs 24B/P2 (Foil) · 32/P2 (NF) vs 33/P2 (Foil)",
+      "entries": [
+        {
+          "ref": "1/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "2/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "3/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "4/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "5/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "6/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "7/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "8/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "9/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "10/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "11/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "12/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "13/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "14/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "15/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "16/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "17/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "18/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "19/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "20/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "21/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "22/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "23/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "24A/P2",
+          "variant": "normal",
+          "finish": "NF"
+        },
+        {
+          "ref": "24B/P2",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "25/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "26/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "27/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "28/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "29/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "30/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "31/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "32/P2",
+          "variant": "normal",
+          "finish": "NF"
+        },
+        {
+          "ref": "33/P2",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "34/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "35/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "36/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "37/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "38/P2",
+          "variant": "foil",
+          "finish": "Unique"
+        }
+      ]
+    },
+    {
+      "code": "P3",
+      "name": "Promo Set 3 / Année 3",
+      "note": "Numéros distincts : 4/P3 (NF) vs 5/P3 (Foil)",
+      "entries": [
+        {
+          "ref": "1/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "2/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "3/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "4/P3",
+          "variant": "normal",
+          "finish": "NF"
+        },
+        {
+          "ref": "5/P3",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "6/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "7/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "8/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "9/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "10/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "11/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "12/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "13/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "14/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "15/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "16/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "17/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "18/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "19/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "20/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "21/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "22/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "23/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "24/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "25/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "26/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "27/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "28/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "29/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "30/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "31/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "32/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "33/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "34/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "35/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "36/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "37/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "38/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "39/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "40/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "41/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "42/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "43/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "44/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "45/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "46/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "47/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "48/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "49/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "50/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "51/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "52/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "53/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "54/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "55/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "56/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "57/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "58/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "59/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "60/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "61/P3",
+          "variant": "foil",
+          "finish": "Unique"
+        }
+      ]
+    },
+    {
+      "code": "P4",
+      "name": "Promo Set 4 / Année 4",
+      "note": "Numéros distincts : 15/P4 (NF) vs 16/P4 (Foil)",
+      "entries": [
+        {
+          "ref": "1/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "2/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "3/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "4/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "5/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "6/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "7/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "8/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "9/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "10/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "11/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "12/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "13/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "14/P4",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "15/P4",
+          "variant": "normal",
+          "finish": "NF"
+        },
+        {
+          "ref": "16/P4",
+          "variant": "foil",
+          "finish": "Foil"
+        }
+      ]
+    },
+    {
+      "code": "PD1",
+      "name": "Promo Deck 1 / Produits & Avant-Premières",
+      "note": "Finition unique (Foil/Std)",
+      "entries": [
+        {
+          "ref": "1/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "2/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "3/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "4/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "5/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "6/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "7/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "8/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "9/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "10/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "11/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "12/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "13/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "14/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "15/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "16/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "17/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "18/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "19/PD1",
+          "variant": "foil",
+          "finish": "Unique"
+        }
+      ]
+    },
+    {
+      "code": "D23",
+      "name": "D23 Collection",
+      "note": "Finition unique (Foil)",
+      "entries": [
+        {
+          "ref": "1/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "2/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "3/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "4/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "5/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "6/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "7/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "8/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "9/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "10/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "11/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "12/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "13/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "14/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "15/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "16/D23",
+          "variant": "foil",
+          "finish": "Foil"
+        }
+      ]
+    },
+    {
+      "code": "FA",
+      "name": "Extended Art",
+      "note": "Finition unique (Foil)",
+      "entries": [
+        {
+          "ref": "1/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "2/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "3/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "4/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "5/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "6/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "7/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "8/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "9/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "10/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "11/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "12/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "13/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "14/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "15/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "16/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "17/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "18/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "19/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "20/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "21/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "22/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "23/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "24/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "25/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "26/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "27/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "28/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "29/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "30/FA",
+          "variant": "foil",
+          "finish": "Foil"
+        }
+      ]
+    },
+    {
+      "code": "RPH",
+      "name": "Ravensburger Play Hub",
+      "note": "Numéros distincts : 6/RPH (NF) vs 7/RPH (Foil)",
+      "entries": [
+        {
+          "ref": "1/RPH",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "2/RPH",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "3/RPH",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "4/RPH",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "5/RPH",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "6/RPH",
+          "variant": "normal",
+          "finish": "NF"
+        },
+        {
+          "ref": "7/RPH",
+          "variant": "foil",
+          "finish": "Foil"
+        }
+      ]
+    },
+    {
+      "code": "DIS",
+      "name": "Disney Promos",
+      "note": "Finition unique (Foil/Std)",
+      "entries": [
+        {
+          "ref": "1/DIS",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "2/DIS",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "3/DIS",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "4/DIS",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "5/DIS",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "6/DIS",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "7/DIS",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "8/DIS",
+          "variant": "foil",
+          "finish": "Unique"
+        }
+      ]
+    },
+    {
+      "code": "C1",
+      "name": "Challenge Series 1",
+      "note": "5 doubles finitions NF+Foil vérifiées sous un même numéro (3, 4, 8, 9, 10)",
+      "entries": [
+        {
+          "ref": "1/C1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "2/C1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "3/C1",
+          "variant": "normal",
+          "finish": "NF"
+        },
+        {
+          "ref": "3/C1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "4/C1",
+          "variant": "normal",
+          "finish": "NF"
+        },
+        {
+          "ref": "4/C1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "5/C1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "6/C1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "7/C1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "8/C1",
+          "variant": "normal",
+          "finish": "NF"
+        },
+        {
+          "ref": "8/C1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "9/C1",
+          "variant": "normal",
+          "finish": "NF"
+        },
+        {
+          "ref": "9/C1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "10/C1",
+          "variant": "normal",
+          "finish": "NF"
+        },
+        {
+          "ref": "10/C1",
+          "variant": "foil",
+          "finish": "Foil"
+        }
+      ]
+    },
+    {
+      "code": "C2",
+      "name": "Challenge Series 2",
+      "note": "Numéros distincts : 1/C2 (Foil) vs 5/C2 (NF)",
+      "entries": [
+        {
+          "ref": "1/C2",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "2/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "3/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "4/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "5/C2",
+          "variant": "normal",
+          "finish": "NF"
+        },
+        {
+          "ref": "6/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "7/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "8/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "9/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "10/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "11/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "12/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "13/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "14/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "15/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "16/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "17/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "18/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        },
+        {
+          "ref": "19/C2",
+          "variant": "foil",
+          "finish": "Unique"
+        }
+      ]
+    },
+    {
+      "code": "RF",
+      "name": "Rainbow Foils",
+      "note": "Finition unique (Rainbow Foil)",
+      "entries": [
+        {
+          "ref": "1/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "2/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "3/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "4/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "5/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "6/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "7/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "8/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "9/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "10/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "11/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "12/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "13/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "14/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "15/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        },
+        {
+          "ref": "16/RF",
+          "variant": "foil",
+          "finish": "Rainbow Foil"
+        }
+      ]
+    },
+    {
+      "code": "CC1",
+      "name": "Curator's Collection: Heroines Edition",
+      "note": "Finition unique (Foil)",
+      "entries": [
+        {
+          "ref": "1/CC1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "2/CC1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "3/CC1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "4/CC1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "5/CC1",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "6/CC1",
+          "variant": "foil",
+          "finish": "Foil"
+        }
+      ]
+    },
+    {
+      "code": "CC2",
+      "name": "Curator's Collection: Beauty and the Beast",
+      "note": "Finition unique (Foil)",
+      "entries": [
+        {
+          "ref": "1/CC2",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "2/CC2",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "3/CC2",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "4/CC2",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "5/CC2",
+          "variant": "foil",
+          "finish": "Foil"
+        },
+        {
+          "ref": "6/CC2",
+          "variant": "foil",
+          "finish": "Foil"
+        }
+      ]
+    }
+  ],
+  "inks": [
+    {
+      "name": "Ambre",
+      "min": 1,
+      "max": 34,
+      "color": "#D99B0E",
+      "bg": "#FEF7E0"
+    },
+    {
+      "name": "Améthyste",
+      "min": 35,
+      "max": 68,
+      "color": "#7C3AED",
+      "bg": "#F3EEFF"
+    },
+    {
+      "name": "Émeraude",
+      "min": 69,
+      "max": 102,
+      "color": "#059669",
+      "bg": "#E6F6F0"
+    },
+    {
+      "name": "Rubis",
+      "min": 103,
+      "max": 136,
+      "color": "#DC2626",
+      "bg": "#FEECEC"
+    },
+    {
+      "name": "Saphir",
+      "min": 137,
+      "max": 170,
+      "color": "#2563EB",
+      "bg": "#EBF2FE"
+    },
+    {
+      "name": "Acier",
+      "min": 171,
+      "max": 204,
+      "color": "#475569",
+      "bg": "#EEF1F5"
+    },
+    {
+      "name": "Base sup.",
+      "min": 205,
+      "max": 207,
+      "color": "#0F766E",
+      "bg": "#E6F5F3"
+    }
+  ]
+}
