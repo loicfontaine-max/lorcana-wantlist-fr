@@ -442,14 +442,12 @@
         <input type="text" id="searchInput" placeholder="Rechercher un n°, un set, une encre ou une promo (ex. 14, S5 14, C1, 205, Ambre)…" autocomplete="off" />
         <button class="clear-search" id="clearSearchBtn" type="button" aria-label="Effacer la recherche">✕</button>
       </div>
-      <button class="btn-sm" id="copyAllPriosBtn" type="button">Copier les priorités (P1–P6)</button>
     </div>
 
     <div id="searchResultsBox"></div>
 
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="priorities" type="button">Priorités (NF ≤ 30) <span class="badge" id="badgePrio">6</span></button>
-      <button class="tab-btn" data-tab="chapters" type="button">Chapitres (1–15) <span class="badge">15</span></button>
+      <button class="tab-btn active" data-tab="chapters" type="button">Chapitres (1–15) <span class="badge">15</span></button>
       <button class="tab-btn" data-tab="promos" type="button">Quêtes &amp; Promos <span class="badge" id="badgePromos">14</span></button>
       <button class="tab-btn" data-tab="summary" type="button">Synthèse globale</button>
       <button class="tab-btn" data-tab="admin" type="button">Mettre à jour</button>
@@ -515,7 +513,7 @@
     let META = DEFAULT_META;
     let STATE = null;          // résultat calculé (sets, quests, promos, totals, overMax)
     let SOURCE_MODE = "local"; // "live" | "local" | "custom"
-    let activeTab = "priorities";
+    let activeTab = "chapters";
     let chapterFilter = "all"; // all | nf | foil | sec
     let chapterView = "compact"; // compact | chips
     let openChapters = new Set([5, 6, 14]);
@@ -830,7 +828,6 @@
         </div>
       `).join("");
 
-      document.getElementById("badgePrio").textContent = STATE.priorities.length;
       document.getElementById("badgePromos").textContent = CATALOG.promos.length;
 
       document.getElementById("footerNote").innerHTML =
@@ -1425,8 +1422,7 @@
     }
 
     function renderActiveTab() {
-      if (activeTab === "priorities") renderPriorities();
-      else if (activeTab === "chapters") renderChapters();
+      if (activeTab === "chapters") renderChapters();
       else if (activeTab === "promos") renderPromos();
       else if (activeTab === "summary") renderSummary();
       else if (activeTab === "admin") renderAdmin();
@@ -1472,15 +1468,6 @@
       const si = document.getElementById("searchInput");
       si.addEventListener("input", () => renderSearch(si.value));
       document.getElementById("clearSearchBtn").addEventListener("click", () => { si.value = ""; renderSearch(""); si.focus(); });
-
-      // Copy priorities
-      document.getElementById("copyAllPriosBtn").addEventListener("click", () => {
-        const lines = [`Wantlist Disney Lorcana (FR, NM/Mint) — Priorités Non-Foils (${META.exportLabel || ""}) :`];
-        for (const p of STATE.priorities) {
-          lines.push(`• ${p.prio} — Set ${p.num} (${p.name}, ${p.nfMiss.length} NF) : ${formatInkLines(p.nfMiss, p.baseMax)}`);
-        }
-        copyText(lines.join("\n"), "Priorités P1–P6 copiées !");
-      });
 
       // Cart drawer
       const bd = document.getElementById("cartBackdrop");
