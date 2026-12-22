@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Synchronise le dernier export lorcery_collection (N).csv depuis Google Drive."""
+"""Synchronise le dernier export lorcery_collection (N).csv depuis Google Drive,
+met à jour meta.json et history.json, et alerte si une promo n'est pas cataloguée."""
 
 from __future__ import annotations
 
@@ -16,16 +17,30 @@ EXPORT_RE = re.compile(r"^lorcery_collection\s*\((\d+)\)\.csv$", re.IGNORECASE)
 SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
 CSV_PATH = Path("lorcery_collection.csv")
 META_PATH = Path("meta.json")
+CATALOG_PATH = Path("promos_catalog.json")
+HISTORY_PATH = Path("history.json")
 
 
-def compute_stats(csv_bytes: bytes) -> dict[str, int]:
-    """Calcule le nombre de lignes uniques et de copies physiques (NF / Foil)."""
+def compute_stats(csv_bytes: bytes, catalog: dict | None = None) -> dict:
+    """Calcule les lignes uniques, copies physiques et compteurs par catégorie."""
     text = csv_bytes.decode("utf-8-sig")
     reader = csv.DictReader(io.StringIO(text))
     unique_rows = 0
     total_copies = 0
     normal_copies = 0
     foil_copies = 0
+    nf_slots: set[tuple[str, str]] = set()
+    foil_slots: set[tuple[str, str]] = set()
+    sec_slots: set[tuple[str, str]] = set()
+    promo_slots: set[tuple[str, str]] = set()
+    unmapped_promos: list[str] = []
+
+    set_map = {s["code"]: s for s in (catalog or {}).get("sets", [])}
+    promo_ref_set = {
+        (e["ref"], e["variant"])
+        for p in (catalog or {}).get("promos", [])
+        for e in p.get("entries", [])
+    }
 
     for row in reader:
         if not any((v or "").strip() for v in row.values()):
@@ -36,17 +51,42 @@ def compute_stats(csv_bytes: bytes) -> dict[str, int]:
         except ValueError:
             count = 0
         total_copies += count
+        set_no = (row.get("Set Number") or "").strip()
+        card_no = (row.get("Card Number") or "").strip()
         variant = (row.get("Variant") or "").strip().lower()
         if variant == "foil":
             foil_copies += count
         else:
             normal_copies += count
 
+        if "/" in card_no:
+            promo_slots.add((card_no, variant))
+            if promo_ref_set and (card_no, variant) not in promo_ref_set:
+                unmapped_promos.append(f"{card_no} ({variant})")
+        elif set_no in set_map:
+            sc = set_map[set_no]
+            b_min = sc.get("baseMin", 1)
+            b_max = sc.get("baseMax", 204)
+            s_cnt = sc.get("secCount", 38)
+            if card_no.isdigit():
+                num = int(card_no)
+                if b_min <= num <= b_max:
+                    (foil_slots if variant == "foil" else nf_slots).add((set_no, card_no))
+                elif b_max < num <= b_max + s_cnt:
+                    sec_slots.add((set_no, card_no))
+            elif set_no == "003" and re.fullmatch(r"4[a-z]", card_no, re.IGNORECASE):
+                (foil_slots if variant == "foil" else nf_slots).add((set_no, card_no.lower()))
+
     return {
         "unique_rows": unique_rows,
         "total_copies": total_copies,
         "normal_copies": normal_copies,
         "foil_copies": foil_copies,
+        "nf_poss": len(nf_slots),
+        "foil_poss": len(foil_slots),
+        "sec_poss": len(sec_slots),
+        "promos_poss": len(promo_slots),
+        "unmapped_promos": unmapped_promos,
     }
 
 
@@ -95,7 +135,6 @@ def find_latest_export(service, folder_id: str) -> dict | None:
     if not candidates:
         return None
 
-    # Plus grand numéro d'export, puis modifiedTime le plus récent en cas de doublon
     candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
     export_num, _, chosen = candidates[0]
     chosen["exportNum"] = export_num
@@ -112,6 +151,32 @@ def download_file(service, file_id: str) -> bytes:
     while not done:
         _, done = downloader.next_chunk()
     return buf.getvalue()
+
+
+def update_history(export_label: str, updated_at: str, stats: dict, note: str) -> None:
+    history: list[dict] = []
+    if HISTORY_PATH.exists():
+        try:
+            data = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                history = data
+        except Exception:
+            history = []
+
+    entry = {
+        "exportLabel": export_label,
+        "date": updated_at,
+        "uniqueRows": stats["unique_rows"],
+        "physicalCopies": stats["total_copies"],
+        "nfPoss": stats["nf_poss"],
+        "foilPoss": stats["foil_poss"],
+        "secPoss": stats["sec_poss"],
+        "promosPoss": stats["promos_poss"],
+        "note": note,
+    }
+    history = [h for h in history if h.get("exportLabel") != export_label]
+    history.append(entry)
+    HISTORY_PATH.write_text(json.dumps(history[-50:], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main() -> int:
@@ -149,9 +214,16 @@ def main() -> int:
         print(f"Déjà à jour (SHA-256 identique : {new_hash[:12]}).")
         return 0
 
+    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8")) if CATALOG_PATH.exists() else None
     old_meta = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.exists() else {}
-    old_stats = compute_stats(old_bytes) if old_bytes else None
-    new_stats = compute_stats(new_bytes)
+    old_stats = compute_stats(old_bytes, catalog) if old_bytes else None
+    new_stats = compute_stats(new_bytes, catalog)
+
+    if new_stats["unmapped_promos"]:
+        print(
+            f"::warning::Nouvelles promos absentes de promos_catalog.json : "
+            f"{', '.join(new_stats['unmapped_promos'])}"
+        )
 
     prev_num = extract_prev_export_num(old_meta)
     if old_stats:
@@ -167,12 +239,13 @@ def main() -> int:
         delta_label = f"Import initial ({new_stats['total_copies']} cartes)"
 
     updated_at = (latest.get("modifiedTime") or "")[:10] or "unknown"
+    export_label = f"Export Lorcery #{export_num}"
 
     new_meta = {
-        "exportLabel": f"Export Lorcery #{export_num}",
+        "exportLabel": export_label,
         "updatedAt": updated_at,
         "deltaLabel": delta_label,
-        "language": old_meta.get("language", "Français (FR) uniquement"),
+        "language": old_meta.get("language", "Français (FR) + Promos exclusives [EN/JP/ZH] badgées"),
         "condition": old_meta.get("condition", "Near Mint (NM) / Mint"),
         "sourceFile": CSV_PATH.name,
         "totalUniqueRows": new_stats["unique_rows"],
@@ -181,8 +254,9 @@ def main() -> int:
 
     CSV_PATH.write_bytes(new_bytes)
     META_PATH.write_text(json.dumps(new_meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    update_history(export_label, updated_at, new_stats, delta_label)
 
-    print(f"Mis à jour vers Export Lorcery #{export_num} : {delta_label}")
+    print(f"Mis à jour vers {export_label} : {delta_label}")
     return 0
 
 

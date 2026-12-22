@@ -1,0 +1,20 @@
+{
+  "name": "Wantlist Disney Lorcana (FR)",
+  "short_name": "Lorcana FR",
+  "description": "Liste interactive des cartes Disney Lorcana manquantes à ma collection (FR + promos exclusives EN/JP/ZH).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1129",
+  "theme_color": "#141e3c",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

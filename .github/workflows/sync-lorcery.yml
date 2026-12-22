@@ -33,13 +33,13 @@ jobs:
 
       - name: Commit and push if updated
         run: |
-          if git diff --quiet -- lorcery_collection.csv meta.json; then
+          if git diff --quiet -- lorcery_collection.csv meta.json history.json; then
             echo "No changes to commit."
             exit 0
           fi
           EXPORT_LABEL=$(python -c "import json; print(json.load(open('meta.json'))['exportLabel'])")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add lorcery_collection.csv meta.json
+          git add lorcery_collection.csv meta.json history.json
           git commit -m "chore: update ${EXPORT_LABEL}"
           git push origin main

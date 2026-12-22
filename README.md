@@ -12,26 +12,41 @@ Application web statique **sans build, sans serveur backend et sans clé API**, 
 - Thème **Disney Lorcana** (*Grand Illuminarium*) avec deux ambiances : **☀️ Parchemin Clair** et **🌙 Nuit d'Encre**.
 - **Suivi live** des cartes manquantes en **Français (FR, Near Mint / Mint)** + **promos exclusives internationales** badgées `[EN]`, `[JP]`, `[ZH]`.
 - **Noms officiels français** intégrés pour les **3 341 cartes** (`cards_names_fr.json`) : visibles au survol, affichables en ligne sur les puces et recherchables instantanément.
+- **Aperçu d'image à la demande (Lorcast)** : clic sur l'icône œil d'une carte pour ouvrir une modale haute résolution avec encre, rareté, coût et lien Lorcast (mise en cache mémoire, zéro surcharge au chargement).
+- **URL partageables** : les filtres actifs (onglet, finition, encre, recherche, chapitre, langue promo, vue compacte) sont synchronisés dans l'URL via le bouton **🔗 Partager**.
+- **Copie rapide « Fins de sets »** : génère un récapitulatif compact prêt à poster sur Discord ou Vinted.
+- **Historique & graphique de progression** : suivi export par export dans `history.json` avec courbe SVG intégrée dans le **Récapitulatif**.
+- **PWA installable & hors-ligne** : `manifest.json`, icône SVG dorée et Service Worker (`sw.js`, stratégie *network-first* avec cache de secours).
 - **Filtres ergonomiques** : barre d'accès direct (`S1`–`S15`), filtres combinables par finition (*Standards NF*, *✦ Foil*, *❖ Secrètes*) et par couleur d'encre, tri *Presque complets d'abord*, bascule *Puces cliquables* / *Texte compact*.
 - **Ma sélection** : panier persistant en `localStorage` qui génère un message propre prêt à copier/envoyer aux vendeurs.
 - **Onglet Mise à jour CSV** : glisser-déposer d'un nouvel export Lorcery pour visualiser le diff et télécharger `meta.json`.
+- **CI automatisée** : validation JSON, Python, syntaxe JS et invariants moteur à chaque push/PR (`.github/workflows/ci.yml`).
 
 ## Structure du dépôt
 
 ```text
 lorcana-wantlist-live/
-├── index.html                        # Application complète (HTML/CSS/JS natifs + fallback hors-ligne)
-├── lorcery_collection.csv            # Export Lorcery brut lu en live via fetch()
-├── meta.json                         # Métadonnées affichées (exportLabel, updatedAt, totaux, delta)
-├── promos_catalog.json               # Référentiel vérifié (15 chapitres, 3 quêtes, 18 séries promo, langs[])
-├── cards_names_fr.json               # Dictionnaire officiel FR (3 341 noms de cartes)
-├── scripts/sync_from_drive.py        # Script de synchro Google Drive -> CSV + meta.json
-├── .github/workflows/sync-lorcery.yml# GitHub Action horaire (lecture seule Drive)
-├── .nojekyll                         # Désactive Jekyll sur GitHub Pages
-├── .gitignore                        # Exclut les fichiers système, caches et secrets
-├── README.md                         # Présentation du projet (ce fichier)
-├── MISE_A_JOUR_AUTO.md               # Guide d'activation de la synchro auto
-└── AGENTS.md                         # Guide technique exhaustif pour un futur LLM
+├── index.html                         # Coquille HTML légère (~7 Ko)
+├── assets/
+│   ├── style.css                      # Feuille de styles thème Grand Illuminarium
+│   ├── app.js                         # Moteur CSV, filtres, aperçu Lorcast, URL share, SVG
+│   └── icon.svg                       # Icône losange Lore dorée (favicon + PWA)
+├── manifest.json                      # Manifeste Web App (installable sur mobile)
+├── sw.js                              # Service Worker (network-first + mode hors-ligne)
+├── lorcery_collection.csv             # Export Lorcery brut lu en live via fetch()
+├── meta.json                          # Métadonnées affichées (exportLabel, updatedAt, totaux)
+├── history.json                       # Historique des exports pour le graphique SVG
+├── promos_catalog.json                # Référentiel vérifié (15 chapitres, 3 quêtes, 18 séries promo)
+├── cards_names_fr.json                # Dictionnaire officiel FR (3 341 noms de cartes)
+├── scripts/sync_from_drive.py         # Synchro Google Drive -> CSV + meta.json + history.json
+├── .github/workflows/
+│   ├── ci.yml                         # Validation JSON, Python, JS et invariants catalogue
+│   └── sync-lorcery.yml               # GitHub Action horaire (lecture seule Drive)
+├── .nojekyll                          # Désactive Jekyll sur GitHub Pages
+├── .gitignore                         # Exclut les fichiers système, caches et secrets
+├── README.md                          # Présentation du projet (ce fichier)
+├── MISE_A_JOUR_AUTO.md                # Guide d'activation de la synchro auto
+└── AGENTS.md                          # Guide technique exhaustif pour un futur LLM
 ```
 
 ## Règles de comptage & de langue (état Export #27)
@@ -46,13 +61,18 @@ lorcana-wantlist-live/
 - **Promos (18 séries · 338 références vérifiées)** : `169` éditées en FR + `169` exclusivités hors-FR badgées avec leurs langues officielles exactes (`[EN]`, `[JP]`, `[ZH]`, etc.).
 - **Inventaire actuel** : `3 077` références uniques (`3 125` exemplaires physiques), dont les `14` promos exclusives `EN` (`36/P2`, `10/C1`, `10–15/D23`, `1–6/CC2`) corrigées en `Language = en`.
 
-## Mise à jour rapide en local
+## Aperçu & mise à jour rapide en local
+
+> Comme l'application charge ses fichiers CSV/JSON via `fetch()`, ouvrez-la via un serveur HTTP local plutôt qu'en `file://` :
+> ```bash
+> python3 -m http.server 8000
+> ```
 
 1. Remplacer `lorcery_collection.csv` par le nouvel export `lorcery_collection (X).csv`.
-2. Mettre à jour `meta.json` (manuellement ou via l'onglet **Mise à jour CSV** du site).
+2. Mettre à jour `meta.json` et `history.json` (manuellement, via `scripts/sync_from_drive.py`, ou via l'onglet **Mise à jour CSV** du site).
 3. Vérifier la syntaxe & les totaux puis pousser sur `main` :
    ```bash
-   git add lorcery_collection.csv meta.json
+   git add lorcery_collection.csv meta.json history.json
    git commit -m "chore: update Export Lorcery #X"
    git push origin main
    ```
