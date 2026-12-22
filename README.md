@@ -61,7 +61,7 @@ lorcana-wantlist-live/
 - **Cartes spéciales hors-grille** : les `13` cartes Foil numérotées au-delà de `222 / 242 / 245` (toutes possédées) sont isolées en note hors secrètes standard.
 - **Chapitre 15 (*Entrez en Encresombre*, sortie FR 12/02/2027)** : pré-suivi automatiquement tant qu'aucune carte `015` n'est présente dans le CSV.
 - **Quêtes `Q1`, `Q2`, `Q3`** : `104 / 104` complètes (`Q3` numérotée `0–37`).
-- **Promos (18 séries · 338 références vérifiées)** : `169` éditées en FR + `169` exclusivités hors-FR badgées avec leurs langues officielles exactes (`[EN]`, `[JP]`, `[ZH]`, etc.).
+- **Promos (18 séries · 343 références vérifiées)** : `169` éditées en FR + `174` exclusivités hors-FR badgées avec leurs langues officielles exactes (`[EN]`, `[JP]`, `[ZH]`, etc.), incluant `0/D23` (*Oswald*), les trophées Worlds `0/C1` & `0/C2`, les variantes NF `[ZH]` de `1/C1` & `2/C1`, et les noms officiels FR + prix Cardmarket sur les `30` `FA` et `16` `RF`.
 - **Inventaire actuel** : `3 077` références uniques (`3 125` exemplaires physiques), dont les `14` promos exclusives `EN` (`36/P2`, `10/C1`, `10–15/D23`, `1–6/CC2`) corrigées en `Language = en`.
 
 ## Aperçu & mise à jour rapide en local

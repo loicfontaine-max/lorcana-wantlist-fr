@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Récupère les prix officiels Cardmarket (idGame=19, Disney Lorcana)
 et génère prices_cardmarket.json avec un prix EUR cohérent (médiane trend/avg7/avg30)
-et l'idProduct exact via LorcanaJSON EN."""
+et l'idProduct exact pour les chapitres, quêtes et promos (incluant FA et RF)."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from pathlib import Path
 
 CM_PRICE_GUIDE_URL = "https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_19.json"
 LORCANAJSON_EN_URL = "https://lorcanajson.org/files/current/en/allCards.json"
+CATALOG_PATH = Path("promos_catalog.json")
 OUT_PATH = Path("prices_cardmarket.json")
 
 
@@ -50,8 +51,10 @@ def main() -> int:
     }
 
     cards_out: dict[str, dict[str, list]] = {}
+    promos_out: dict[str, list] = {}
     cards_is_base: dict[tuple[str, str], bool] = {}
     mapped = 0
+
     for c in en_data.get("cards", []):
         ext = c.get("externalLinks") or {}
         cm_id = ext.get("cardmarketId")
@@ -62,28 +65,34 @@ def main() -> int:
         if not pg:
             continue
 
+        nf_price = pick_coherent_price(pg, is_foil=False)
+        foil_price = pick_coherent_price(pg, is_foil=True)
+        if nf_price is None and foil_price is None:
+            continue
+
+        p_group = str(c.get("promoGrouping") or "").strip().upper()
+        num = str(c.get("number") or "").strip()
+        var_letter = str(c.get("variant") or "").strip().upper()
+        if p_group and num:
+            ref = f"{num}{var_letter}/{p_group}"
+            promos_out[ref] = [nf_price, foil_price, cm_id]
+            mapped += 1
+            continue
+
         sc = str(c.get("setCode") or "").strip()
         if sc.isdigit():
             sc = sc.zfill(3)
-        num = str(c.get("number") or "").strip()
         if not sc or not num:
             continue
 
-        # Éviter qu'une réédition promo ou carte spéciale écrase la carte principale du set
         rarity = str(c.get("rarity") or "").strip().lower()
-        is_base = (rarity != "special") and (not c.get("promoGrouping")) and (not str(c.get("fullIdentifier") or "").endswith("P"))
+        is_base = (rarity != "special") and (not str(c.get("fullIdentifier") or "").endswith("P"))
         key = (sc, num)
         if key in cards_is_base and (cards_is_base[key] and not is_base):
             continue
         if key in cards_is_base and cards_is_base[key] == is_base and cm_id > cards_out[sc][num][2]:
             continue
 
-        nf_price = pick_coherent_price(pg, is_foil=False)
-        foil_price = pick_coherent_price(pg, is_foil=True)
-        if nf_price is None and foil_price is None:
-            continue
-
-        # Pour Set 3 Chiot dalmatien (4a..4e), dupliquer le prix sur les variantes
         entry = [nf_price, foil_price, cm_id]
         cards_out.setdefault(sc, {})[num] = entry
         cards_is_base[key] = is_base
@@ -91,6 +100,21 @@ def main() -> int:
             for suffix in ("a", "b", "c", "d", "e"):
                 cards_out[sc][f"4{suffix}"] = entry
         mapped += 1
+
+    # Ajouter les promos enrichies avec cmId explicite dans promos_catalog.json (ex. FA, RF)
+    if CATALOG_PATH.exists():
+        cat = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+        for p_set in cat.get("promos", []):
+            for e in p_set.get("entries", []):
+                cm_id = e.get("cmId")
+                ref = str(e.get("ref") or "").strip().upper()
+                if cm_id and ref and int(cm_id) in pg_by_id:
+                    pg = pg_by_id[int(cm_id)]
+                    nf_p = pick_coherent_price(pg, is_foil=False)
+                    f_p = pick_coherent_price(pg, is_foil=True)
+                    if nf_p is not None or f_p is not None:
+                        promos_out[ref] = [nf_p, f_p, int(cm_id)]
+                        mapped += 1
 
     created = str(cm_data.get("createdAt") or "")[:10]
     if not created:
@@ -101,12 +125,16 @@ def main() -> int:
         "source": "Cardmarket Price Guide #19 (médiane trend / avg7 / avg30)",
         "count": mapped,
         "cards": dict(sorted(cards_out.items())),
+        "promos": dict(sorted(promos_out.items())),
     }
     OUT_PATH.write_text(
         json.dumps(payload, ensure_ascii=False, separators=(",", ":"), sort_keys=False),
         encoding="utf-8",
     )
-    print(f"Wrote {OUT_PATH} ({OUT_PATH.stat().st_size} bytes, {mapped} cartes mappées, date={created})")
+    print(
+        f"Wrote {OUT_PATH} ({OUT_PATH.stat().st_size} bytes, "
+        f"{len(promos_out)} promos + {sum(len(v) for v in cards_out.values())} set cards, date={created})"
+    )
     return 0
 
 

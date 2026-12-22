@@ -85,7 +85,9 @@ function buildCardmarketUrl(item) {
   const lt = (item && item.langTag ? String(item.langTag).toUpperCase() : "FR");
   const cmLang = LANG_BY_CODE[lt] ? LANG_BY_CODE[lt].cmLang : 2;
   const langParam = cmLang ? `&language=${cmLang}` : "";
-  const entry = item && item.previewSet && item.previewNum ? getCardPriceEntry(item.previewSet, item.previewNum) : null;
+  const entry = item && (item.promoRef || (item.previewSet && item.previewNum))
+    ? getCardPriceEntry(item.promoRef ? "" : item.previewSet, item.promoRef || item.previewNum)
+    : null;
   if (entry && entry[2]) {
     return `https://www.cardmarket.com/fr/Lorcana/Products?idProduct=${encodeURIComponent(entry[2])}${langParam}&minCondition=2`;
   }
@@ -100,11 +102,20 @@ function fmtEur(val) {
 }
 
 function getCardPriceEntry(setCodeOrNum, tok) {
-  const raw = String(setCodeOrNum ?? "");
+  const tokStr = String(tok ?? "").trim();
+  const prMap = CARD_PRICES && CARD_PRICES.promos;
+  if (tokStr.includes("/") && prMap) {
+    return prMap[tokStr.toUpperCase()] || null;
+  }
+  const raw = String(setCodeOrNum ?? "").trim();
+  if (raw && !/^\d+$/.test(raw) && !raw.startsWith("Q") && prMap) {
+    const pHit = prMap[`${tokStr.toUpperCase()}/${raw.toUpperCase()}`];
+    if (pHit) return pHit;
+  }
   const code = /^\d+$/.test(raw) ? raw.padStart(3, "0") : raw;
   const map = CARD_PRICES && CARD_PRICES.cards && CARD_PRICES.cards[code];
   if (!map) return null;
-  return map[String(tok).toLowerCase()] || map[String(tok)] || null;
+  return map[tokStr.toLowerCase()] || map[tokStr] || null;
 }
 
 function getCardPrice(setCodeOrNum, tok, isFoil = false) {
@@ -311,6 +322,7 @@ function computeState(ownedRows, physicalCopies) {
 
   const sets = [];
   const overMax = [];
+  const overMaxMissing = [];
   let nfP14 = 0, nfM14 = 0, fP14 = 0, fM14 = 0, sP14 = 0, sM14 = 0, base14 = 0, sec14 = 0;
 
   for (const sc of CATALOG.sets) {
@@ -321,6 +333,7 @@ function computeState(ownedRows, physicalCopies) {
     const splits = sc.splitCards || {};
     const baseTokens = expectedBaseTokens(sc);
     const baseCount = baseTokens.length;
+    const overOwnedByNum = new Map();
 
     const nfSet = new Set(), fSet = new Set(), secSet = new Set();
     for (const r of list) {
@@ -336,6 +349,7 @@ function computeState(ownedRows, physicalCopies) {
         } else if (num > sc.baseMax && num <= sc.baseMax + sc.secCount) {
           secSet.add(num);
         } else if (num > sc.baseMax + sc.secCount) {
+          overOwnedByNum.set(num, r);
           overMax.push({ set: `Set ${sc.num}`, setNum: sc.num, num, cardNo: r.cardNo, variant: r.variant, name: r.name });
         }
       } else {
@@ -347,6 +361,12 @@ function computeState(ownedRows, physicalCopies) {
             else if (r.variant === "foil") fSet.add(tok);
           }
         }
+      }
+    }
+
+    for (const sp of (sc.specialCards || [])) {
+      if ((sp.langs || ["FR"]).includes("FR") && !overOwnedByNum.has(sp.num)) {
+        overMaxMissing.push({ set: `Set ${sc.num}`, setNum: sc.num, num: sp.num, variant: sp.variant, name: sp.name });
       }
     }
 
@@ -448,7 +468,7 @@ function computeState(ownedRows, physicalCopies) {
     rowKeys: rowKeySet,
     uniqueRows: ownedRows.length,
     physicalCopies,
-    sets, quests, promos, overMax, duplicates,
+    sets, quests, promos, overMax, overMaxMissing, duplicates,
     autoCorrectedEnStock,
     nonFrIgnoredSetRows,
     totals: {
@@ -473,13 +493,13 @@ function toggleCartItem(item) {
   });
 }
 
-function cardChipHtml({ key, label, cardName = "", finish, langTag = "", title = "", cls = "", group, sortNum, display, showNameInline = false, previewSet = "", previewNum = "" }) {
+function cardChipHtml({ key, label, cardName = "", finish, langTag = "", title = "", cls = "", group, sortNum, display, showNameInline = false, previewSet = "", previewNum = "", promoRef = "" }) {
   const sel = cart.has(key) ? " selected" : "";
   const nameHtml = (showNameInline && cardName) ? `<span class="chip-name">${esc(cardName)}</span>` : "";
   const finBadge = finish ? `<span class="fin">${esc(finish)}</span>` : "";
   const langBadge = langTag ? `<span class="lang-tag">[${esc(langTag)}]</span>` : "";
   const tip = title || (cardName ? `${label} — ${cardName}` : label);
-  const itemObj = { key, label, cardName, finish, langTag, group, sortNum, display, previewSet, previewNum };
+  const itemObj = { key, label, cardName, finish, langTag, group, sortNum, display, previewSet, previewNum, promoRef };
   CHIP_REGISTRY.set(key, itemObj);
   const chipBtn = `<button type="button" class="card-chip ${cls}${langTag ? " nonfr-chip" : ""}${sel}" data-key="${esc(key)}" title="${esc(tip)}"><span>${esc(label)}</span>${nameHtml}${finBadge}${langBadge}</button>`;
   if (!previewSet && !cardName) return chipBtn;
@@ -617,7 +637,9 @@ async function openCardPreview(item) {
   const metaEl = document.getElementById("previewMeta");
 
   titleEl.textContent = item.cardName ? `${item.label} — ${item.cardName}` : item.label;
-  const pe = item.previewSet && item.previewNum ? getCardPriceEntry(item.previewSet, item.previewNum) : null;
+  const pe = (item.promoRef || (item.previewSet && item.previewNum))
+    ? getCardPriceEntry(item.promoRef ? "" : item.previewSet, item.promoRef || item.previewNum)
+    : null;
   const priceParts = [];
   if (pe) {
     if (pe[0] != null) priceParts.push(`NF ${fmtEur(pe[0])}`);
@@ -1131,8 +1153,9 @@ function renderPromos() {
               ${pr.filteredMissing.map((e, i) => cardChipHtml({
                 key: `PR|${e.ref}|${e.variant}`,
                 label: e.ref,
-                previewSet: pr.code,
-                previewNum: e.ref.split("/")[0],
+                promoRef: e.ref,
+                previewSet: e.setCode ? String(parseInt(e.setCode, 10)) : pr.code,
+                previewNum: e.baseNum ? String(e.baseNum) : e.ref.split("/")[0],
                 cardName: e.name || "",
                 finish: e.finish === "Unique" ? "" : (e.variant === "foil" ? `✦ ${e.finish}` : e.finish),
                 langTag: e.lang && e.lang !== "FR" ? e.lang : "",
@@ -1507,6 +1530,9 @@ function renderSearch(qRaw) {
           hits.push({
             key: `PR|${e.ref}|${e.variant}`,
             label: e.ref,
+            promoRef: e.ref,
+            previewSet: e.setCode ? String(parseInt(e.setCode, 10)) : pr.code,
+            previewNum: e.baseNum ? String(e.baseNum) : e.ref.split("/")[0],
             cardName: e.name || "",
             finish: e.finish === "Unique" ? "" : (e.variant === "foil" ? `✦ ${e.finish}` : e.finish),
             langTag: e.lang && e.lang !== "FR" ? e.lang : "",
@@ -1555,6 +1581,9 @@ function renderSearch(qRaw) {
           hits.push({
             key: `PR|${e.ref}|${e.variant}`,
             label: e.ref,
+            promoRef: e.ref,
+            previewSet: e.setCode ? String(parseInt(e.setCode, 10)) : pr.code,
+            previewNum: e.baseNum ? String(e.baseNum) : e.ref.split("/")[0],
             cardName: e.name || "",
             finish: e.finish === "Unique" ? "" : (e.variant === "foil" ? `✦ ${e.finish}` : e.finish),
             langTag: e.lang && e.lang !== "FR" ? e.lang : "",
@@ -1786,8 +1815,8 @@ function computeMultiLangStats() {
   ALL_LANGS.forEach(l => { byLang[l.code] = { poss: 0, total: 0 }; });
 
   const setRows = STATE.sets.map(sc => {
-    const fullTotal = sc.baseCount * 2 + sc.secCount;
     const partial = sc.langsPartial || {};
+    const specs = sc.specialCards || [];
     const cells = {};
     for (const l of ALL_LANGS) {
       const isFull = Array.isArray(sc.langs) && sc.langs.includes(l.code);
@@ -1796,6 +1825,8 @@ function computeMultiLangStats() {
         cells[l.code] = { na: true };
         continue;
       }
+      const specCount = specs.filter(sp => (sp.langs || ["FR"]).includes(l.code)).length;
+      const fullTotal = sc.baseCount * 2 + sc.secCount + specCount;
       const nfOwned = ownedSetCards.get(`${sc.code}|${l.csv}|normal`)?.size || 0;
       const fOwned = ownedSetCards.get(`${sc.code}|${l.csv}|foil`)?.size || 0;
       const poss = Math.min(fullTotal, nfOwned + fOwned);

@@ -32,7 +32,7 @@ Ce document condense tout ce qu'il faut savoir pour comprendre, maintenir, audit
 | `lorcery_collection.csv` | Export brut de l'app **Lorcery** (UTF-8, virgules, RFC-4180). Lu **dynamiquement** via `fetch('./lorcery_collection.csv?t=...')` au chargement. | Auto (`sync_from_drive.py`) ou manuel |
 | `meta.json` | Métadonnées d'en-tête (`exportLabel`, `updatedAt`, `deltaLabel`, `language`, `condition`, `sourceFile`, `totalUniqueRows`, `totalPhysicalCopies`). | Auto (`sync_from_drive.py`) ou manuel |
 | `history.json` | Historique des exports (plafonné aux 50 derniers) pour le graphique SVG de progression (`nf_poss`, `foil_poss`, `sec_poss`, `promos_poss`, `rows`, `copies`, etc.). | Auto (`sync_from_drive.py`) ou manuel |
-| `promos_catalog.json` | Source de vérité des **15 chapitres**, **3 quêtes (`Q1–Q3`)**, **18 séries promo (`338` entrées)**, **couleurs d'encre**, et **disponibilité officielle par langue (`langs[]`, `langsPartial`)**. | Manuel / LLM (à chaque sortie de nouveau set/promo) |
+| `promos_catalog.json` | Source de vérité des **15 chapitres** (avec `specialCards` explicites pour les `13` cartes hors-grille), **3 quêtes (`Q1–Q3`)**, **18 séries promo (`343` entrées)**, **couleurs d'encre**, et **disponibilité officielle par langue (`langs[]`, `langsPartial`)**. | Manuel / LLM (à chaque sortie de nouveau set/promo) |
 | `cards_names_fr.json` | Dictionnaire `{ "001": { "1": "Ariel - ...", ... }, "003": { "4a": "...", ... }, "009": { "0": "Bruno Madrigal - ...", ... }, "Q1": {...}, ... }` (**3 341 cartes**). | Régénéré depuis LorcanaJSON FR |
 | `cards_rarities.json` | Raretés officielles FR par set/numéro (`Commune`, `Inhabituelle`, `Rare`, `Très Rare`, `Légendaire`, `Épique`, `Enchantée`, `Iconique`, `Spécial`). | Régénéré depuis LorcanaJSON FR |
 | `scripts/sync_from_drive.py` | Script Python qui récupère le dernier `lorcery_collection (N).csv` (ou Google Sheet `lorcery_collection (N)` exporté en CSV) sur Google Drive, empêche les retours arrière (`export_num < prev_num`), recalcule `meta.json`, met à jour `history.json` (max 50 entrées) et alerte si des promos ne sont pas mappées. Si `GDRIVE_SA_KEY` est absent, affiche `::warning::` et **sort avec code `0`**. | Rarement |
@@ -119,9 +119,9 @@ Tableau JSON d'entrées chronologiques (plafonné aux 50 dernières par `sync_fr
 4. **Set 16** : nom FR officiel annoncé dans LorcanaJSON (`Aventure Cosmique`) mais `0` carte au 21/12/2026 — ne pas l'ajouter tant que les cartes ne sont pas publiées.
 5. **Quêtes `Q1`–`Q3` (`104 / 104`, toutes possédées)** :
    - `Q1` (`1–31`), `Q2` (`1–35`), `Q3` (`0–37`, `0` = *Liane*).
-6. **Promos (`18` séries, `338` références : `169` FR + `169` hors-FR)** :
-   - Finitions NF vérifiées (NE PAS remettre en `foil`) : `1/P1`, `11–13/P1`, `15–17/P2`, `24A/P2`, `32/P2`, `38/P2`, `4/P3`, `23/P3`, `33/P3`, `53/P3`, `61/P3`, `7/P4`, `15/P4`, `6/RPH`, `3–4/C1` NF, `8–10/C1` NF, `5–10/C2`, `15–18/C2`, `20/C2`, `1–5/C3`, `11–12/C3`.
-   - Séries complètes : `P1` (41), `P2` (41), `P3` (63), `P4` (12 — `2..6/P4` non révélés), `P5` (1), `PD1` (23), `PD2` (1), `RPH` (7), `DIS` (22), `D23` (16), `C1` (15), `C2` (20), `C3` (17), `FA` (30), `RF` (16), `CC1` (6), `CC2` (6), `RAV` (1).
+6. **Promos (`18` séries, `343` références : `169` FR + `174` hors-FR)** :
+   - Finitions NF vérifiées (NE PAS remettre en `foil`) : `1/P1`, `11–13/P1`, `15–17/P2`, `24A/P2`, `32/P2`, `38/P2`, `4/P3`, `23/P3`, `33/P3`, `53/P3`, `61/P3`, `7/P4`, `15/P4`, `6/RPH`, `1–2/C1` NF `[ZH]`, `3–4/C1` NF, `8–10/C1` NF, `5–10/C2`, `15–18/C2`, `20/C2`, `1–5/C3`, `11–12/C3`.
+   - Séries complètes : `P1` (41), `P2` (41), `P3` (63), `P4` (12 — `2..6/P4` non révélés), `P5` (1), `PD1` (23), `PD2` (1), `RPH` (7), `DIS` (22), `D23` (17 : `0/D23` + `1–16/D23`), `C1` (18 : `0/C1` + `1–10/C1` avec 7 doubles finitions), `C2` (21 : `0/C2` + `1–20/C2`), `C3` (17), `FA` (30 avec noms FR et `cmId`), `RF` (16 avec noms FR et `cmId`), `CC1` (6), `CC2` (6), `RAV` (1).
    - **Règle de validation de langue** dans `computeState()` :
      - Chapitres `001–015`, Quêtes `Q1–Q3` et promos avec `lang === "FR"` → **exigent `Language = fr`**.
      - Promos exclusives hors-FR (`lang !== "FR"`) → acceptent **`en`/`ja`/`zh` ET `fr`** (compatibilité rétroactive avec l'ancien bug de tag par défaut de Lorcery, qui est tracé dans `STATE.autoCorrectedEnStock`).

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-21",
+  "version": "2026-12-22",
   "sets": [
     {
       "code": "001",
@@ -72,6 +72,20 @@
         "IT",
         "JP",
         "ZH"
+      ],
+      "specialCards": [
+        {
+          "num": 223,
+          "variant": "foil",
+          "finish": "Silver",
+          "name": "Porcinet - Capitaine pirate de Winnie",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
+        }
       ]
     },
     {
@@ -92,6 +106,44 @@
         "IT",
         "JP",
         "ZH"
+      ],
+      "specialCards": [
+        {
+          "num": 223,
+          "variant": "foil",
+          "finish": "Silver",
+          "name": "Yen Sid - Puissant Sorcier",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
+        },
+        {
+          "num": 224,
+          "variant": "foil",
+          "finish": "Silver",
+          "name": "Mulan - Archère d'élite",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
+        },
+        {
+          "num": 225,
+          "variant": "foil",
+          "finish": "Silver",
+          "name": "Mickey Mouse - Sorcier Espiègle",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
+        }
       ]
     },
     {
@@ -112,6 +164,20 @@
         "IT",
         "JP",
         "ZH"
+      ],
+      "specialCards": [
+        {
+          "num": 223,
+          "variant": "foil",
+          "finish": "Glitter",
+          "name": "Moitié de la Couronne d'Hexasort",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ]
+        }
       ]
     },
     {
@@ -155,7 +221,31 @@
       ],
       "langsPartial": {
         "IT": "222/224 (les 2 hors-grille 223–224 liées à Q2 n'existent pas en IT)"
-      }
+      },
+      "specialCards": [
+        {
+          "num": 223,
+          "variant": "foil",
+          "finish": "SeaWave",
+          "name": "Volt - Superchien",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
+        },
+        {
+          "num": 224,
+          "variant": "foil",
+          "finish": "SeaWave",
+          "name": "Elsa - Faiseuse de glace",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
+        }
+      ]
     },
     {
       "code": "008",
@@ -178,7 +268,31 @@
       ],
       "langsPartial": {
         "IT": "222/224 (les 2 hors-grille 223–224 liées à Q2 n'existent pas en IT)"
-      }
+      },
+      "specialCards": [
+        {
+          "num": 223,
+          "variant": "foil",
+          "finish": "SeaWave",
+          "name": "Dingo - Chef avant-gardiste",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
+        },
+        {
+          "num": 224,
+          "variant": "foil",
+          "finish": "SeaWave",
+          "name": "Pinocchio - Avec des liens",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
+        }
+      ]
     },
     {
       "code": "009",
@@ -246,7 +360,20 @@
       "langsPartial": {
         "JP": "Sélection compilée Takara Tomy avant synchro mondiale au Set 12",
         "IT": "242/243 (hors-grille 243 liée à Q3 absente en IT)"
-      }
+      },
+      "specialCards": [
+        {
+          "num": 243,
+          "variant": "foil",
+          "finish": "Satin",
+          "name": "Sven - Renne en plein saut",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
+        }
+      ]
     },
     {
       "code": "012",
@@ -269,7 +396,20 @@
       ],
       "langsPartial": {
         "IT": "Hors-grille Q3 (243 Set 12, 246–247 Set 13) absentes en IT"
-      }
+      },
+      "specialCards": [
+        {
+          "num": 243,
+          "variant": "foil",
+          "finish": "Satin",
+          "name": "M. Indestructible - Super fort",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
+        }
+      ]
     },
     {
       "code": "013",
@@ -292,7 +432,31 @@
       ],
       "langsPartial": {
         "IT": "Hors-grille Q3 (243 Set 12, 246–247 Set 13) absentes en IT"
-      }
+      },
+      "specialCards": [
+        {
+          "num": 246,
+          "variant": "foil",
+          "finish": "Satin",
+          "name": "Jean-Christophe - Sage mellifique",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
+        },
+        {
+          "num": 247,
+          "variant": "foil",
+          "finish": "Satin",
+          "name": "Violette Parr - Super résiliente",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ]
+        }
+      ]
     },
     {
       "code": "014",
@@ -322,7 +486,7 @@
       "secCount": 38,
       "release": "2027-02-12",
       "upcoming": true,
-      "note": "Sortie FR le 12/02/2027 (+ 6 cartes Illustrious /23 en Collector Boosters)",
+      "note": "Sortie FR 12/02/2027 · 204 base + 38 secrètes (18 Épiques, 18 Enchantées, 2 Iconiques ; hors 6 Illustrious sérialisées XX/23 EN)",
       "baseMin": 1,
       "baseCount": 204,
       "langs": [
@@ -1275,7 +1439,8 @@
             "FR",
             "EN",
             "DE",
-            "IT"
+            "IT",
+            "JP"
           ]
         },
         {
@@ -1797,8 +1962,7 @@
             "FR",
             "EN",
             "DE",
-            "IT",
-            "JP"
+            "IT"
           ]
         },
         {
@@ -3026,8 +3190,18 @@
     {
       "code": "D23",
       "name": "D23 Collection",
-      "note": "Exclusivité EN (Foil)",
+      "note": "Exclusivité EN (17 Foil : 0/D23 Gold Membership 2027 + 1–16/D23)",
       "entries": [
+        {
+          "ref": "0/D23",
+          "variant": "foil",
+          "finish": "Foil",
+          "lang": "EN",
+          "langs": [
+            "EN"
+          ],
+          "name": "Oswald - Unpredictable Rabbit"
+        },
         {
           "ref": "1/D23",
           "variant": "foil",
@@ -3193,8 +3367,28 @@
     {
       "code": "C1",
       "name": "Challenge Series 1",
-      "note": "Exclusivité EN · 5 doubles finitions NF+Foil (3, 4, 8, 9, 10)",
+      "note": "Hors-FR · 0/C1 Trophée Worlds 2025 + 7 doubles finitions NF+Foil (1–4, 8–10/C1)",
       "entries": [
+        {
+          "ref": "0/C1",
+          "variant": "foil",
+          "finish": "Foil",
+          "lang": "EN",
+          "langs": [
+            "EN"
+          ],
+          "name": "Mickey Mouse - Brave Little Tailor"
+        },
+        {
+          "ref": "1/C1",
+          "variant": "normal",
+          "finish": "Non-Foil",
+          "lang": "ZH",
+          "langs": [
+            "ZH"
+          ],
+          "name": "Dragon Fire"
+        },
         {
           "ref": "1/C1",
           "variant": "foil",
@@ -3205,6 +3399,16 @@
             "EN",
             "JP"
           ]
+        },
+        {
+          "ref": "2/C1",
+          "variant": "normal",
+          "finish": "Non-Foil",
+          "lang": "ZH",
+          "langs": [
+            "ZH"
+          ],
+          "name": "Let It Go"
         },
         {
           "ref": "2/C1",
@@ -3362,8 +3566,18 @@
     {
       "code": "C2",
       "name": "Challenge Series 2",
-      "note": "Exclusivité EN · 11 NF (5–10, 15–18, 20/C2) + 9 Foil",
+      "note": "Hors-FR · 0/C2 Trophée Worlds 2026 + 11 NF (5–10, 15–18, 20/C2) + 9 Foil",
       "entries": [
+        {
+          "ref": "0/C2",
+          "variant": "foil",
+          "finish": "Foil",
+          "lang": "EN",
+          "langs": [
+            "EN"
+          ],
+          "name": "Mickey Mouse - Brave Little Prince"
+        },
         {
           "ref": "1/C2",
           "variant": "foil",
@@ -3614,10 +3828,11 @@
           "ref": "3/C3",
           "variant": "normal",
           "finish": "NF",
-          "lang": "EN",
+          "lang": "EN/JP",
           "name": "Be Prepared",
           "langs": [
-            "EN"
+            "EN",
+            "JP"
           ]
         },
         {
@@ -3772,7 +3987,7 @@
     {
       "code": "FA",
       "name": "Extended Art",
-      "note": "Finition unique (Foil)",
+      "note": "30 cartes Extended Art (Foil : Sets 8, 11, 12, 13)",
       "entries": [
         {
           "ref": "1/FA",
@@ -3786,7 +4001,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Loulou - Canard trop cool",
+          "setCode": "008",
+          "baseNum": "1",
+          "cmId": 826335
         },
         {
           "ref": "2/FA",
@@ -3800,7 +4019,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Fifi - Adorable frimeur",
+          "setCode": "008",
+          "baseNum": "2",
+          "cmId": 826337
         },
         {
           "ref": "3/FA",
@@ -3814,7 +4037,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Riri - Leader sérieux",
+          "setCode": "008",
+          "baseNum": "3",
+          "cmId": 826339
         },
         {
           "ref": "4/FA",
@@ -3828,7 +4055,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Néron - Redoutable crocodile",
+          "setCode": "008",
+          "baseNum": "65",
+          "cmId": 826402
         },
         {
           "ref": "5/FA",
@@ -3842,7 +4073,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Brutus - Redoutable crocodile",
+          "setCode": "008",
+          "baseNum": "125",
+          "cmId": 826463
         },
         {
           "ref": "6/FA",
@@ -3856,7 +4091,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Iduna - Reine inquiète",
+          "setCode": "011",
+          "baseNum": "113",
+          "cmId": 879285
         },
         {
           "ref": "7/FA",
@@ -3870,7 +4109,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Agnarr - Roi d'Arendelle",
+          "setCode": "011",
+          "baseNum": "114",
+          "cmId": 879286
         },
         {
           "ref": "8/FA",
@@ -3884,7 +4127,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Petit Gourou - Petit coup de main",
+          "setCode": "011",
+          "baseNum": "137",
+          "cmId": 879283
         },
         {
           "ref": "9/FA",
@@ -3898,7 +4145,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Maman Gourou - Cueilleuse paisible",
+          "setCode": "011",
+          "baseNum": "138",
+          "cmId": 879284
         },
         {
           "ref": "10/FA",
@@ -3912,7 +4163,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Blanche-Neige - Rayonnante comme le matin",
+          "setCode": "012",
+          "baseNum": "37",
+          "cmId": 885830
         },
         {
           "ref": "11/FA",
@@ -3926,7 +4181,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Simplet - Attiré par la musique",
+          "setCode": "012",
+          "baseNum": "38",
+          "cmId": 885832
         },
         {
           "ref": "12/FA",
@@ -3940,7 +4199,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Timide - Roule sur les rails",
+          "setCode": "012",
+          "baseNum": "39",
+          "cmId": 885833
         },
         {
           "ref": "13/FA",
@@ -3954,7 +4217,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Prof - Prend des notes",
+          "setCode": "012",
+          "baseNum": "40",
+          "cmId": 885835
         },
         {
           "ref": "14/FA",
@@ -3968,7 +4235,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Grincheux - Mineur à la tête dure",
+          "setCode": "012",
+          "baseNum": "41",
+          "cmId": 885837
         },
         {
           "ref": "15/FA",
@@ -3982,7 +4253,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Atchoum - Étonnamment bruyant",
+          "setCode": "012",
+          "baseNum": "42",
+          "cmId": 885839
         },
         {
           "ref": "16/FA",
@@ -3996,7 +4271,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Joyeux - Aventurier jovial",
+          "setCode": "012",
+          "baseNum": "43",
+          "cmId": 885840
         },
         {
           "ref": "17/FA",
@@ -4010,7 +4289,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Dormeur - Dans un profond sommeil",
+          "setCode": "012",
+          "baseNum": "44",
+          "cmId": 885841
         },
         {
           "ref": "18/FA",
@@ -4024,7 +4307,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Peter Pan - Cherche par monts et par vaux",
+          "setCode": "012",
+          "baseNum": "81",
+          "cmId": 886627
         },
         {
           "ref": "19/FA",
@@ -4038,7 +4325,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Pégase - Cherche entre ciel et terre",
+          "setCode": "012",
+          "baseNum": "106",
+          "cmId": 886628
         },
         {
           "ref": "20/FA",
@@ -4052,7 +4343,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Pimprenelle - Fée fougueuse",
+          "setCode": "012",
+          "baseNum": "139",
+          "cmId": 886629
         },
         {
           "ref": "21/FA",
@@ -4066,7 +4361,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Pâquerette - Fée débonnaire",
+          "setCode": "012",
+          "baseNum": "140",
+          "cmId": 886630
         },
         {
           "ref": "22/FA",
@@ -4080,7 +4379,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Flora - Fée à la volonté de fer",
+          "setCode": "012",
+          "baseNum": "141",
+          "cmId": 886631
         },
         {
           "ref": "23/FA",
@@ -4094,7 +4397,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Omnidroïde - V.9",
+          "setCode": "012",
+          "baseNum": "184",
+          "cmId": 885843
         },
         {
           "ref": "24/FA",
@@ -4108,7 +4415,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "M. Indestructible - Élimine les déchets",
+          "setCode": "012",
+          "baseNum": "185",
+          "cmId": 885844
         },
         {
           "ref": "25/FA",
@@ -4122,7 +4433,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Carl Fredricksen - Mari aimant",
+          "setCode": "013",
+          "baseNum": "74",
+          "cmId": 897251
         },
         {
           "ref": "26/FA",
@@ -4136,7 +4451,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Ellie Fredricksen - Femme aimante",
+          "setCode": "013",
+          "baseNum": "75",
+          "cmId": 897253
         },
         {
           "ref": "27/FA",
@@ -4150,7 +4469,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Yzma - Cliente exigeante",
+          "setCode": "013",
+          "baseNum": "110",
+          "cmId": 897305
         },
         {
           "ref": "28/FA",
@@ -4164,7 +4487,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Kuzco - Client difficile",
+          "setCode": "013",
+          "baseNum": "111",
+          "cmId": 897307
         },
         {
           "ref": "29/FA",
@@ -4178,7 +4505,11 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Belle Marianne - Créée par la Plante",
+          "setCode": "013",
+          "baseNum": "158",
+          "cmId": 897358
         },
         {
           "ref": "30/FA",
@@ -4192,14 +4523,18 @@
             "IT",
             "JP",
             "ZH"
-          ]
+          ],
+          "name": "Robin des Bois - Créé par la Plante",
+          "setCode": "013",
+          "baseNum": "159",
+          "cmId": 897360
         }
       ]
     },
     {
       "code": "RF",
       "name": "Rainbow Foils",
-      "note": "Finition unique (Rainbow Foil)",
+      "note": "16 cartes Rainbow Foil (Coffrets Démarrage Sets 9, 10, 12, 14)",
       "entries": [
         {
           "ref": "1/RF",
@@ -4212,7 +4547,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Ariel - Sirène chantante",
+          "setCode": "009",
+          "baseNum": "15",
+          "cmId": 845952
         },
         {
           "ref": "2/RF",
@@ -4225,7 +4564,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Max Dingo - Ado rebelle",
+          "setCode": "009",
+          "baseNum": "75",
+          "cmId": 845954
         },
         {
           "ref": "3/RF",
@@ -4238,7 +4581,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Powerline - La plus grande rockstar de la planète",
+          "setCode": "009",
+          "baseNum": "110",
+          "cmId": 845955
         },
         {
           "ref": "4/RF",
@@ -4251,7 +4598,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Mulan - Diplomate prévenante",
+          "setCode": "009",
+          "baseNum": "142",
+          "cmId": 845953
         },
         {
           "ref": "5/RF",
@@ -4264,7 +4615,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Simba - Roi en devenir",
+          "setCode": "010",
+          "baseNum": "20",
+          "cmId": 864479
         },
         {
           "ref": "6/RF",
@@ -4277,7 +4632,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Mégara - Gardienne du secret",
+          "setCode": "010",
+          "baseNum": "86",
+          "cmId": 864480
         },
         {
           "ref": "7/RF",
@@ -4290,7 +4649,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Judy Hopps - Découvrant des indices",
+          "setCode": "010",
+          "baseNum": "156",
+          "cmId": 864481
         },
         {
           "ref": "8/RF",
@@ -4303,7 +4666,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Robin des Bois - Archer éphémère",
+          "setCode": "010",
+          "baseNum": "171",
+          "cmId": 864482
         },
         {
           "ref": "9/RF",
@@ -4316,7 +4683,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Jessie - Cowgirl énergique",
+          "setCode": "012",
+          "baseNum": "20",
+          "cmId": 888681
         },
         {
           "ref": "10/RF",
@@ -4329,7 +4700,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Mme Indestructible - Super extensible",
+          "setCode": "012",
+          "baseNum": "49",
+          "cmId": 888680
         },
         {
           "ref": "11/RF",
@@ -4342,7 +4717,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Buzz l'Éclair - J'arrive",
+          "setCode": "012",
+          "baseNum": "85",
+          "cmId": 888678
         },
         {
           "ref": "12/RF",
@@ -4355,7 +4734,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Jack-Jack Parr - Potentiellement indestructible",
+          "setCode": "012",
+          "baseNum": "121",
+          "cmId": 888679
         },
         {
           "ref": "13/RF",
@@ -4368,7 +4751,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Merlin - Profondément curieux",
+          "setCode": "014",
+          "baseNum": "57",
+          "cmId": 917463
         },
         {
           "ref": "14/RF",
@@ -4381,7 +4768,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Madame Mime - Roublarde pleine de ressources",
+          "setCode": "014",
+          "baseNum": "59",
+          "cmId": 917464
         },
         {
           "ref": "15/RF",
@@ -4394,7 +4785,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Minnie - Visionnaire urbaniste",
+          "setCode": "014",
+          "baseNum": "155",
+          "cmId": 917462
         },
         {
           "ref": "16/RF",
@@ -4407,7 +4802,11 @@
             "DE",
             "IT",
             "ZH"
-          ]
+          ],
+          "name": "Baymax - Gonflé à bloc",
+          "setCode": "014",
+          "baseNum": "158",
+          "cmId": 917460
         }
       ]
     },
