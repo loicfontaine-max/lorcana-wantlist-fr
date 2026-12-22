@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Secrets / credentials (never commit)
+.env
+.env.*
+*.sa.json
+*service-account*.json
+*credentials*.json
+
+# Temporary logs
+*.log

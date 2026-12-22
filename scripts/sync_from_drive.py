@@ -9,13 +9,9 @@ import io
 import json
 import os
 import re
-import sys
 from pathlib import Path
 
-from google.oauth2 import service_account
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaIoBaseDownload
-
+DEFAULT_FOLDER_ID = "192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA"
 EXPORT_RE = re.compile(r"^lorcery_collection\s*\((\d+)\)\.csv$", re.IGNORECASE)
 SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
 CSV_PATH = Path("lorcery_collection.csv")
@@ -107,6 +103,8 @@ def find_latest_export(service, folder_id: str) -> dict | None:
 
 
 def download_file(service, file_id: str) -> bytes:
+    from googleapiclient.http import MediaIoBaseDownload
+
     buf = io.BytesIO()
     request = service.files().get_media(fileId=file_id)
     downloader = MediaIoBaseDownload(buf, request)
@@ -120,13 +118,15 @@ def main() -> int:
     sa_key_raw = os.environ.get("GDRIVE_SA_KEY", "").strip()
     if not sa_key_raw:
         print(
-            "ERREUR: le secret GitHub GDRIVE_SA_KEY n'est pas configuré.\n"
-            "Voir MISE_A_JOUR_AUTO.md (Option 1) pour la mise en place.",
-            file=sys.stderr,
+            "::warning::Secret GitHub GDRIVE_SA_KEY non configuré — "
+            "synchronisation Google Drive ignorée (voir MISE_A_JOUR_AUTO.md Option 1)."
         )
-        return 1
+        return 0
 
-    folder_id = os.environ.get("GDRIVE_FOLDER_ID", "192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA").strip()
+    folder_id = os.environ.get("GDRIVE_FOLDER_ID", DEFAULT_FOLDER_ID).strip() or DEFAULT_FOLDER_ID
+    from google.oauth2 import service_account
+    from googleapiclient.discovery import build
+
     sa_info = json.loads(sa_key_raw)
     creds = service_account.Credentials.from_service_account_info(sa_info, scopes=SCOPES)
     service = build("drive", "v3", credentials=creds, cache_discovery=False)
