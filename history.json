@@ -1,5 +1,16 @@
 [
   {
+    "exportLabel": "Export Lorcery #26",
+    "date": "2026-12-18",
+    "uniqueRows": 3077,
+    "physicalCopies": 3125,
+    "nfPoss": 2098,
+    "foilPoss": 749,
+    "secPoss": 38,
+    "promosPoss": 75,
+    "note": "Base Export #26 (avant correction tag EN sur 14 promos)"
+  },
+  {
     "exportLabel": "Export Lorcery #27",
     "date": "2026-12-21",
     "uniqueRows": 3077,
@@ -9,16 +20,5 @@
     "secPoss": 38,
     "promosPoss": 75,
     "note": "14 promos exclusives EN corrigées en lang=en"
-  },
-  {
-    "exportLabel": "Export Lorcery #26",
-    "date": "2026-12-18",
-    "uniqueRows": 3077,
-    "physicalCopies": 3125,
-    "nfPoss": 2098,
-    "foilPoss": 749,
-    "secPoss": 38,
-    "promosPoss": 75,
-    "note": "+0 cartes vs #27 (+0 NF, +0 Foils)"
   }
 ]

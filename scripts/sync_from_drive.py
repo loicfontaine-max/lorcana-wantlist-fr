@@ -204,6 +204,15 @@ def main() -> int:
     export_num = latest["exportNum"]
     print(f"Dernier export trouvé : {latest['name']} (modifiedTime={latest.get('modifiedTime')})")
 
+    old_meta = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.exists() else {}
+    prev_num = extract_prev_export_num(old_meta)
+    if prev_num is not None and export_num < prev_num:
+        print(
+            f"Export Drive #{export_num} plus ancien que l'export actuel #{prev_num} — "
+            "synchronisation ignorée pour éviter un retour arrière."
+        )
+        return 0
+
     new_bytes = download_file(service, latest["id"])
     new_hash = hashlib.sha256(new_bytes).hexdigest()
 
@@ -215,7 +224,6 @@ def main() -> int:
         return 0
 
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8")) if CATALOG_PATH.exists() else None
-    old_meta = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.exists() else {}
     old_stats = compute_stats(old_bytes, catalog) if old_bytes else None
     new_stats = compute_stats(new_bytes, catalog)
 
@@ -225,7 +233,6 @@ def main() -> int:
             f"{', '.join(new_stats['unmapped_promos'])}"
         )
 
-    prev_num = extract_prev_export_num(old_meta)
     if old_stats:
         d_total = new_stats["total_copies"] - old_stats["total_copies"]
         d_nf = new_stats["normal_copies"] - old_stats["normal_copies"]
