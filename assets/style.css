@@ -109,6 +109,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
 }
 .brand { display: flex; align-items: center; gap: 14px; }
+.brand-link { text-decoration: none; color: inherit; cursor: pointer; }
+.brand-link:hover .logo { transform: scale(1.04); }
 .logo {
   width: 50px; height: 50px; border-radius: 14px;
   background: linear-gradient(145deg, rgba(234,185,73,.24), rgba(20,30,60,.75));

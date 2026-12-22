@@ -1715,6 +1715,28 @@ async function init() {
   // Thème Nuit d'Encre permanent
   document.documentElement.setAttribute("data-theme", "dark");
 
+  // Logo accueil : réinitialise tous les filtres et nettoie l'URL
+  const homeLink = document.getElementById("brandHomeLink");
+  if (homeLink) homeLink.addEventListener("click", e => {
+    e.preventDefault();
+    activeTab = "chapters";
+    chapterFilter = "all";
+    inkFilter = "all";
+    rarityFilter = "all";
+    promoLangFilter = "all";
+    doublesFilter = "all";
+    doublesQuery = "";
+    chapterSort = "num";
+    filtersOpen = false;
+    const searchEl = document.getElementById("searchInput");
+    if (searchEl) searchEl.value = "";
+    renderSearch("");
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "chapters"));
+    renderAll();
+    syncUrlState();
+    if (typeof window !== "undefined" && window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
   // Navigation onglets
   document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
     switchTab(btn.dataset.tab);
