@@ -941,15 +941,6 @@ function renderChapters() {
             </div>
             <div class="set-sub">
               <span>${s.nfMiss.length === 0 ? "✓ Non-Foil complet" : `${s.nfMiss.length} NF`} · ${s.fMiss.length === 0 ? "✓ Foil complet" : `${s.fMiss.length} Foil`} · ${s.sMiss.length} Secrètes manq.</span>
-              ${(() => {
-                if (s.upcoming || !s.nfMiss.length) return "";
-                let sum = 0;
-                for (const tok of s.nfMiss) {
-                  const p = getCardPrice(s.code, tok, false);
-                  if (p) sum += p;
-                }
-                return sum > 0 ? `<span>· ~${fmtEur(sum)} NF</span>` : "";
-              })()}
               ${s.note ? `<span>· ${esc(s.note)}</span>` : ""}
             </div>
           </div>
