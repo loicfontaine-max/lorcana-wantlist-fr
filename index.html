@@ -141,13 +141,13 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero-badges {
-      display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px;
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
     }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600;
-      background: rgba(255,255,255,.1); border: 1px solid rgba(234,185,73,.32);
-      color: rgba(255,255,255,.93);
+      padding: 2px 9px; border-radius: 999px; font-size: .73rem; font-weight: 600;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(234,185,73,.28);
+      color: rgba(255,255,255,.92);
     }
     .hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill-status {
@@ -185,6 +185,11 @@
     }
     .kpi[data-kpi-action] { cursor: pointer; }
     .kpi[data-kpi-action]:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: var(--shadow-hover); }
+    .kpi.kpi-active {
+      border-color: var(--kpi-accent, var(--gold));
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--kpi-accent, var(--gold)) 28%, transparent), var(--shadow-hover);
+      transform: translateY(-1px);
+    }
     .kpi::before {
       content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
       background: var(--kpi-accent, var(--gold));
@@ -299,20 +304,41 @@
     }
     .spacer { flex: 1; }
 
-    /* Quick chapter jump pills */
+    /* Quick chapter jump pills (single scrollable strip) */
     .jump-bar {
-      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+      display: flex; align-items: center; gap: 5px; overflow-x: auto;
+      padding-bottom: 2px; scrollbar-width: thin; -webkit-overflow-scrolling: touch;
     }
     .jump-pill {
-      padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--surface-2); color: var(--ink); cursor: pointer;
       font-size: .74rem; font-weight: 700; transition: all .12s;
-      display: inline-flex; align-items: center; gap: 4px;
+      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; white-space: nowrap;
     }
     .jump-pill:hover { border-color: var(--gold); transform: translateY(-1px); background: var(--surface); }
     .jump-pill.near-done { border-color: rgba(19,115,51,.4); background: var(--green-soft); color: var(--green); }
     .jump-pill.upcoming { border-style: dashed; opacity: .82; }
-    .jump-pill .jp-cnt { font-size: .67rem; opacity: .8; font-weight: 600; }
+    .jump-pill .jp-cnt { font-size: .68rem; opacity: .8; font-weight: 600; }
+    .adv-filters {
+      border-top: 1px dashed var(--border); padding-top: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .seg-group {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 999px;
+      background: var(--surface-2); padding: 2px; gap: 2px;
+    }
+    .seg-group .chip-filter { border: 0; background: transparent; padding: 4px 10px; }
+    .seg-group .chip-filter.active {
+      background: var(--navy); color: #fff;
+    }
+    [data-theme="dark"] .seg-group .chip-filter.active {
+      background: var(--gold); color: #111827;
+    }
+    .filter-badge {
+      display: inline-grid; place-items: center; min-width: 17px; height: 17px;
+      border-radius: 999px; font-size: .66rem; font-weight: 800; padding: 0 4px;
+      background: var(--gold); color: #141e3c;
+    }
 
     /* ===== CARDS & CHAPTER ACCORDIONS ===== */
     .section-divider {
@@ -634,8 +660,7 @@
             <div class="eyebrow">✦ Grimoire de Collection · Disney Lorcana</div>
             <h1>Cartes Manquantes à ma Collection</h1>
             <div class="hero-badges" id="heroBadges">
-              <span class="hero-badge">🇫🇷 Édition Française (FR)</span>
-              <span class="hero-badge">✨ État Near Mint / Mint</span>
+              <span class="hero-badge">🇫🇷 FR · Near Mint / Mint</span>
               <span class="hero-badge" id="heroDateBadge">📅 Chargement…</span>
             </div>
           </div>
@@ -655,7 +680,7 @@
   <main class="container">
     <section class="kpi-grid" id="kpiGrid" aria-label="Résumé des cartes manquantes"></section>
 
-    <div class="guide-card" id="modeGuide">
+    <div class="guide-card" id="modeGuide" style="display:none;">
       <div class="guide-steps">
         <span class="guide-step"><span class="step-num">1</span><span><strong>Explorez ou cherchez</strong> par chapitre, couleur d'encre, finition ou nom de carte.</span></span>
         <span class="guide-step"><span class="step-num">2</span><span><strong>Cliquez sur une carte</strong> pour l'ajouter à votre sélection (vendeur / échange).</span></span>
@@ -678,10 +703,10 @@
 
     <div class="tabs-row">
       <nav class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="chapters" type="button">📖 Par Chapitre <span class="badge">1–15</span></button>
-        <button class="tab-btn" data-tab="promos" type="button">✨ Quêtes &amp; Promos <span class="badge" id="badgePromos">18</span></button>
-        <button class="tab-btn" data-tab="summary" type="button">📊 Tableau récapitulatif</button>
-        <button class="tab-btn" data-tab="admin" type="button">🔄 Mise à jour CSV</button>
+        <button class="tab-btn active" data-tab="chapters" type="button">Chapitres <span class="badge">1–15</span></button>
+        <button class="tab-btn" data-tab="promos" type="button">Quêtes &amp; Promos <span class="badge" id="badgePromos">18</span></button>
+        <button class="tab-btn" data-tab="summary" type="button">Récapitulatif</button>
+        <button class="tab-btn" data-tab="admin" type="button">Import CSV</button>
       </nav>
     </div>
 
@@ -748,6 +773,7 @@
     let chapterView = "chips"; // chips (cliquable par défaut !) | compact
     let showCardNames = false; // afficher le nom FR sur chaque puce de chapitre
     let chapterSort = "num";   // num | closest (presque complets en NF d'abord)
+    let filtersOpen = false;   // tiroir filtres avancés (encre / noms / tri) fermé par défaut pour épuré
     let promoLangFilter = "all"; // all | fr | nonfr
     let openChapters = new Set([5, 6, 14]);
     let openPromos = new Set(["P1", "P2", "P3", "PD2"]);
@@ -1230,8 +1256,12 @@
       ];
 
       const grid = document.getElementById("kpiGrid");
+      const isKpiActive = action => {
+        if (action === "promos") return activeTab === "promos";
+        return activeTab === "chapters" && chapterFilter === action;
+      };
       grid.innerHTML = kpis.map(k => `
-        <div class="kpi${k.complete ? " complete" : ""}" style="--kpi-accent:${k.accent}" data-kpi-action="${k.action}" title="Cliquer pour filtrer cette catégorie">
+        <div class="kpi${k.complete ? " complete" : ""}${isKpiActive(k.action) ? " kpi-active" : ""}" style="--kpi-accent:${k.accent}" data-kpi-action="${k.action}" title="Cliquer pour filtrer cette catégorie">
           <div>
             <div class="kpi-label"><span>${esc(k.lbl)}</span></div>
             <div class="kpi-val">${esc(k.val)}</div>
@@ -1247,9 +1277,10 @@
           if (act === "promos") {
             switchTab("promos");
           } else {
-            chapterFilter = act;
+            chapterFilter = (activeTab === "chapters" && chapterFilter === act) ? "all" : act;
             switchTab("chapters");
           }
+          renderHeaderAndKpis();
         });
       });
 
@@ -1264,6 +1295,7 @@
     function switchTab(tabName) {
       activeTab = tabName;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      renderHeaderAndKpis();
       renderActiveTab();
     }
 
@@ -1293,40 +1325,47 @@
         return `<button type="button" class="jump-pill${near}${up}" data-jump-set="${s.num}" title="Aller au Chapitre ${s.num} — ${esc(s.name)}">S${s.num} <span class="jp-cnt">· ${cntLbl}</span></button>`;
       }).join("");
 
+      const advActiveCount = (inkFilter !== "all" ? 1 : 0) + (showCardNames ? 1 : 0) + (chapterSort !== "num" ? 1 : 0);
       const controls = `
         <div class="control-panel">
           <div class="filter-line">
-            <span class="filter-label">Accès direct</span>
-            <div class="jump-bar">${jumpPills}</div>
-          </div>
-          <div class="filter-line">
-            <span class="filter-label">Finition</span>
-            <button class="chip-filter${chapterFilter==="all"?" active":""}" data-cf="all" type="button">Toutes finitions</button>
-            <button class="chip-filter${chapterFilter==="nf"?" active":""}" data-cf="nf" type="button">Standards (Non-Foil)</button>
-            <button class="chip-filter${chapterFilter==="foil"?" active":""}" data-cf="foil" type="button">✦ Brillantes (Foil)</button>
-            <button class="chip-filter${chapterFilter==="sec"?" active":""}" data-cf="sec" type="button">❖ Secrètes</button>
-            <span class="spacer"></span>
-            <button class="chip-filter${chapterSort==="closest"?" active":""}" id="toggleSortBtn" type="button" title="Trier par nombre de Non-Foils manquantes">
-              ${chapterSort === "closest" ? "★ Presque complets d'abord" : "↕ Ordre des chapitres"}
+            <div class="seg-group" role="group" aria-label="Filtrer par finition">
+              <button class="chip-filter${chapterFilter==="all"?" active":""}" data-cf="all" type="button">Tout</button>
+              <button class="chip-filter${chapterFilter==="nf"?" active":""}" data-cf="nf" type="button">Non-Foil</button>
+              <button class="chip-filter${chapterFilter==="foil"?" active":""}" data-cf="foil" type="button">✦ Foil</button>
+              <button class="chip-filter${chapterFilter==="sec"?" active":""}" data-cf="sec" type="button">❖ Secrètes</button>
+            </div>
+            <div class="seg-group" role="group" aria-label="Mode d'affichage">
+              <button class="chip-filter${chapterView==="chips"?" active":""}" data-cv="chips" type="button">Puces</button>
+              <button class="chip-filter${chapterView==="compact"?" active":""}" data-cv="compact" type="button">Plages</button>
+            </div>
+            <button class="chip-filter${filtersOpen || advActiveCount ? " active" : ""}" id="toggleAdvFiltersBtn" type="button">
+              ⚙ Filtres${advActiveCount ? ` <span class="filter-badge">${advActiveCount}</span>` : ""} ${filtersOpen ? "▴" : "▾"}
             </button>
-          </div>
-          <div class="filter-line">
-            <span class="filter-label">Encre</span>
-            ${inkButtons}
-          </div>
-          <div class="filter-line">
-            <span class="filter-label">Affichage</span>
-            <button class="chip-filter${chapterView==="chips"?" active":""}" data-cv="chips" type="button">🃏 Puces cliquables</button>
-            <button class="chip-filter${chapterView==="compact"?" active":""}" data-cv="compact" type="button">📝 Texte compact (plages)</button>
-            ${chapterView === "chips" ? `
-              <button class="chip-filter${showCardNames?" active":""}" id="toggleNamesBtn" type="button" title="Afficher le nom français directement sur chaque carte">
-                ${showCardNames ? "👁 Noms affichés" : "👁 Afficher les noms FR"}
-              </button>
-            ` : ""}
             <span class="spacer"></span>
-            <button class="btn-sm" id="expandAllBtn" type="button">Tout déplier</button>
-            <button class="btn-sm" id="collapseAllBtn" type="button">Tout replier</button>
+            <button class="btn-sm" id="expandAllBtn" type="button">Tout ouvrir</button>
+            <button class="btn-sm" id="collapseAllBtn" type="button">Replier</button>
           </div>
+          ${filtersOpen ? `
+            <div class="adv-filters">
+              <div class="filter-line">
+                <span class="filter-label">Encre</span>
+                ${inkButtons}
+              </div>
+              <div class="filter-line">
+                <span class="filter-label">Options</span>
+                <button class="chip-filter${chapterSort==="closest"?" active":""}" id="toggleSortBtn" type="button">
+                  ${chapterSort === "closest" ? "★ Presque complets d'abord" : "↕ Trier : presque complets d'abord"}
+                </button>
+                ${chapterView === "chips" ? `
+                  <button class="chip-filter${showCardNames?" active":""}" id="toggleNamesBtn" type="button">
+                    ${showCardNames ? "👁 Noms FR affichés" : "👁 Afficher les noms FR"}
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          ` : ""}
+          <div class="jump-bar" aria-label="Accès rapide aux chapitres">${jumpPills}</div>
         </div>
       `;
 
@@ -1416,30 +1455,28 @@
         return `
           <article class="set-item${isOpen ? " open" : ""}" id="chapter-${s.num}" data-set-card="${s.num}">
             <div class="set-head" data-toggle-set="${s.num}">
-              <span class="set-num${s.upcoming ? " upcoming" : ""}">Chap. ${s.num}</span>
+              <span class="set-num${s.upcoming ? " upcoming" : ""}">S${s.num}</span>
               <div class="set-title-col">
                 <div class="set-name">
                   <span>${esc(s.name)}</span>
-                  ${s.upcoming ? '<span class="count-pill upcoming">Sortie FR le 12/02/2027</span>' : ""}
+                  ${s.upcoming ? '<span class="count-pill upcoming">12/02/2027</span>' : ""}
                 </div>
                 <div class="set-sub">
-                  <span class="count-pill ${s.nfMiss.length===0?"ok":"nf-pill"}">${s.nfMiss.length === 0 ? "✓ Non-Foil complet" : `${s.nfMiss.length} Non-Foil manq.`}</span>
-                  <span class="count-pill ${s.fMiss.length===0?"ok":"foil-pill"}">${s.fMiss.length === 0 ? "✓ Foil complet" : `${s.fMiss.length} Foil manq.`}</span>
-                  <span class="count-pill ${s.sMiss.length===0?"ok":"sec-pill"}">${s.sMiss.length} Secrètes manq.</span>
+                  <span>${s.nfMiss.length === 0 ? "✓ Non-Foil complet" : `${s.nfMiss.length} NF`} · ${s.fMiss.length === 0 ? "✓ Foil complet" : `${s.fMiss.length} Foil`} · ${s.sMiss.length} Secrètes manq.</span>
                   ${s.note ? `<span>· ${esc(s.note)}</span>` : ""}
                 </div>
               </div>
               <div class="mini-bars">
                 <div class="mini-stat">
-                  <div class="lbl"><span>Standard</span><span>${s.nfPoss}/${bCount} (${nfPct}%)</span></div>
+                  <div class="lbl"><span>NF</span><span>${nfPct}%</span></div>
                   <div class="bar-bg"><div class="bar-fill nf${nfPct>=85?" high":""}" style="width:${nfPct}%"></div></div>
                 </div>
                 <div class="mini-stat">
-                  <div class="lbl"><span>✦ Foil</span><span>${s.fPoss}/${bCount} (${fPct}%)</span></div>
+                  <div class="lbl"><span>Foil</span><span>${fPct}%</span></div>
                   <div class="bar-bg"><div class="bar-fill foil" style="width:${fPct}%"></div></div>
                 </div>
                 <div class="mini-stat">
-                  <div class="lbl"><span>❖ Secrètes</span><span>${s.sPoss}/${s.secCount}</span></div>
+                  <div class="lbl"><span>Sec.</span><span>${s.sPoss}/${s.secCount}</span></div>
                   <div class="bar-bg"><div class="bar-fill sec" style="width:${sPct}%"></div></div>
                 </div>
               </div>
@@ -1469,7 +1506,7 @@
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       }));
       container.querySelectorAll("[data-cf]").forEach(b => b.addEventListener("click", () => {
-        chapterFilter = b.dataset.cf; renderChapters();
+        chapterFilter = b.dataset.cf; renderHeaderAndKpis(); renderChapters();
       }));
       container.querySelectorAll("[data-ink]").forEach(b => b.addEventListener("click", () => {
         inkFilter = b.dataset.ink; renderChapters();
@@ -1477,6 +1514,10 @@
       container.querySelectorAll("[data-cv]").forEach(b => b.addEventListener("click", () => {
         chapterView = b.dataset.cv; renderChapters();
       }));
+      const advBtn = container.querySelector("#toggleAdvFiltersBtn");
+      if (advBtn) advBtn.addEventListener("click", () => {
+        filtersOpen = !filtersOpen; renderChapters();
+      });
       const sortBtn = container.querySelector("#toggleSortBtn");
       if (sortBtn) sortBtn.addEventListener("click", () => {
         chapterSort = chapterSort === "num" ? "closest" : "num"; renderChapters();
@@ -1543,20 +1584,17 @@
         <div class="section-divider">✨ Séries Promotionnelles (${t.prTot - t.prPoss} manquantes sur ${t.prTot})</div>
         <div class="control-panel">
           <div class="filter-line">
-            <span class="filter-label">Langue</span>
-            <button class="chip-filter${promoLangFilter==="all"?" active":""}" data-plf="all" type="button">Toutes les promos (${t.prTot - t.prPoss} manq.)</button>
-            <button class="chip-filter${promoLangFilter==="fr"?" active":""}" data-plf="fr" type="button">🇫🇷 Éditées en Français (${t.prFrTot - t.prFrPoss} manq.)</button>
-            <button class="chip-filter${promoLangFilter==="nonfr"?" active":""}" data-plf="nonfr" type="button">🌍 Exclusivités [EN / JP / ZH] (${t.prNonFrTot - t.prNonFrPoss} manq.)</button>
-            <span class="spacer"></span>
+            <div class="seg-group" role="group" aria-label="Filtrer les promos par langue">
+              <button class="chip-filter${promoLangFilter==="all"?" active":""}" data-plf="all" type="button">Toutes (${t.prTot - t.prPoss})</button>
+              <button class="chip-filter${promoLangFilter==="fr"?" active":""}" data-plf="fr" type="button">🇫🇷 FR (${t.prFrTot - t.prFrPoss})</button>
+              <button class="chip-filter${promoLangFilter==="nonfr"?" active":""}" data-plf="nonfr" type="button">🌍 Hors-FR (${t.prNonFrTot - t.prNonFrPoss})</button>
+            </div>
             <button class="chip-filter${showCardNames?" active":""}" id="togglePromoNamesBtn" type="button">
-              ${showCardNames ? "👁 Noms affichés" : "👁 Afficher les noms"}
+              ${showCardNames ? "👁 Noms" : "👁 Afficher noms"}
             </button>
-            <button class="btn-sm" id="expandPromosBtn" type="button">Tout déplier</button>
-            <button class="btn-sm" id="collapsePromosBtn" type="button">Tout replier</button>
-          </div>
-          <div style="font-size:.77rem;color:var(--muted);">
-            🇫🇷 <strong>Sans badge de langue</strong> : carte recherchée en <strong>Français (FR) uniquement</strong>. &nbsp;·&nbsp;
-            🌍 <strong>Badge <span class="code-inline">[EN]</span> / <span class="code-inline">[JP]</span> / <span class="code-inline">[ZH]</span></strong> : promo jamais éditée en français, recherchée dans sa langue d'origine.
+            <span class="spacer"></span>
+            <button class="btn-sm" id="expandPromosBtn" type="button">Tout ouvrir</button>
+            <button class="btn-sm" id="collapsePromosBtn" type="button">Replier</button>
           </div>
         </div>
         ${filteredPromos.map(pr => {
@@ -2080,19 +2118,19 @@
         }
       });
 
-      // Bandeau d'aide masquable
+      // Bandeau d'aide (masqué par défaut pour une interface épurée, ouvrable via "💡 Aide")
       const guideEl = document.getElementById("modeGuide");
-      if (localStorage.getItem("lorcana_hide_guide") === "1") {
-        guideEl.style.display = "none";
+      if (localStorage.getItem("lorcana_show_guide") === "1") {
+        guideEl.style.display = "flex";
       }
       document.getElementById("hideGuideBtn").addEventListener("click", () => {
         guideEl.style.display = "none";
-        localStorage.setItem("lorcana_hide_guide", "1");
+        localStorage.setItem("lorcana_show_guide", "0");
       });
       document.getElementById("toggleGuideBtn").addEventListener("click", () => {
         const hidden = guideEl.style.display === "none";
         guideEl.style.display = hidden ? "flex" : "none";
-        localStorage.setItem("lorcana_hide_guide", hidden ? "0" : "1");
+        localStorage.setItem("lorcana_show_guide", hidden ? "1" : "0");
       });
 
       // Navigation onglets
