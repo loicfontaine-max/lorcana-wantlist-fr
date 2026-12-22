@@ -11,6 +11,7 @@ const CHIP_REGISTRY = new Map();
 let previewCurrentItem = null;
 let CARD_NAMES = {};       // dictionnaire officiel FR chargé depuis cards_names_fr.json
 let CARD_RARITIES = {};    // dictionnaire des raretés FR chargé depuis cards_rarities.json
+let CARD_PRICES = { updatedAt: "", cards: {} }; // prix Cardmarket EUR (prices_cardmarket.json)
 let STATE = null;          // résultat calculé (sets, quests, promos, totals, overMax, duplicates)
 let SOURCE_MODE = "local"; // "live" | "local" | "custom"
 let activeTab = "chapters";
@@ -68,9 +69,33 @@ function matchesRarity(setCode, tok) {
 }
 
 function buildCardmarketUrl(item) {
+  const entry = item && item.previewSet && item.previewNum ? getCardPriceEntry(item.previewSet, item.previewNum) : null;
+  if (entry && entry[2]) {
+    return `https://www.cardmarket.com/fr/Lorcana/Products?idProduct=${encodeURIComponent(entry[2])}&language=2&minCondition=2`;
+  }
   const baseName = (item && item.cardName ? item.cardName.split(" - ")[0] : (item && item.label) || "").trim();
   const q = encodeURIComponent(baseName);
   return `https://www.cardmarket.com/fr/Lorcana/Products/Search?searchString=${q}&language=2&minCondition=2`;
+}
+
+function fmtEur(val) {
+  if (val == null || isNaN(val)) return "";
+  return Number(val).toFixed(2).replace(".", ",") + " €";
+}
+
+function getCardPriceEntry(setCodeOrNum, tok) {
+  const raw = String(setCodeOrNum ?? "");
+  const code = /^\d+$/.test(raw) ? raw.padStart(3, "0") : raw;
+  const map = CARD_PRICES && CARD_PRICES.cards && CARD_PRICES.cards[code];
+  if (!map) return null;
+  return map[String(tok).toLowerCase()] || map[String(tok)] || null;
+}
+
+function getCardPrice(setCodeOrNum, tok, isFoil = false) {
+  const entry = getCardPriceEntry(setCodeOrNum, tok);
+  if (!entry) return null;
+  const v = isFoil ? (entry[1] ?? entry[0]) : (entry[0] ?? entry[1]);
+  return typeof v === "number" && v > 0 ? v : null;
 }
 
 function displayInkName(name) {
@@ -568,7 +593,14 @@ async function openCardPreview(item) {
   const metaEl = document.getElementById("previewMeta");
 
   titleEl.textContent = item.cardName ? `${item.label} — ${item.cardName}` : item.label;
-  metaEl.textContent = `${item.group || ""}${item.langTag ? ` · [${item.langTag}]` : " · FR"}`;
+  const pe = item.previewSet && item.previewNum ? getCardPriceEntry(item.previewSet, item.previewNum) : null;
+  const priceParts = [];
+  if (pe) {
+    if (pe[0] != null) priceParts.push(`NF ${fmtEur(pe[0])}`);
+    if (pe[1] != null) priceParts.push(`Foil ${fmtEur(pe[1])}`);
+  }
+  const priceStr = priceParts.length ? ` · Cardmarket : ${priceParts.join(" / ")}` : "";
+  metaEl.textContent = `${item.group || ""}${item.langTag ? ` · [${item.langTag}]` : " · FR"}${priceStr}`;
   const cmLink = document.getElementById("previewCardmarketLink");
   if (cmLink && cmLink.setAttribute) {
     cmLink.setAttribute("href", buildCardmarketUrl(item));
@@ -909,6 +941,15 @@ function renderChapters() {
             </div>
             <div class="set-sub">
               <span>${s.nfMiss.length === 0 ? "✓ Non-Foil complet" : `${s.nfMiss.length} NF`} · ${s.fMiss.length === 0 ? "✓ Foil complet" : `${s.fMiss.length} Foil`} · ${s.sMiss.length} Secrètes manq.</span>
+              ${(() => {
+                if (s.upcoming || !s.nfMiss.length) return "";
+                let sum = 0;
+                for (const tok of s.nfMiss) {
+                  const p = getCardPrice(s.code, tok, false);
+                  if (p) sum += p;
+                }
+                return sum > 0 ? `<span>· ~${fmtEur(sum)} NF</span>` : "";
+              })()}
               ${s.note ? `<span>· ${esc(s.note)}</span>` : ""}
             </div>
           </div>
@@ -1625,7 +1666,8 @@ function renderDoubles() {
   const rowsHtml = filtered.length ? filtered.map(r => {
     const isFoil = r.variant === "foil";
     const rarity = getCardRarity(r.setNo, r.cardNo);
-    const cmUrl = buildCardmarketUrl({ cardName: r.frName || r.name, label: r.cardNo });
+    const unitPrice = getCardPrice(r.setNo, r.cardNo, isFoil);
+    const cmUrl = buildCardmarketUrl({ cardName: r.frName || r.name, label: r.cardNo, previewSet: r.setNo, previewNum: r.cardNo });
     return `
       <tr>
         <td><span class="code-inline">${esc(r.setNo)}</span></td>
@@ -1634,10 +1676,14 @@ function renderDoubles() {
         <td>${isFoil ? '<span class="count-pill" style="background:rgba(201,155,46,.16);color:var(--gold-dark,#9a6f14);">✦ Foil</span>' : 'NF'}</td>
         <td>${esc(r.lang.toUpperCase())}</td>
         <td style="text-align:center;"><strong>+${r.extra}</strong> <span style="color:var(--muted);font-size:.75rem;">(stock ${r.count})</span></td>
-        <td style="text-align:right;"><a class="btn-sm" href="${esc(cmUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">💶 Prix</a></td>
+        <td style="text-align:right;white-space:nowrap;">${unitPrice ? `<span style="margin-right:6px;font-weight:700;font-size:.8rem;">${fmtEur(unitPrice * r.extra)}</span>` : ""}<a class="btn-sm" href="${esc(cmUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">💶 Prix</a></td>
       </tr>
     `;
   }).join("") : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">Aucun doublon correspondant aux filtres.</td></tr>`;
+  const totalValue = filtered.reduce((acc, r) => {
+    const p = getCardPrice(r.setNo, r.cardNo, r.variant === "foil");
+    return acc + (p ? p * r.extra : 0);
+  }, 0);
 
   container.innerHTML = `
     <div class="control-panel">
@@ -1656,8 +1702,8 @@ function renderDoubles() {
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
         <div>
-          <h3 style="margin:0;font-family:var(--font-display);">Mes doubles disponibles (${totalExtra} exemplaire${totalExtra>1?"s":""} en surplus)</h3>
-          <p style="margin:2px 0 0;color:var(--muted);font-size:.82rem;">Cartes avec <span class="code-inline">Count &gt; 1</span> dans ${esc(META.exportLabel || "Lorcery")} — idéales pour les échanges ou la revente.</p>
+          <h3 style="margin:0;font-family:var(--font-display);">Mes doubles disponibles (${totalExtra} exemplaire${totalExtra>1?"s":""} en surplus${totalValue > 0 ? ` · ~${fmtEur(totalValue)}` : ""})</h3>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:.82rem;">Cartes avec <span class="code-inline">Count &gt; 1</span> dans ${esc(META.exportLabel || "Lorcery")} — prix estimés Cardmarket${CARD_PRICES.updatedAt ? ` (${esc(formatDateFR(CARD_PRICES.updatedAt))})` : ""}.</p>
         </div>
       </div>
       <div style="overflow-x:auto;">
@@ -1808,11 +1854,12 @@ async function init() {
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === pTab));
   }
 
-  // Chargement parallèle du catalogue, des noms officiels FR, des raretés, des métadonnées, de l'historique et du CSV
-  const [catRes, namesRes, rarRes, metaRes, histRes, csvRes] = await Promise.allSettled([
+  // Chargement parallèle du catalogue, des noms officiels FR, des raretés, des prix Cardmarket, des métadonnées, de l'historique et du CSV
+  const [catRes, namesRes, rarRes, priceRes, metaRes, histRes, csvRes] = await Promise.allSettled([
     fetch(`./promos_catalog.json?t=${ts}`, { cache: "no-store" }),
     fetch(`./cards_names_fr.json?t=${ts}`, { cache: "no-store" }),
     fetch(`./cards_rarities.json?t=${ts}`, { cache: "no-store" }),
+    fetch(`./prices_cardmarket.json?t=${ts}`, { cache: "no-store" }),
     fetch(`./meta.json?t=${ts}`, { cache: "no-store" }),
     fetch(`./history.json?t=${ts}`, { cache: "no-store" }),
     fetch(`./lorcery_collection.csv?t=${ts}`, { cache: "no-store" })
@@ -1826,6 +1873,9 @@ async function init() {
   } catch (_) {}
   try {
     if (rarRes.status === "fulfilled" && rarRes.value.ok) CARD_RARITIES = await rarRes.value.json();
+  } catch (_) {}
+  try {
+    if (priceRes.status === "fulfilled" && priceRes.value.ok) CARD_PRICES = await priceRes.value.json();
   } catch (_) {}
   try {
     if (metaRes.status === "fulfilled" && metaRes.value.ok) META = { ...META, ...(await metaRes.value.json()) };

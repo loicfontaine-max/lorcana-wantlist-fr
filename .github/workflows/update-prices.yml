@@ -1,0 +1,39 @@
+name: Update Cardmarket Prices
+
+on:
+  schedule:
+    # Tous les jours à 06:30 UTC (après la génération quotidienne du Price Guide Cardmarket)
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Generate prices_cardmarket.json
+        run: python scripts/update_prices.py
+
+      - name: Commit and push if updated
+        run: |
+          if git diff --quiet -- prices_cardmarket.json; then
+            echo "No price changes to commit."
+            exit 0
+          fi
+          DATE_LABEL=$(python -c "import json; print(json.load(open('prices_cardmarket.json'))['updatedAt'])")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices_cardmarket.json
+          git commit -m "chore(prices): update Cardmarket EUR guide (${DATE_LABEL})"
+          git push origin main
