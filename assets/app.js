@@ -1712,30 +1712,8 @@ function renderAll() {
 }
 
 async function init() {
-  // Thème Nuit d'Encre (par défaut) / Parchemin Clair
-  const savedTheme = localStorage.getItem("lorcana_theme");
-  const applyThemeLabel = isDark => {
-    document.getElementById("themeBtn").textContent = isDark ? "☀️ Parchemin Clair" : "🌙 Nuit d'Encre";
-  };
-  if (savedTheme === "light") {
-    document.documentElement.removeAttribute("data-theme");
-    applyThemeLabel(false);
-  } else {
-    document.documentElement.setAttribute("data-theme", "dark");
-    applyThemeLabel(true);
-  }
-  document.getElementById("themeBtn").addEventListener("click", () => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    if (isDark) {
-      document.documentElement.removeAttribute("data-theme");
-      localStorage.setItem("lorcana_theme", "light");
-      applyThemeLabel(false);
-    } else {
-      document.documentElement.setAttribute("data-theme", "dark");
-      localStorage.setItem("lorcana_theme", "dark");
-      applyThemeLabel(true);
-    }
-  });
+  // Thème Nuit d'Encre permanent
+  document.documentElement.setAttribute("data-theme", "dark");
 
   // Navigation onglets
   document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
