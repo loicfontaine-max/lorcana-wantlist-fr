@@ -13,7 +13,8 @@ import re
 from pathlib import Path
 
 DEFAULT_FOLDER_ID = "192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA"
-EXPORT_RE = re.compile(r"^lorcery_collection\s*\((\d+)\)\.csv$", re.IGNORECASE)
+EXPORT_RE = re.compile(r"^lorcery_collection\s*\((\d+)\)(?:\.csv)?$", re.IGNORECASE)
+SHEET_MIME = "application/vnd.google-apps.spreadsheet"
 SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
 CSV_PATH = Path("lorcery_collection.csv")
 META_PATH = Path("meta.json")
@@ -104,7 +105,7 @@ def find_latest_export(service, folder_id: str) -> dict | None:
     query = (
         f"'{folder_id}' in parents "
         "and trashed = false "
-        "and mimeType = 'text/csv' "
+        f"and (mimeType = 'text/csv' or mimeType = '{SHEET_MIME}') "
         "and name contains 'lorcery_collection'"
     )
     files: list[dict] = []
@@ -114,7 +115,7 @@ def find_latest_export(service, folder_id: str) -> dict | None:
             service.files()
             .list(
                 q=query,
-                fields="nextPageToken, files(id, name, modifiedTime)",
+                fields="nextPageToken, files(id, name, mimeType, modifiedTime)",
                 pageSize=100,
                 pageToken=page_token,
             )
@@ -125,27 +126,32 @@ def find_latest_export(service, folder_id: str) -> dict | None:
         if not page_token:
             break
 
-    candidates: list[tuple[int, str, dict]] = []
+    candidates: list[tuple[int, int, str, dict]] = []
     for f in files:
         match = EXPORT_RE.match(f["name"].strip())
         if match:
             export_num = int(match.group(1))
-            candidates.append((export_num, f.get("modifiedTime", ""), f))
+            is_csv = 1 if f.get("mimeType") == "text/csv" else 0
+            candidates.append((export_num, is_csv, f.get("modifiedTime", ""), f))
 
     if not candidates:
         return None
 
-    candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
-    export_num, _, chosen = candidates[0]
+    # Plus grand numéro ; à égalité, priorité au CSV brut puis modifiedTime le plus récent
+    candidates.sort(key=lambda item: (item[0], item[1], item[2]), reverse=True)
+    export_num, _, _, chosen = candidates[0]
     chosen["exportNum"] = export_num
     return chosen
 
 
-def download_file(service, file_id: str) -> bytes:
+def download_file(service, file_item: dict) -> bytes:
     from googleapiclient.http import MediaIoBaseDownload
 
     buf = io.BytesIO()
-    request = service.files().get_media(fileId=file_id)
+    if file_item.get("mimeType") == SHEET_MIME:
+        request = service.files().export_media(fileId=file_item["id"], mimeType="text/csv")
+    else:
+        request = service.files().get_media(fileId=file_item["id"])
     downloader = MediaIoBaseDownload(buf, request)
     done = False
     while not done:
@@ -213,7 +219,7 @@ def main() -> int:
         )
         return 0
 
-    new_bytes = download_file(service, latest["id"])
+    new_bytes = download_file(service, latest)
     new_hash = hashlib.sha256(new_bytes).hexdigest()
 
     old_bytes = CSV_PATH.read_bytes() if CSV_PATH.exists() else b""

@@ -1,4 +1,4 @@
-const CACHE_NAME = "lorcana-wantlist-v2";
+const CACHE_NAME = "lorcana-wantlist-v3";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -12,6 +12,7 @@ const DATA_FILES = [
   "meta.json",
   "promos_catalog.json",
   "cards_names_fr.json",
+  "cards_rarities.json",
   "history.json"
 ];
 

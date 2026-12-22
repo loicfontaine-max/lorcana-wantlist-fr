@@ -12,7 +12,10 @@ Application web statique **sans build, sans serveur backend et sans clé API**, 
 - Thème **Disney Lorcana** (*Grand Illuminarium*) avec deux ambiances : **☀️ Parchemin Clair** et **🌙 Nuit d'Encre**.
 - **Suivi live** des cartes manquantes en **Français (FR, Near Mint / Mint)** + **promos exclusives internationales** badgées `[EN]`, `[JP]`, `[ZH]`.
 - **Noms officiels français** intégrés pour les **3 341 cartes** (`cards_names_fr.json`) : visibles au survol, affichables en ligne sur les puces et recherchables instantanément.
-- **Aperçu d'image à la demande (Lorcast)** : clic sur l'icône œil d'une carte pour ouvrir une modale haute résolution avec encre, rareté, coût et lien Lorcast (mise en cache mémoire, zéro surcharge au chargement).
+- **Aperçu d'image à la demande (Lorcast) & lien Cardmarket FR** : clic sur l'icône œil d'une carte pour ouvrir une modale haute résolution avec lien direct de recherche Cardmarket (FR, NM/Mint).
+- **Onglet Doubles** : liste automatiquement toutes les cartes en surplus (`Count > 1`), filtrables par type/recherche avec lien prix Cardmarket et copie prête pour échange / Vinted.
+- **Filtre par rareté** : filtrage des manquantes par rareté officielle FR (`Commune`, `Inhabituelle`, `Rare`, `Très Rare`, `Légendaire`, `Épique`, `Enchantée`, `Iconique`) via `cards_rarities.json`.
+- **Audit catalogue hebdomadaire** : `scripts/audit_catalog.py` compare chaque lundi le catalogue local avec **LorcanaJSON FR** pour détecter les nouveaux chapitres/cartes.
 - **URL partageables** : les filtres actifs (onglet, finition, encre, recherche, chapitre, langue promo, vue compacte) sont synchronisés dans l'URL via le bouton **🔗 Partager**.
 - **Copie rapide « Fins de sets »** : génère un récapitulatif compact prêt à poster sur Discord ou Vinted.
 - **Historique & graphique de progression** : suivi export par export dans `history.json` avec courbe SVG intégrée dans le **Récapitulatif**.

@@ -9,16 +9,20 @@ let HISTORY = [];
 const LORCAST_CACHE = new Map();
 let previewCurrentItem = null;
 let CARD_NAMES = {};       // dictionnaire officiel FR chargé depuis cards_names_fr.json
-let STATE = null;          // résultat calculé (sets, quests, promos, totals, overMax)
+let CARD_RARITIES = {};    // dictionnaire des raretés FR chargé depuis cards_rarities.json
+let STATE = null;          // résultat calculé (sets, quests, promos, totals, overMax, duplicates)
 let SOURCE_MODE = "local"; // "live" | "local" | "custom"
 let activeTab = "chapters";
 let chapterFilter = "all"; // all | nf | foil | sec
 let inkFilter = "all";     // all | Ambre | Améthyste | Émeraude | Rubis | Saphir | Acier
+let rarityFilter = "all";  // all | Commune | Inhabituelle | Rare | Très Rare | Légendaire | Épique | Enchantée | Iconique
 let chapterView = "chips"; // chips (cliquable par défaut !) | compact
 let showCardNames = false; // afficher le nom FR sur chaque puce de chapitre
 let chapterSort = "num";   // num | closest (presque complets en NF d'abord)
-let filtersOpen = false;   // tiroir filtres avancés (encre / noms / tri) fermé par défaut pour épuré
+let filtersOpen = false;   // tiroir filtres avancés (encre / rareté / noms / tri) fermé par défaut
 let promoLangFilter = "all"; // all | fr | nonfr
+let doublesFilter = "all"; // all | normal | foil | promo
+let doublesQuery = "";
 let openChapters = new Set([5, 6, 14]);
 let openPromos = new Set(["P1", "P2", "P3", "PD2"]);
 let lastDiff = null;
@@ -47,6 +51,25 @@ function getCardName(setCodeOrNum, tok) {
   const map = CARD_NAMES[code];
   if (!map) return "";
   return map[String(tok).toLowerCase()] || map[String(tok)] || "";
+}
+
+function getCardRarity(setCodeOrNum, tok) {
+  const code = typeof setCodeOrNum === "number" ? String(setCodeOrNum).padStart(3, "0") : String(setCodeOrNum);
+  const map = CARD_RARITIES[code];
+  if (!map) return "";
+  return map[String(tok).toLowerCase()] || map[String(tok)] || "";
+}
+
+function matchesRarity(setCode, tok) {
+  if (rarityFilter === "all") return true;
+  const r = getCardRarity(setCode, tok);
+  return r === rarityFilter;
+}
+
+function buildCardmarketUrl(item) {
+  const baseName = (item && item.cardName ? item.cardName.split(" - ")[0] : (item && item.label) || "").trim();
+  const q = encodeURIComponent(baseName);
+  return `https://www.cardmarket.com/fr/Lorcana/Products/Search?searchString=${q}&language=2&minCondition=2`;
 }
 
 function displayInkName(name) {
@@ -366,11 +389,23 @@ function computeState(ownedRows, physicalCopies) {
   const upBase = upcomingSet ? upcomingSet.baseCount : 204;
   const upSec = upcomingSet ? upcomingSet.secCount : 38;
 
+  const duplicates = ownedRows
+    .filter(r => r.count > 1)
+    .map(r => {
+      const frName = getCardName(r.setNo, r.cardNo);
+      return { ...r, extra: r.count - 1, frName: frName || r.name || "" };
+    })
+    .sort((a, b) => {
+      const sa = a.setNo.localeCompare(b.setNo, "fr", { numeric: true });
+      if (sa !== 0) return sa;
+      return tokenSortVal(a.cardNo) - tokenSortVal(b.cardNo) || a.variant.localeCompare(b.variant);
+    });
+
   return {
     rowKeys: rowKeySet,
     uniqueRows: ownedRows.length,
     physicalCopies,
-    sets, quests, promos, overMax,
+    sets, quests, promos, overMax, duplicates,
     autoCorrectedEnStock,
     nonFrIgnoredSetRows,
     totals: {
@@ -445,6 +480,7 @@ function buildShareUrl() {
   if (activeTab === "chapters") {
     if (chapterFilter !== "all") params.set("filter", chapterFilter);
     if (inkFilter !== "all") params.set("ink", inkFilter);
+    if (rarityFilter !== "all") params.set("rarity", rarityFilter);
     if (openChapters.size === 1) params.set("set", String([...openChapters][0]));
   } else if (activeTab === "promos") {
     if (promoLangFilter !== "all") params.set("lang", promoLangFilter);
@@ -524,6 +560,10 @@ async function openCardPreview(item) {
 
   titleEl.textContent = item.cardName ? `${item.label} — ${item.cardName}` : item.label;
   metaEl.textContent = `${item.group || ""}${item.langTag ? ` · [${item.langTag}]` : " · FR"}`;
+  const cmLink = document.getElementById("previewCardmarketLink");
+  if (cmLink && cmLink.setAttribute) {
+    cmLink.setAttribute("href", buildCardmarketUrl(item));
+  }
   imgBox.innerHTML = "<span>Chargement du visuel Lorcast…</span>";
   updatePreviewToggleBtn();
   bd.classList.add("open");
@@ -647,6 +687,10 @@ function renderHeaderAndKpis() {
   });
 
   document.getElementById("badgePromos").textContent = CATALOG.promos.length;
+  const dupBadge = document.getElementById("badgeDoubles");
+  if (dupBadge) {
+    dupBadge.textContent = (STATE.duplicates || []).reduce((a, r) => a + r.extra, 0);
+  }
 
   document.getElementById("footerNote").innerHTML =
     `Collection synchronisée : <strong>${fmtInt(STATE.uniqueRows)}</strong> références en stock (${fmtInt(STATE.physicalCopies)} cartes physiques, ` +
@@ -688,7 +732,13 @@ function renderChapters() {
     return `<button type="button" class="jump-pill${near}${up}" data-jump-set="${s.num}" title="Aller au Chapitre ${s.num} — ${esc(s.name)}">S${s.num} <span class="jp-cnt">· ${cntLbl}</span></button>`;
   }).join("");
 
-  const advActiveCount = (inkFilter !== "all" ? 1 : 0) + (showCardNames ? 1 : 0) + (chapterSort !== "num" ? 1 : 0);
+  const raritiesList = ["Commune", "Inhabituelle", "Rare", "Très Rare", "Légendaire", "Épique", "Enchantée", "Iconique"];
+  const rarityButtons = [
+    `<button class="chip-filter${rarityFilter==="all"?" active":""}" data-rar="all" type="button">Toutes</button>`,
+    ...raritiesList.map(r => `<button class="chip-filter${rarityFilter===r?" active":""}" data-rar="${esc(r)}" type="button">${esc(r)}</button>`)
+  ].join("");
+
+  const advActiveCount = (inkFilter !== "all" ? 1 : 0) + (rarityFilter !== "all" ? 1 : 0) + (showCardNames ? 1 : 0) + (chapterSort !== "num" ? 1 : 0);
   const controls = `
     <div class="control-panel">
       <div class="filter-line">
@@ -714,6 +764,10 @@ function renderChapters() {
           <div class="filter-line">
             <span class="filter-label">Encre</span>
             ${inkButtons}
+          </div>
+          <div class="filter-line">
+            <span class="filter-label">Rareté</span>
+            ${rarityButtons}
           </div>
           <div class="filter-line">
             <span class="filter-label">Options</span>
@@ -750,9 +804,11 @@ function renderChapters() {
       }
 
       if (!isSecret) {
-        const groups = groupByInk(nums, s.baseMax, s.zeroInk);
+        const filteredNums = rarityFilter === "all" ? nums : nums.filter(n => matchesRarity(s.code, n));
+        const groups = groupByInk(filteredNums, s.baseMax, s.zeroInk);
         if (!groups.length) {
-          return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)} (${esc(inkFilter)})</span><span class="count-pill ok">✓ Aucune manquante dans cette encre</span></div></div>`;
+          const reason = rarityFilter !== "all" ? `en ${rarityFilter}` : `dans cette encre`;
+          return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)}</span><span class="count-pill ok">✓ Aucune manquante ${esc(reason)}</span></div></div>`;
         }
         const visibleCount = groups.reduce((acc, g) => acc + g.nums.length, 0);
         let body = "";
@@ -794,11 +850,15 @@ function renderChapters() {
       }
 
       // Secrètes
+      const secNums = rarityFilter === "all" ? nums : nums.filter(n => matchesRarity(s.code, n));
+      if (!secNums.length) {
+        return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)}</span><span class="count-pill ok">✓ Aucune secrète ${esc(rarityFilter)} manquante</span></div></div>`;
+      }
       let secBody = "";
       if (chapterView === "compact") {
-        secBody = `<div class="compact-text">${esc(compactRanges(nums))}</div>`;
+        secBody = `<div class="compact-text">${esc(compactRanges(secNums))}</div>`;
       } else {
-        secBody = `<div class="chips-wrap">${nums.map(n => {
+        secBody = `<div class="chips-wrap">${secNums.map(n => {
           const cName = getCardName(s.code, n);
           const disp = cName ? `#${n} Secrète (${cName})` : `#${n} Secrète`;
           return cardChipHtml({
@@ -816,7 +876,7 @@ function renderChapters() {
           });
         }).join("")}</div>`;
       }
-      return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)} (${nums.length} / ${s.secCount})</span><div class="finish-actions">${copyBtn}</div></div>${secBody}</div>`;
+      return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)} (${secNums.length} / ${s.secCount})</span><div class="finish-actions">${copyBtn}</div></div>${secBody}</div>`;
     };
 
     return `
@@ -876,7 +936,10 @@ function renderChapters() {
     chapterFilter = b.dataset.cf; renderHeaderAndKpis(); renderChapters();
   }));
   container.querySelectorAll("[data-ink]").forEach(b => b.addEventListener("click", () => {
-    inkFilter = b.dataset.ink; renderChapters();
+    inkFilter = b.dataset.ink; renderChapters(); syncUrlState();
+  }));
+  container.querySelectorAll("[data-rar]").forEach(b => b.addEventListener("click", () => {
+    rarityFilter = b.dataset.rar; renderChapters(); syncUrlState();
   }));
   container.querySelectorAll("[data-cv]").forEach(b => b.addEventListener("click", () => {
     chapterView = b.dataset.cv; renderChapters();
@@ -1493,9 +1556,99 @@ function buildCartText() {
   return lines.join("\n");
 }
 
+function renderDoubles() {
+  const container = document.getElementById("tabContent");
+  const allDups = STATE.duplicates || [];
+  const totalExtra = allDups.reduce((a, r) => a + r.extra, 0);
+  const q = normSearch(doublesQuery);
+  const filtered = allDups.filter(r => {
+    if (doublesFilter === "normal" && (r.variant !== "normal" || r.cardNo.includes("/"))) return false;
+    if (doublesFilter === "foil" && (r.variant !== "foil" || r.cardNo.includes("/"))) return false;
+    if (doublesFilter === "promo" && !r.cardNo.includes("/")) return false;
+    if (q) {
+      const hay = normSearch(`${r.setNo} ${r.cardNo} ${r.frName} ${r.name} ${r.lang} ${r.variant}`);
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const rowsHtml = filtered.length ? filtered.map(r => {
+    const isFoil = r.variant === "foil";
+    const rarity = getCardRarity(r.setNo, r.cardNo);
+    const cmUrl = buildCardmarketUrl({ cardName: r.frName || r.name, label: r.cardNo });
+    return `
+      <tr>
+        <td><span class="code-inline">${esc(r.setNo)}</span></td>
+        <td><strong>${esc(r.cardNo)}</strong></td>
+        <td>${esc(r.frName || r.name || "—")}${rarity ? ` <span style="font-size:.72rem;color:var(--muted);">(${esc(rarity)})</span>` : ""}</td>
+        <td>${isFoil ? '<span class="count-pill" style="background:rgba(201,155,46,.16);color:var(--gold-dark,#9a6f14);">✦ Foil</span>' : 'NF'}</td>
+        <td>${esc(r.lang.toUpperCase())}</td>
+        <td style="text-align:center;"><strong>+${r.extra}</strong> <span style="color:var(--muted);font-size:.75rem;">(stock ${r.count})</span></td>
+        <td style="text-align:right;"><a class="btn-sm" href="${esc(cmUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">💶 Prix</a></td>
+      </tr>
+    `;
+  }).join("") : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">Aucun doublon correspondant aux filtres.</td></tr>`;
+
+  container.innerHTML = `
+    <div class="control-panel">
+      <div class="filter-line">
+        <div class="seg-group" role="group" aria-label="Filtrer les doubles">
+          <button class="chip-filter${doublesFilter==="all"?" active":""}" data-df="all" type="button">Tous (${allDups.length})</button>
+          <button class="chip-filter${doublesFilter==="normal"?" active":""}" data-df="normal" type="button">Non-Foil</button>
+          <button class="chip-filter${doublesFilter==="foil"?" active":""}" data-df="foil" type="button">✦ Foil</button>
+          <button class="chip-filter${doublesFilter==="promo"?" active":""}" data-df="promo" type="button">Promos</button>
+        </div>
+        <input type="text" id="doublesSearch" value="${esc(doublesQuery)}" placeholder="Filtrer par nom, set, n°…" style="padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.82rem;min-width:200px;" />
+        <span class="spacer"></span>
+        <button class="btn-sm" id="copyDoublesBtn" type="button">📋 Copier pour échange / Vinted</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0;font-family:var(--font-display);">Mes doubles disponibles (${totalExtra} exemplaire${totalExtra>1?"s":""} en surplus)</h3>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:.82rem;">Cartes avec <span class="code-inline">Count &gt; 1</span> dans ${esc(META.exportLabel || "Lorcery")} — idéales pour les échanges ou la revente.</p>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="summary-table">
+          <thead>
+            <tr><th>Set</th><th>N°</th><th>Carte (FR)</th><th>Finition</th><th>Langue</th><th style="text-align:center;">En trop</th><th></th></tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll("[data-df]").forEach(b => b.addEventListener("click", () => {
+    doublesFilter = b.dataset.df; renderDoubles();
+  }));
+  const dsi = container.querySelector("#doublesSearch");
+  if (dsi) dsi.addEventListener("input", () => {
+    doublesQuery = dsi.value; renderDoubles();
+    const el = document.getElementById("doublesSearch");
+    if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  });
+  const cdb = container.querySelector("#copyDoublesBtn");
+  if (cdb) cdb.addEventListener("click", () => {
+    if (!filtered.length) { toast("Aucun doublon à copier."); return; }
+    const lines = [
+      `Doubles Disney Lorcana disponibles à l'échange / vente (${META.exportLabel || "Live"}) :`,
+      ""
+    ];
+    for (const r of filtered) {
+      const fin = r.variant === "foil" ? "Foil" : "NF";
+      lines.push(`• x${r.extra} — Set ${r.setNo} #${r.cardNo} (${fin}, ${r.lang.toUpperCase()}) ${r.frName || r.name || ""}`.trim());
+    }
+    copyText(lines.join("\n"), `${filtered.length} références en double copiées !`);
+  });
+}
+
 function renderActiveTab() {
   if (activeTab === "chapters") renderChapters();
   else if (activeTab === "promos") renderPromos();
+  else if (activeTab === "doubles") renderDoubles();
   else if (activeTab === "summary") renderSummary();
   else if (activeTab === "admin") renderAdmin();
 }
@@ -1603,22 +1756,25 @@ async function init() {
   const pTab = params.get("tab");
   const pFilter = params.get("filter");
   const pInk = params.get("ink");
+  const pRar = params.get("rarity");
   const pSet = params.get("set");
   const pLang = params.get("lang");
   const pQ = params.get("q");
   if (pFilter && ["all", "nf", "foil", "sec"].includes(pFilter)) chapterFilter = pFilter;
   if (pInk) { inkFilter = pInk; filtersOpen = true; }
+  if (pRar) { rarityFilter = pRar; filtersOpen = true; }
   if (pSet && /^\d+$/.test(pSet)) openChapters = new Set([Number(pSet)]);
   if (pLang && ["all", "fr", "nonfr"].includes(pLang)) promoLangFilter = pLang;
-  if (pTab && ["chapters", "promos", "summary", "admin"].includes(pTab)) {
+  if (pTab && ["chapters", "promos", "doubles", "summary", "admin"].includes(pTab)) {
     activeTab = pTab;
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === pTab));
   }
 
-  // Chargement parallèle du catalogue, des noms officiels FR, des métadonnées, de l'historique et du CSV
-  const [catRes, namesRes, metaRes, histRes, csvRes] = await Promise.allSettled([
+  // Chargement parallèle du catalogue, des noms officiels FR, des raretés, des métadonnées, de l'historique et du CSV
+  const [catRes, namesRes, rarRes, metaRes, histRes, csvRes] = await Promise.allSettled([
     fetch(`./promos_catalog.json?t=${ts}`, { cache: "no-store" }),
     fetch(`./cards_names_fr.json?t=${ts}`, { cache: "no-store" }),
+    fetch(`./cards_rarities.json?t=${ts}`, { cache: "no-store" }),
     fetch(`./meta.json?t=${ts}`, { cache: "no-store" }),
     fetch(`./history.json?t=${ts}`, { cache: "no-store" }),
     fetch(`./lorcery_collection.csv?t=${ts}`, { cache: "no-store" })
@@ -1629,6 +1785,9 @@ async function init() {
   } catch (_) {}
   try {
     if (namesRes.status === "fulfilled" && namesRes.value.ok) CARD_NAMES = await namesRes.value.json();
+  } catch (_) {}
+  try {
+    if (rarRes.status === "fulfilled" && rarRes.value.ok) CARD_RARITIES = await rarRes.value.json();
   } catch (_) {}
   try {
     if (metaRes.status === "fulfilled" && metaRes.value.ok) META = { ...META, ...(await metaRes.value.json()) };
