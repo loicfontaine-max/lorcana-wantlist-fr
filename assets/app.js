@@ -1731,21 +1731,6 @@ async function init() {
     }
   });
 
-  // Bandeau d'aide (masqué par défaut pour une interface épurée, ouvrable via "💡 Aide")
-  const guideEl = document.getElementById("modeGuide");
-  if (localStorage.getItem("lorcana_show_guide") === "1") {
-    guideEl.style.display = "flex";
-  }
-  document.getElementById("hideGuideBtn").addEventListener("click", () => {
-    guideEl.style.display = "none";
-    localStorage.setItem("lorcana_show_guide", "0");
-  });
-  document.getElementById("toggleGuideBtn").addEventListener("click", () => {
-    const hidden = guideEl.style.display === "none";
-    guideEl.style.display = hidden ? "flex" : "none";
-    localStorage.setItem("lorcana_show_guide", hidden ? "1" : "0");
-  });
-
   // Navigation onglets
   document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
     switchTab(btn.dataset.tab);

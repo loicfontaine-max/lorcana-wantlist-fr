@@ -1,4 +1,4 @@
-const CACHE_NAME = "lorcana-wantlist-v6";
+const CACHE_NAME = "lorcana-wantlist-v7";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
