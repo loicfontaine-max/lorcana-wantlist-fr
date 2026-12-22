@@ -611,15 +611,18 @@ function renderHeaderAndKpis() {
   const t = STATE.totals;
   const dot = document.getElementById("statusDot");
   const stTxt = document.getElementById("statusText");
-  dot.className = "dot " + (SOURCE_MODE === "live" ? "live" : "local");
-  if (SOURCE_MODE === "live") {
-    stTxt.textContent = `Inventaire à jour · ${META.exportLabel || "Lorcery"}`;
-  } else if (SOURCE_MODE === "custom") {
-    stTxt.textContent = `Aperçu CSV importé (${fmtInt(STATE.uniqueRows)} réf.)`;
-  } else {
-    stTxt.textContent = `Inventaire intégré · ${META.exportLabel || "Export #27"}`;
+  if (dot && stTxt) {
+    dot.className = "dot " + (SOURCE_MODE === "live" ? "live" : "local");
+    if (SOURCE_MODE === "live") {
+      stTxt.textContent = `Inventaire à jour · ${META.exportLabel || "Lorcery"}`;
+    } else if (SOURCE_MODE === "custom") {
+      stTxt.textContent = `Aperçu CSV importé (${fmtInt(STATE.uniqueRows)} réf.)`;
+    } else {
+      stTxt.textContent = `Inventaire intégré · ${META.exportLabel || "Export #27"}`;
+    }
   }
-  document.getElementById("heroDateBadge").textContent = `📅 Mis à jour le ${formatDateFR(META.updatedAt)}`;
+  const dateBadge = document.getElementById("heroDateBadge");
+  if (dateBadge) dateBadge.textContent = `📅 Mis à jour le ${formatDateFR(META.updatedAt)}`;
 
   const pct = (a, b) => b ? Math.min(100, (a / b) * 100).toFixed(1) : 0;
   const kpis = [
@@ -1847,7 +1850,8 @@ async function init() {
     }
   } catch (_) {}
 
-  document.getElementById("statusText").textContent = "Serveur HTTP requis";
+  const stEl = document.getElementById("statusText");
+  if (stEl) stEl.textContent = "Serveur HTTP requis";
   document.getElementById("tabContent").innerHTML = `
     <div class="card">
       <h3 style="margin:0 0 8px;font-family:var(--font-display);">Chargement impossible en mode fichier local</h3>
