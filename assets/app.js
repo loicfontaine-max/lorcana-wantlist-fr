@@ -945,7 +945,7 @@ function renderChapters() {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
   container.querySelectorAll("[data-cf]").forEach(b => b.addEventListener("click", () => {
-    chapterFilter = b.dataset.cf; renderHeaderAndKpis(); renderChapters();
+    chapterFilter = b.dataset.cf; renderHeaderAndKpis(); renderChapters(); syncUrlState();
   }));
   container.querySelectorAll("[data-ink]").forEach(b => b.addEventListener("click", () => {
     inkFilter = b.dataset.ink; renderChapters(); syncUrlState();
@@ -1111,7 +1111,7 @@ function renderPromos() {
 
   container.innerHTML = questsHtml + promosHtml;
   container.querySelectorAll("[data-plf]").forEach(b => b.addEventListener("click", () => {
-    promoLangFilter = b.dataset.plf; renderPromos();
+    promoLangFilter = b.dataset.plf; renderPromos(); syncUrlState();
   }));
   const pNamesBtn = container.querySelector("#togglePromoNamesBtn");
   if (pNamesBtn) pNamesBtn.addEventListener("click", () => {
