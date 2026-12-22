@@ -1712,12 +1712,15 @@ function renderAll() {
 }
 
 async function init() {
-  // Thème Parchemin Clair / Nuit d'Encre
+  // Thème Nuit d'Encre (par défaut) / Parchemin Clair
   const savedTheme = localStorage.getItem("lorcana_theme");
   const applyThemeLabel = isDark => {
     document.getElementById("themeBtn").textContent = isDark ? "☀️ Parchemin Clair" : "🌙 Nuit d'Encre";
   };
-  if (savedTheme === "dark") {
+  if (savedTheme === "light") {
+    document.documentElement.removeAttribute("data-theme");
+    applyThemeLabel(false);
+  } else {
     document.documentElement.setAttribute("data-theme", "dark");
     applyThemeLabel(true);
   }
