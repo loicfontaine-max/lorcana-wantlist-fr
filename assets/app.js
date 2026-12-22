@@ -25,6 +25,19 @@ let filtersOpen = false;   // tiroir filtres avancés (encre / rareté / noms / 
 let promoLangFilter = "all"; // all | fr | nonfr
 let doublesFilter = "all"; // all | normal | foil | promo
 let doublesQuery = "";
+let multiLangMode = false; // false = Master Set FR | true = Collection Multi-Langues
+let mlSelectedLang = "all"; // all | FR | EN | DE | IT | JP | ZH
+let RAW_OWNED_ROWS = [];
+
+const ALL_LANGS = [
+  { code: "FR", csv: "fr", flag: "🇫🇷", name: "Français", cmLang: 2 },
+  { code: "EN", csv: "en", flag: "🇬🇧", name: "English", cmLang: 1 },
+  { code: "DE", csv: "de", flag: "🇩🇪", name: "Deutsch", cmLang: 3 },
+  { code: "IT", csv: "it", flag: "🇮🇹", name: "Italiano", cmLang: 5 },
+  { code: "JP", csv: "ja", flag: "🇯🇵", name: "日本語", cmLang: null },
+  { code: "ZH", csv: "zh", flag: "🇨🇳", name: "中文", cmLang: null }
+];
+const LANG_BY_CODE = Object.fromEntries(ALL_LANGS.map(l => [l.code, l]));
 let openChapters = new Set([5, 6, 14]);
 let openPromos = new Set(["P1", "P2", "P3", "PD2"]);
 let lastDiff = null;
@@ -69,13 +82,16 @@ function matchesRarity(setCode, tok) {
 }
 
 function buildCardmarketUrl(item) {
+  const lt = (item && item.langTag ? String(item.langTag).toUpperCase() : "FR");
+  const cmLang = LANG_BY_CODE[lt] ? LANG_BY_CODE[lt].cmLang : 2;
+  const langParam = cmLang ? `&language=${cmLang}` : "";
   const entry = item && item.previewSet && item.previewNum ? getCardPriceEntry(item.previewSet, item.previewNum) : null;
   if (entry && entry[2]) {
-    return `https://www.cardmarket.com/fr/Lorcana/Products?idProduct=${encodeURIComponent(entry[2])}&language=2&minCondition=2`;
+    return `https://www.cardmarket.com/fr/Lorcana/Products?idProduct=${encodeURIComponent(entry[2])}${langParam}&minCondition=2`;
   }
   const baseName = (item && item.cardName ? item.cardName.split(" - ")[0] : (item && item.label) || "").trim();
   const q = encodeURIComponent(baseName);
-  return `https://www.cardmarket.com/fr/Lorcana/Products/Search?searchString=${q}&language=2&minCondition=2`;
+  return `https://www.cardmarket.com/fr/Lorcana/Products/Search?searchString=${q}${langParam}&minCondition=2`;
 }
 
 function fmtEur(val) {
@@ -269,6 +285,7 @@ function groupByInk(tokens, baseMax, zeroInk = "") {
 
 // Moteur de calcul complet
 function computeState(ownedRows, physicalCopies) {
+  RAW_OWNED_ROWS = ownedRows;
   const rowKeySet = new Set();
   const bySet = new Map();
   const promoOwnedMap = new Map();
@@ -510,6 +527,13 @@ function buildShareUrl() {
   const url = new URL(window.location.href);
   url.search = "";
   const params = new URLSearchParams();
+  if (multiLangMode) {
+    params.set("mode", "multi");
+    if (mlSelectedLang !== "all") params.set("lang", mlSelectedLang);
+    const qs = params.toString();
+    if (qs) url.search = qs;
+    return url.toString();
+  }
   if (activeTab !== "chapters") params.set("tab", activeTab);
   if (activeTab === "chapters") {
     if (chapterFilter !== "all") params.set("filter", chapterFilter);
@@ -1732,7 +1756,216 @@ function renderDoubles() {
   });
 }
 
+function computeMultiLangStats() {
+  const ownedSetCards = new Map();   // `${setNo}|${csvLang}|${variant}` -> Set(cardNo)
+  const ownedQuestCards = new Map(); // `${qCode}|${csvLang}` -> Set(cardNo)
+  const ownedPromoCards = new Map(); // `${ref}|${variant}` -> Set(csvLang)
+
+  for (const r of RAW_OWNED_ROWS) {
+    const rLangs = Array.isArray(r.langs) && r.langs.length ? r.langs : [r.lang || "fr"];
+    if (r.cardNo.includes("/")) {
+      const pk = `${r.cardNo}|${r.variant}`;
+      if (!ownedPromoCards.has(pk)) ownedPromoCards.set(pk, new Set());
+      rLangs.forEach(l => ownedPromoCards.get(pk).add(l));
+    } else if (r.setNo.startsWith("Q")) {
+      rLangs.forEach(l => {
+        const qk = `${r.setNo}|${l}`;
+        if (!ownedQuestCards.has(qk)) ownedQuestCards.set(qk, new Set());
+        ownedQuestCards.get(qk).add(String(parseInt(r.cardNo, 10)));
+      });
+    } else {
+      rLangs.forEach(l => {
+        const sk = `${r.setNo}|${l}|${r.variant}`;
+        if (!ownedSetCards.has(sk)) ownedSetCards.set(sk, new Set());
+        ownedSetCards.get(sk).add(String(r.cardNo).toLowerCase());
+      });
+    }
+  }
+
+  const byLang = {};
+  ALL_LANGS.forEach(l => { byLang[l.code] = { poss: 0, total: 0 }; });
+
+  const setRows = STATE.sets.map(sc => {
+    const fullTotal = sc.baseCount * 2 + sc.secCount;
+    const partial = sc.langsPartial || {};
+    const cells = {};
+    for (const l of ALL_LANGS) {
+      const isFull = Array.isArray(sc.langs) && sc.langs.includes(l.code);
+      const partialNote = partial[l.code] || "";
+      if (!isFull && !partialNote) {
+        cells[l.code] = { na: true };
+        continue;
+      }
+      const nfOwned = ownedSetCards.get(`${sc.code}|${l.csv}|normal`)?.size || 0;
+      const fOwned = ownedSetCards.get(`${sc.code}|${l.csv}|foil`)?.size || 0;
+      const poss = Math.min(fullTotal, nfOwned + fOwned);
+      if (isFull && !sc.upcoming) {
+        byLang[l.code].poss += poss;
+        byLang[l.code].total += fullTotal;
+      }
+      cells[l.code] = { na: false, partialNote, poss, total: isFull ? fullTotal : null, upcoming: sc.upcoming };
+    }
+    return { set: sc, cells };
+  });
+
+  const questRows = STATE.quests.map(q => {
+    const cells = {};
+    for (const l of ALL_LANGS) {
+      if (!Array.isArray(q.langs) || !q.langs.includes(l.code)) {
+        cells[l.code] = { na: true };
+        continue;
+      }
+      const poss = Math.min(q.total, ownedQuestCards.get(`${q.code}|${l.csv}`)?.size || 0);
+      byLang[l.code].poss += poss;
+      byLang[l.code].total += q.total;
+      cells[l.code] = { na: false, poss, total: q.total };
+    }
+    return { quest: q, cells };
+  });
+
+  const promoRows = STATE.promos.map(pr => {
+    const cells = {};
+    for (const l of ALL_LANGS) {
+      const matching = (pr.entries || []).filter(e => (Array.isArray(e.langs) && e.langs.length ? e.langs : [e.lang || "FR"]).includes(l.code));
+      if (!matching.length) {
+        cells[l.code] = { na: true };
+        continue;
+      }
+      let poss = 0;
+      for (const e of matching) {
+        const ownedLs = ownedPromoCards.get(`${e.ref}|${e.variant}`);
+        if (ownedLs && (ownedLs.has(l.csv) || (matching.length && l.code !== "FR" && ownedLs.has("fr") && !(Array.isArray(e.langs) && e.langs.includes("FR"))))) {
+          poss++;
+        }
+      }
+      byLang[l.code].poss += poss;
+      byLang[l.code].total += matching.length;
+      cells[l.code] = { na: false, poss, total: matching.length };
+    }
+    return { promo: pr, cells };
+  });
+
+  const grandPoss = ALL_LANGS.reduce((a, l) => a + byLang[l.code].poss, 0);
+  const grandTotal = ALL_LANGS.reduce((a, l) => a + byLang[l.code].total, 0);
+  return { byLang, setRows, questRows, promoRows, grandPoss, grandTotal };
+}
+
+function renderMultiLangView() {
+  const ml = computeMultiLangStats();
+  const grid = document.getElementById("kpiGrid");
+  const visibleLangs = mlSelectedLang === "all" ? ALL_LANGS : ALL_LANGS.filter(l => l.code === mlSelectedLang);
+
+  // KPIs par langue
+  grid.innerHTML = ALL_LANGS.map(l => {
+    const st = ml.byLang[l.code];
+    const pct = st.total ? Math.min(100, (st.poss / st.total) * 100).toFixed(1) : 0;
+    const isActive = mlSelectedLang === l.code;
+    return `
+      <div class="kpi${isActive ? " kpi-active" : ""}" style="--kpi-accent:#c99b2e" data-ml-lang="${l.code}" title="Filtrer sur ${esc(l.name)}">
+        <div>
+          <div class="kpi-label"><span>${l.flag} ${esc(l.name)} (${l.code})</span></div>
+          <div class="kpi-val">${fmtInt(st.total - st.poss)} manquantes</div>
+          <div class="kpi-meta">${fmtInt(st.poss)} / ${fmtInt(st.total)} poss. (${fmtPct(st.poss, st.total)})</div>
+        </div>
+        <div class="kpi-bar"><span style="width:${pct}%"></span></div>
+      </div>
+    `;
+  }).join("");
+  grid.querySelectorAll("[data-ml-lang]").forEach(el => el.addEventListener("click", () => {
+    mlSelectedLang = mlSelectedLang === el.dataset.mlLang ? "all" : el.dataset.mlLang;
+    renderMultiLangView();
+    syncUrlState();
+  }));
+
+  const cellHtml = c => {
+    if (c.na) return `<td class="ml-cell na">—</td>`;
+    if (c.partialNote) {
+      return `<td class="ml-cell partial" title="${esc(c.partialNote)}">${c.poss} <span style="font-size:.68rem;">*</span></td>`;
+    }
+    if (c.upcoming) return `<td class="ml-cell na" title="Sortie prévue 12/02/2027">À venir</td>`;
+    const pct = c.total ? Math.round((c.poss / c.total) * 100) : 0;
+    const done = c.total > 0 && c.poss >= c.total;
+    return `<td class="ml-cell${done ? " done" : ""}">${fmtInt(c.poss)}/${fmtInt(c.total)}<div class="ml-mini-bar"><span class="${done ? "done" : ""}" style="width:${pct}%"></span></div></td>`;
+  };
+
+  const langHeaders = visibleLangs.map(l => `<th style="text-align:center;">${l.flag} ${l.code}</th>`).join("");
+  const container = document.getElementById("tabContent");
+  container.innerHTML = `
+    <div class="control-panel">
+      <div class="filter-line">
+        <div class="seg-group" role="group" aria-label="Filtrer par langue">
+          <button class="chip-filter${mlSelectedLang==="all"?" active":""}" data-mlf="all" type="button">Toutes (${fmtPct(ml.grandPoss, ml.grandTotal)})</button>
+          ${ALL_LANGS.map(l => `<button class="chip-filter${mlSelectedLang===l.code?" active":""}" data-mlf="${l.code}" type="button">${l.flag} ${l.code}</button>`).join("")}
+        </div>
+        <span class="spacer"></span>
+        <button class="btn-sm" id="backToFrBtn" type="button">← Retour Master Set FR</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3 style="margin:0 0 4px;font-family:var(--font-display);">🌍 Master Set Mondial — ${fmtInt(ml.grandPoss)} / ${fmtInt(ml.grandTotal)} (${fmtPct(ml.grandPoss, ml.grandTotal)})</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:.82rem;">Uniquement les cartes qui existent officiellement dans chaque langue (<span class="code-inline">—</span> = non édité dans cette langue · <span class="code-inline">*</span> = sortie partielle, survoler pour le détail).</p>
+      <div style="overflow-x:auto;">
+        <table class="summary-table">
+          <thead><tr><th>Chapitre</th>${langHeaders}</tr></thead>
+          <tbody>
+            ${ml.setRows.map(r => `<tr><td><strong>S${r.set.num}</strong> — ${esc(r.set.name)}</td>${visibleLangs.map(l => cellHtml(r.cells[l.code])).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3 style="margin:0 0 10px;font-family:var(--font-display);">🗺️ Quêtes des Illumineurs (par langue)</h3>
+      <div style="overflow-x:auto;">
+        <table class="summary-table">
+          <thead><tr><th>Quête</th>${langHeaders}</tr></thead>
+          <tbody>
+            ${ml.questRows.map(r => `<tr><td><strong>${esc(r.quest.code)}</strong> — ${esc(r.quest.name)}</td>${visibleLangs.map(l => cellHtml(r.cells[l.code])).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;font-family:var(--font-display);">✨ Séries Promotionnelles (par langue)</h3>
+      <div style="overflow-x:auto;">
+        <table class="summary-table">
+          <thead><tr><th>Série</th>${langHeaders}</tr></thead>
+          <tbody>
+            ${ml.promoRows.map(r => `<tr><td><strong>${esc(r.promo.code)}</strong> — ${esc(r.promo.name)}</td>${visibleLangs.map(l => cellHtml(r.cells[l.code])).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll("[data-mlf]").forEach(b => b.addEventListener("click", () => {
+    mlSelectedLang = b.dataset.mlf; renderMultiLangView(); syncUrlState();
+  }));
+  const backBtn = container.querySelector("#backToFrBtn");
+  if (backBtn) backBtn.addEventListener("click", () => setMultiLangMode(false));
+}
+
+function setMultiLangMode(enabled) {
+  multiLangMode = Boolean(enabled);
+  const btn = document.getElementById("multiLangBtn");
+  if (btn) {
+    btn.classList.toggle("active", multiLangMode);
+    btn.textContent = multiLangMode ? "🇫🇷 Mode FR" : "🌍 Multi-Langues";
+  }
+  const tabsRow = document.querySelector(".tabs-row");
+  if (tabsRow && tabsRow.style) tabsRow.style.display = multiLangMode ? "none" : "";
+  const tb = document.querySelector(".toolbar");
+  if (tb && tb.style) tb.style.display = multiLangMode ? "none" : "";
+  const sr = document.getElementById("searchResultsBox");
+  if (sr && multiLangMode) sr.innerHTML = "";
+  renderAll();
+  syncUrlState();
+}
+
 function renderActiveTab() {
+  if (multiLangMode) { renderMultiLangView(); return; }
   if (activeTab === "chapters") renderChapters();
   else if (activeTab === "promos") renderPromos();
   else if (activeTab === "doubles") renderDoubles();
@@ -1741,6 +1974,11 @@ function renderActiveTab() {
 }
 
 function renderAll() {
+  if (multiLangMode) {
+    renderMultiLangView();
+    updateCartUI();
+    return;
+  }
   renderHeaderAndKpis();
   renderActiveTab();
   updateCartUI();
@@ -1752,10 +1990,16 @@ async function init() {
   // Thème Nuit d'Encre permanent
   document.documentElement.setAttribute("data-theme", "dark");
 
+  // Bouton discret Multi-Langues (Master Set mondial)
+  const mlBtn = document.getElementById("multiLangBtn");
+  if (mlBtn) mlBtn.addEventListener("click", () => setMultiLangMode(!multiLangMode));
+
   // Logo accueil : réinitialise tous les filtres et nettoie l'URL
   const homeLink = document.getElementById("brandHomeLink");
   if (homeLink) homeLink.addEventListener("click", e => {
     e.preventDefault();
+    if (multiLangMode) setMultiLangMode(false);
+    mlSelectedLang = "all";
     activeTab = "chapters";
     chapterFilter = "all";
     inkFilter = "all";
@@ -1834,7 +2078,18 @@ async function init() {
   const pRar = params.get("rarity");
   const pSet = params.get("set");
   const pLang = params.get("lang");
+  const pMode = params.get("mode");
   const pQ = params.get("q");
+  if (pMode === "multi") {
+    multiLangMode = true;
+    if (pLang && LANG_BY_CODE[pLang.toUpperCase()]) mlSelectedLang = pLang.toUpperCase();
+    const mlBtnEl = document.getElementById("multiLangBtn");
+    if (mlBtnEl) { mlBtnEl.classList.add("active"); mlBtnEl.textContent = "🇫🇷 Mode FR"; }
+    const tabsRow = document.querySelector(".tabs-row");
+    if (tabsRow && tabsRow.style) tabsRow.style.display = "none";
+    const tb = document.querySelector(".toolbar");
+    if (tb && tb.style) tb.style.display = "none";
+  }
   if (pFilter && ["all", "nf", "foil", "sec"].includes(pFilter)) chapterFilter = pFilter;
   if (pInk) { inkFilter = pInk; filtersOpen = true; }
   if (pRar) { rarityFilter = pRar; filtersOpen = true; }
