@@ -888,6 +888,13 @@ function renderChapters() {
       return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)} (${secNums.length} / ${s.secCount})</span><div class="finish-actions">${copyBtn}</div></div>${secBody}</div>`;
     };
 
+    const buildSetBodyHtml = () => (
+      finishSection("Cartes Standards (Non-Foil) manquantes", s.nfMiss, "NF", "", "nf-block", showNF) +
+      finishSection("✦ Cartes Brillantes (Foil) manquantes", s.fMiss, "Foil", "foil-chip", "foil-block", showF) +
+      finishSection("❖ Cartes Secrètes manquantes (Enchantées / Épiques / Iconiques)", s.sMiss, "SEC", "sec-chip", "sec-block", showS, true)
+    );
+    s._buildBodyHtml = buildSetBodyHtml;
+
     return `
       <article class="set-item${isOpen ? " open" : ""}" id="chapter-${s.num}" data-set-card="${s.num}">
         <div class="set-head" data-toggle-set="${s.num}">
@@ -918,13 +925,7 @@ function renderChapters() {
           </div>
           <span class="chev">▶</span>
         </div>
-        <div class="set-body">
-          ${isOpen ? `
-            ${finishSection("Cartes Standards (Non-Foil) manquantes", s.nfMiss, "NF", "", "nf-block", showNF)}
-            ${finishSection("✦ Cartes Brillantes (Foil) manquantes", s.fMiss, "Foil", "foil-chip", "foil-block", showF)}
-            ${finishSection("❖ Cartes Secrètes manquantes (Enchantées / Épiques / Iconiques)", s.sMiss, "SEC", "sec-chip", "sec-block", showS, true)}
-          ` : ""}
-        </div>
+        <div class="set-body">${isOpen ? buildSetBodyHtml() : ""}</div>
       </article>
     `;
   };
@@ -973,20 +974,37 @@ function renderChapters() {
   container.querySelector("#collapseAllBtn").addEventListener("click", () => {
     openChapters.clear(); renderChapters();
   });
+  const bindCopyFin = root => {
+    root.querySelectorAll("[data-copy-fin]").forEach(btn => btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const [numStr, fin] = btn.dataset.copyFin.split("|");
+      const s = STATE.sets.find(x => x.num === Number(numStr));
+      if (!s) return;
+      if (fin === "NF") copyText(`Chapitre ${s.num} — ${s.name} (Standards Non-Foil, ${s.nfMiss.length} manq., FR NM) :\n${formatInkLines(s.nfMiss, s.baseMax, s.zeroInk)}`);
+      else if (fin === "Foil") copyText(`Chapitre ${s.num} — ${s.name} (Brillantes Foil, ${s.fMiss.length} manq., FR NM) :\n${formatInkLines(s.fMiss, s.baseMax, s.zeroInk)}`);
+      else copyText(`Chapitre ${s.num} — ${s.name} (Secrètes, ${s.sMiss.length}/${s.secCount} manq., FR NM) :\n${compactRanges(s.sMiss)}`);
+    }));
+  };
   container.querySelectorAll("[data-toggle-set]").forEach(h => h.addEventListener("click", () => {
     const n = Number(h.dataset.toggleSet);
-    if (openChapters.has(n)) openChapters.delete(n); else openChapters.add(n);
-    h.parentElement.classList.toggle("open");
+    const article = h.parentElement;
+    if (openChapters.has(n)) {
+      openChapters.delete(n);
+      article.classList.remove("open");
+    } else {
+      openChapters.add(n);
+      const body = article.querySelector(".set-body");
+      if (body && !body.innerHTML.trim()) {
+        const s = STATE.sets.find(x => x.num === n);
+        if (s && s._buildBodyHtml) {
+          body.innerHTML = s._buildBodyHtml();
+          bindCopyFin(body);
+        }
+      }
+      article.classList.add("open");
+    }
   }));
-  container.querySelectorAll("[data-copy-fin]").forEach(btn => btn.addEventListener("click", e => {
-    e.stopPropagation();
-    const [numStr, fin] = btn.dataset.copyFin.split("|");
-    const s = STATE.sets.find(x => x.num === Number(numStr));
-    if (!s) return;
-    if (fin === "NF") copyText(`Chapitre ${s.num} — ${s.name} (Standards Non-Foil, ${s.nfMiss.length} manq., FR NM) :\n${formatInkLines(s.nfMiss, s.baseMax, s.zeroInk)}`);
-    else if (fin === "Foil") copyText(`Chapitre ${s.num} — ${s.name} (Brillantes Foil, ${s.fMiss.length} manq., FR NM) :\n${formatInkLines(s.fMiss, s.baseMax, s.zeroInk)}`);
-    else copyText(`Chapitre ${s.num} — ${s.name} (Secrètes, ${s.sMiss.length}/${s.secCount} manq., FR NM) :\n${compactRanges(s.sMiss)}`);
-  }));
+  bindCopyFin(container);
   bindChips(container);
 }
 
@@ -1043,6 +1061,33 @@ function renderPromos() {
       const pct = pr.subTot ? Math.round((pr.subPoss / pr.subTot) * 100) : 0;
       const finInfo = pr.nfTotal > 0 ? `Standard NF ${pr.nfPoss}/${pr.nfTotal} · Foil ${pr.fPoss}/${pr.fTotal}` : `Foil ${pr.fPoss}/${pr.fTotal}`;
       const langSplit = pr.frTotal > 0 && pr.nonFrTotal > 0 ? ` · ${pr.frTotal} FR + ${pr.nonFrTotal} hors-FR` : (pr.frTotal === 0 ? " · Exclusivité hors-FR" : " · 100 % FR");
+      const buildPromoBodyHtml = () => (
+        pr.filteredMissing.length === 0
+          ? `<div class="compact-text" style="color:var(--green);font-weight:700;">✓ Série complète dans ce filtre !</div>`
+          : `
+            <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+              <button class="btn-sm" type="button" data-copy-promo="${esc(pr.code)}">📋 Copier les manquantes (${esc(pr.code)})</button>
+            </div>
+            <div class="chips-wrap">
+              ${pr.filteredMissing.map((e, i) => cardChipHtml({
+                key: `PR|${e.ref}|${e.variant}`,
+                label: e.ref,
+                previewSet: pr.code,
+                previewNum: e.ref.split("/")[0],
+                cardName: e.name || "",
+                finish: e.finish === "Unique" ? "" : (e.variant === "foil" ? `✦ ${e.finish}` : e.finish),
+                langTag: e.lang && e.lang !== "FR" ? e.lang : "",
+                title: promoTitleStr(e),
+                cls: e.variant === "foil" ? "foil-chip" : "",
+                group: `Promo ${pr.code} — ${pr.name}`,
+                sortNum: (parseInt(e.ref, 10) || 0) * 10 + i,
+                display: e.name ? `${promoDisplayStr(e)} (${e.name})` : promoDisplayStr(e),
+                showNameInline: showCardNames
+              })).join("")}
+            </div>
+          `
+      );
+      pr._buildBodyHtml = buildPromoBodyHtml;
       return `
         <article class="set-item${isOpen?" open":""}">
           <div class="set-head" data-toggle-promo="${esc(pr.code)}">
@@ -1058,33 +1103,7 @@ function renderPromos() {
             </div>
             <span class="chev">▶</span>
           </div>
-          <div class="set-body">
-            ${!isOpen ? "" : (pr.filteredMissing.length === 0
-              ? `<div class="compact-text" style="color:var(--green);font-weight:700;">✓ Série complète dans ce filtre !</div>`
-              : `
-                <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
-                  <button class="btn-sm" type="button" data-copy-promo="${esc(pr.code)}">📋 Copier les manquantes (${esc(pr.code)})</button>
-                </div>
-                <div class="chips-wrap">
-                  ${pr.filteredMissing.map((e, i) => cardChipHtml({
-                    key: `PR|${e.ref}|${e.variant}`,
-                    label: e.ref,
-                    previewSet: pr.code,
-                    previewNum: e.ref.split("/")[0],
-                    cardName: e.name || "",
-                    finish: e.finish === "Unique" ? "" : (e.variant === "foil" ? `✦ ${e.finish}` : e.finish),
-                    langTag: e.lang && e.lang !== "FR" ? e.lang : "",
-                    title: promoTitleStr(e),
-                    cls: e.variant === "foil" ? "foil-chip" : "",
-                    group: `Promo ${pr.code} — ${pr.name}`,
-                    sortNum: (parseInt(e.ref, 10) || 0) * 10 + i,
-                    display: e.name ? `${promoDisplayStr(e)} (${e.name})` : promoDisplayStr(e),
-                    showNameInline: showCardNames
-                  })).join("")}
-                </div>
-              `
-            )}
-          </div>
+          <div class="set-body">${isOpen ? buildPromoBodyHtml() : ""}</div>
         </article>
       `;
     }).join("")}
@@ -1104,18 +1123,35 @@ function renderPromos() {
   container.querySelector("#collapsePromosBtn").addEventListener("click", () => {
     openPromos.clear(); renderPromos();
   });
+  const bindCopyPromo = root => {
+    root.querySelectorAll("[data-copy-promo]").forEach(btn => btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const pr = filteredPromos.find(x => x.code === btn.dataset.copyPromo);
+      if (!pr) return;
+      const list = pr.filteredMissing.map(m => promoDisplayStr(m)).join(", ");
+      copyText(`Promo ${pr.code} — ${pr.name} (${pr.filteredMissing.length} manq., NM) :\n${list}`);
+    }));
+  };
   container.querySelectorAll("[data-toggle-promo]").forEach(h => h.addEventListener("click", () => {
     const c = h.dataset.togglePromo;
-    if (openPromos.has(c)) openPromos.delete(c); else openPromos.add(c);
-    h.parentElement.classList.toggle("open");
+    const article = h.parentElement;
+    if (openPromos.has(c)) {
+      openPromos.delete(c);
+      article.classList.remove("open");
+    } else {
+      openPromos.add(c);
+      const body = article.querySelector(".set-body");
+      if (body && !body.innerHTML.trim()) {
+        const pr = filteredPromos.find(x => x.code === c);
+        if (pr && pr._buildBodyHtml) {
+          body.innerHTML = pr._buildBodyHtml();
+          bindCopyPromo(body);
+        }
+      }
+      article.classList.add("open");
+    }
   }));
-  container.querySelectorAll("[data-copy-promo]").forEach(btn => btn.addEventListener("click", e => {
-    e.stopPropagation();
-    const pr = filteredPromos.find(x => x.code === btn.dataset.copyPromo);
-    if (!pr) return;
-    const list = pr.filteredMissing.map(m => promoDisplayStr(m)).join(", ");
-    copyText(`Promo ${pr.code} — ${pr.name} (${pr.filteredMissing.length} manq., NM) :\n${list}`);
-  }));
+  bindCopyPromo(container);
   bindChips(container);
 }
 
