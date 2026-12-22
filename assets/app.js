@@ -7,6 +7,7 @@ let CATALOG = { sets: [], quests: [], promos: [], inks: [] };
 let META = { exportLabel: "Lorcery", updatedAt: "", deltaLabel: "", language: "Français (FR) + Promos exclusives [EN/JP/ZH] badgées", condition: "Near Mint (NM) / Mint" };
 let HISTORY = [];
 const LORCAST_CACHE = new Map();
+const CHIP_REGISTRY = new Map();
 let previewCurrentItem = null;
 let CARD_NAMES = {};       // dictionnaire officiel FR chargé depuis cards_names_fr.json
 let CARD_RARITIES = {};    // dictionnaire des raretés FR chargé depuis cards_rarities.json
@@ -437,10 +438,10 @@ function cardChipHtml({ key, label, cardName = "", finish, langTag = "", title =
   const langBadge = langTag ? `<span class="lang-tag">[${esc(langTag)}]</span>` : "";
   const tip = title || (cardName ? `${label} — ${cardName}` : label);
   const itemObj = { key, label, cardName, finish, langTag, group, sortNum, display, previewSet, previewNum };
-  const payload = esc(JSON.stringify(itemObj));
-  const chipBtn = `<button type="button" class="card-chip ${cls}${langTag ? " nonfr-chip" : ""}${sel}" data-key="${esc(key)}" data-item="${payload}" title="${esc(tip)}"><span>${esc(label)}</span>${nameHtml}${finBadge}${langBadge}</button>`;
+  CHIP_REGISTRY.set(key, itemObj);
+  const chipBtn = `<button type="button" class="card-chip ${cls}${langTag ? " nonfr-chip" : ""}${sel}" data-key="${esc(key)}" title="${esc(tip)}"><span>${esc(label)}</span>${nameHtml}${finBadge}${langBadge}</button>`;
   if (!previewSet && !cardName) return chipBtn;
-  return `<span class="card-chip-wrap">${chipBtn}<button type="button" class="chip-eye" data-preview="${payload}" title="Voir le visuel de la carte" aria-label="Aperçu visuel ${esc(label)}">👁</button></span>`;
+  return `<span class="card-chip-wrap">${chipBtn}<button type="button" class="chip-eye" data-preview-key="${esc(key)}" title="Voir le visuel de la carte" aria-label="Aperçu visuel ${esc(label)}">👁</button></span>`;
 }
 
 function promoDisplayStr(e) {
@@ -459,16 +460,24 @@ function promoTitleStr(e) {
 }
 
 function bindChips(root) {
-  root.querySelectorAll(".card-chip[data-item]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      try { toggleCartItem(JSON.parse(btn.dataset.item)); } catch (_) {}
-    });
-  });
-  root.querySelectorAll(".chip-eye[data-preview]").forEach(btn => {
-    btn.addEventListener("click", e => {
+  if (!root || !root.addEventListener) return;
+  if (root._chipsBound) return;
+  root._chipsBound = true;
+  root.addEventListener("click", e => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const eye = t.closest(".chip-eye[data-preview-key]");
+    if (eye) {
       e.stopPropagation();
-      try { openCardPreview(JSON.parse(btn.dataset.preview)); } catch (_) {}
-    });
+      const item = CHIP_REGISTRY.get(eye.dataset.previewKey);
+      if (item) openCardPreview(item);
+      return;
+    }
+    const chip = t.closest(".card-chip[data-key]");
+    if (chip) {
+      const item = CHIP_REGISTRY.get(chip.dataset.key);
+      if (item) toggleCartItem(item);
+    }
   });
 }
 
@@ -910,9 +919,11 @@ function renderChapters() {
           <span class="chev">▶</span>
         </div>
         <div class="set-body">
-          ${finishSection("Cartes Standards (Non-Foil) manquantes", s.nfMiss, "NF", "", "nf-block", showNF)}
-          ${finishSection("✦ Cartes Brillantes (Foil) manquantes", s.fMiss, "Foil", "foil-chip", "foil-block", showF)}
-          ${finishSection("❖ Cartes Secrètes manquantes (Enchantées / Épiques / Iconiques)", s.sMiss, "SEC", "sec-chip", "sec-block", showS, true)}
+          ${isOpen ? `
+            ${finishSection("Cartes Standards (Non-Foil) manquantes", s.nfMiss, "NF", "", "nf-block", showNF)}
+            ${finishSection("✦ Cartes Brillantes (Foil) manquantes", s.fMiss, "Foil", "foil-chip", "foil-block", showF)}
+            ${finishSection("❖ Cartes Secrètes manquantes (Enchantées / Épiques / Iconiques)", s.sMiss, "SEC", "sec-chip", "sec-block", showS, true)}
+          ` : ""}
         </div>
       </article>
     `;
@@ -1048,7 +1059,7 @@ function renderPromos() {
             <span class="chev">▶</span>
           </div>
           <div class="set-body">
-            ${pr.filteredMissing.length === 0
+            ${!isOpen ? "" : (pr.filteredMissing.length === 0
               ? `<div class="compact-text" style="color:var(--green);font-weight:700;">✓ Série complète dans ce filtre !</div>`
               : `
                 <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
@@ -1072,7 +1083,7 @@ function renderPromos() {
                   })).join("")}
                 </div>
               `
-            }
+            )}
           </div>
         </article>
       `;
