@@ -1,10 +1,10 @@
 {
-  "exportLabel": "Export Lorcery #27",
-  "updatedAt": "2026-12-21",
-  "deltaLabel": "14 promos exclusives passées en EN · Inventaire langues 100 % conforme",
+  "exportLabel": "Export Lorcery #29",
+  "updatedAt": "2026-12-23",
+  "deltaLabel": "+19 cartes vs #27 (+4 NF, +15 Foils)",
   "language": "Français (FR) + Promos exclusives [EN/JP/ZH] badgées",
   "condition": "Near Mint (NM) / Mint",
   "sourceFile": "lorcery_collection.csv",
-  "totalUniqueRows": 3077,
-  "totalPhysicalCopies": 3125
+  "totalUniqueRows": 3090,
+  "totalPhysicalCopies": 3144
 }

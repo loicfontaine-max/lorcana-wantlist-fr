@@ -1,4 +1,23 @@
 Set Number,Card Number,Variant,Count,Language,Name
+012,14/FA,foil,1,fr,Grumpy - Soreheaded Miner
+013,27/FA,foil,2,fr,Yzma - Choosy Customer
+013,29/FA,foil,1,fr,Maid Marian - Created by the Vine
+013,26/FA,foil,1,fr,Ellie Fredricksen - Loving Wife
+013,25/FA,foil,1,fr,Carl Fredricksen - Loving Husband
+012,18/FA,foil,1,fr,Peter Pan - Searching Far and Wide
+012,19/FA,foil,1,fr,Pegasus - Searching High and Low
+011,7/FA,foil,1,fr,Agnarr - King of Arendelle
+011,6/FA,foil,1,fr,Iduna - Alarmed Queen
+014,89,normal,3,fr,Max Goof - Karaoke Star
+014,127,normal,3,fr,Mulan - Martial Arts Master
+014,156,normal,3,fr,Ariel - Collector of Oddities
+014,196,normal,2,fr,Tiana - Party Hostess
+014,209,foil,2,fr,Tinker Bell - Curious Fairy
+014,108,foil,1,fr,Abigail Callaghan - Seasoned Test Pilot
+014,7,foil,1,fr,Priya Mangal - Immovable Fan
+014,6,foil,1,fr,Miriam Mendelsohn - Front-Row Fan
+014,10,foil,1,fr,Miguel Rivera - Promising Musician
+014,137,foil,1,fr,Carl Fredricksen - Wilderness Guide
 002,6/CC2,foil,1,en,Beast - Tragic Hero
 002,5/CC2,foil,1,en,Gaston - Intellectual Powerhouse
 009,4/CC2,foil,1,en,Lumiere - Fiery Friend
@@ -61,8 +80,6 @@ Set Number,Card Number,Variant,Count,Language,Name
 003,91,normal,1,fr,Ursula - Deceiver of All
 002,137,normal,1,fr,Alice - Growing Girl
 001,136,foil,1,fr,Sword of Truth
-014,127,normal,2,fr,Mulan - Martial Arts Master
-014,89,normal,2,fr,Max Goof - Karaoke Star
 014,29,foil,1,fr,Remember Me
 010,26/P3,foil,1,fr,Jasmine - Soothing Princess
 011,35/P3,foil,1,fr,Stitch - High Badness Level
@@ -885,7 +902,6 @@ Q1,1,normal,1,fr,Anna - Ensnared Sister
 014,214,foil,2,fr,Meilin Lee - Ecstatic Fan
 014,207,foil,2,fr,Ancestral Guitar
 014,196,foil,2,fr,Tiana - Party Hostess
-014,156,normal,2,fr,Ariel - Collector of Oddities
 014,106,normal,2,fr,Héctor Rivera - Worldwide Sensation
 014,59,normal,3,fr,Madam Mim - Resourceful Trickster
 014,55,normal,4,fr,Rapunzel - Outgoing Artist
@@ -1590,7 +1606,6 @@ Q1,1,normal,1,fr,Anna - Ensnared Sister
 013,112,normal,1,fr,The Bear - Territorial Animal
 013,137,foil,1,fr,Prophetic Vision
 013,124,normal,1,fr,Donald Duck - Vineling Rider
-013,27/FA,foil,1,fr,Yzma - Choosy Customer
 013,126,normal,1,fr,Tigger - Hunny Barbarian
 013,118,normal,1,fr,Pacha - Panicked Customer
 013,121,normal,1,fr,King Louie - King of Swing
@@ -1794,7 +1809,6 @@ Q1,1,normal,1,fr,Anna - Ensnared Sister
 002,5,normal,1,fr,Doc - Leader of the Seven Dwarfs
 002,1,foil,1,fr,Bashful - Hopeless Romantic
 002,1,normal,1,fr,Bashful - Hopeless Romantic
-014,209,foil,1,fr,Tinker Bell - Curious Fairy
 014,4/RPH,foil,1,fr,Minnie Mouse - Urban Visionary
 010,200,normal,1,fr,The Sword of Hercules
 010,186,normal,1,fr,The Twins - Lost Boys
@@ -2029,7 +2043,6 @@ Q1,1,normal,1,fr,Anna - Ensnared Sister
 014,189,normal,1,fr,Koslov - Imposing Enforcer
 014,190,normal,1,fr,Sir Ector - Blustery Knight
 014,191,normal,1,fr,Baloo - Freight Pilot
-014,196,normal,1,fr,Tiana - Party Hostess
 014,204,foil,1,fr,Khan Industries - Greenway Landmark
 014,14/PD1,foil,1,fr,Berlioz - Tiny Rascal
 001,16,foil,1,fr,Prince Phillip - Dragonslayer

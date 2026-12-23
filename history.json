@@ -20,5 +20,16 @@
     "secPoss": 38,
     "promosPoss": 75,
     "note": "14 promos exclusives EN corrigées en lang=en"
+  },
+  {
+    "exportLabel": "Export Lorcery #29",
+    "date": "2026-12-23",
+    "uniqueRows": 3090,
+    "physicalCopies": 3144,
+    "nfPoss": 2098,
+    "foilPoss": 754,
+    "secPoss": 38,
+    "promosPoss": 84,
+    "note": "+19 cartes vs #27 (+4 NF, +15 Foils)"
   }
 ]
