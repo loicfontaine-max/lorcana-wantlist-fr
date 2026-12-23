@@ -1,4 +1,5 @@
 Set Number,Card Number,Variant,Count,Language,Name
+012,16/FA,foil,2,fr,Happy - Joyful Adventurer
 012,14/FA,foil,1,fr,Grumpy - Soreheaded Miner
 013,27/FA,foil,2,fr,Yzma - Choosy Customer
 013,29/FA,foil,1,fr,Maid Marian - Created by the Vine
@@ -214,7 +215,7 @@ Q2,1,normal,1,fr,Metal Scorpion - Deadly Statue
 012,180,foil,1,fr,Young Macintosh - Proud Son
 012,181,foil,1,fr,Lord Macintosh - Wiry and High-Strung
 012,171,foil,1,fr,Pocahontas - Steadfast Traveler
-012,43,normal,2,fr,Happy - Joyful Adventurer
+012,43,normal,1,fr,Happy - Joyful Adventurer
 012,93,foil,1,fr,Helga Sinclair - Prepared for Anything
 012,108,foil,1,fr,Milo Thatch - Courageous Explorer
 012,107,foil,1,fr,Audrey Ramirez - Gutsy Mechanic
@@ -256,7 +257,6 @@ Q2,1,normal,1,fr,Metal Scorpion - Deadly Statue
 009,154,foil,1,fr,Aurora - Tranquil Princess
 009,136,foil,1,fr,Agrabah - Marketplace
 009,186,foil,1,fr,Hercules - Beloved Hero
-012,16/FA,foil,1,fr,Happy - Joyful Adventurer
 012,51/P3,foil,1,fr,Will o' the Wisp - Forest Spirit
 012,52/P3,foil,1,fr,Dash Parr - Lava Runner
 012,50/P3,foil,2,fr,Zipper - Tiny Helper
@@ -1087,7 +1087,7 @@ Q1,1,normal,1,fr,Anna - Ensnared Sister
 008,3,normal,1,fr,Huey - Reliable Leader
 008,2,normal,1,fr,Dewey - Lovable Showoff
 011,201,normal,1,fr,Infra-Pink Ultra Scan Specs
-011,197,foil,2,fr,The Terror That Flaps in the Night
+011,197,foil,1,fr,The Terror That Flaps in the Night
 011,198,normal,1,fr,Let's Get Dangerous
 011,194,foil,1,fr,Judy Hopps - Snowball Patrol
 011,194,normal,1,fr,Judy Hopps - Snowball Patrol
