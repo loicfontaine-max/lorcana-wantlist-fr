@@ -2,6 +2,7 @@
 
 Application web statique **sans build, sans serveur backend et sans clé API**, hébergée gratuitement sur **GitHub Pages** :
 
+- **Lien court (partage rapide)** : https://tinyurl.com/lorcana-silver
 - **Site public** : https://loicfontaine-max.github.io/lorcana-wantlist-fr/
 - **Dépôt GitHub** : https://github.com/loicfontaine-max/lorcana-wantlist-fr
 - **Documentation technique (pour maintenance / futur LLM)** : [AGENTS.md](./AGENTS.md)
