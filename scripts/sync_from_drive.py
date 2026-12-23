@@ -33,12 +33,12 @@ def compute_stats(csv_bytes: bytes, catalog: dict | None = None) -> dict:
     nf_slots: set[tuple[str, str]] = set()
     foil_slots: set[tuple[str, str]] = set()
     sec_slots: set[tuple[str, str]] = set()
-    promo_slots: set[tuple[str, str]] = set()
+    promo_counts: dict[tuple[str, str], int] = {}
     unmapped_promos: list[str] = []
 
     set_map = {s["code"]: s for s in (catalog or {}).get("sets", [])}
-    promo_ref_set = {
-        (e["ref"], e["variant"])
+    promo_target_map = {
+        (e["ref"], e["variant"]): int(p.get("targetQty") or 1)
         for p in (catalog or {}).get("promos", [])
         for e in p.get("entries", [])
     }
@@ -61,8 +61,9 @@ def compute_stats(csv_bytes: bytes, catalog: dict | None = None) -> dict:
             normal_copies += count
 
         if "/" in card_no:
-            promo_slots.add((card_no, variant))
-            if promo_ref_set and (card_no, variant) not in promo_ref_set:
+            pkey = (card_no, variant)
+            promo_counts[pkey] = promo_counts.get(pkey, 0) + count
+            if promo_target_map and pkey not in promo_target_map:
                 unmapped_promos.append(f"{card_no} ({variant})")
         elif set_no in set_map:
             sc = set_map[set_no]
@@ -86,7 +87,9 @@ def compute_stats(csv_bytes: bytes, catalog: dict | None = None) -> dict:
         "nf_poss": len(nf_slots),
         "foil_poss": len(foil_slots),
         "sec_poss": len(sec_slots),
-        "promos_poss": len(promo_slots),
+        "promos_poss": sum(
+            min(promo_target_map.get(k, 1), c) for k, c in promo_counts.items()
+        ),
         "unmapped_promos": unmapped_promos,
     }
 
@@ -105,7 +108,8 @@ def find_latest_export(service, folder_id: str) -> dict | None:
     query = (
         f"'{folder_id}' in parents "
         "and trashed = false "
-        f"and (mimeType = 'text/csv' or mimeType = '{SHEET_MIME}') "
+        "and mimeType != 'application/vnd.google-apps.folder' "
+        "and mimeType != 'application/vnd.google-apps.document' "
         "and name contains 'lorcery_collection'"
     )
     files: list[dict] = []
@@ -131,7 +135,7 @@ def find_latest_export(service, folder_id: str) -> dict | None:
         match = EXPORT_RE.match(f["name"].strip())
         if match:
             export_num = int(match.group(1))
-            is_csv = 1 if f.get("mimeType") == "text/csv" else 0
+            is_csv = 0 if f.get("mimeType") == SHEET_MIME else 1
             candidates.append((export_num, is_csv, f.get("modifiedTime", ""), f))
 
     if not candidates:

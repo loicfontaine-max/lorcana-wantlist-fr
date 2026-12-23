@@ -3987,7 +3987,8 @@
     {
       "code": "FA",
       "name": "Extended Art",
-      "note": "30 cartes Extended Art (Foil : Sets 8, 11, 12, 13)",
+      "targetQty": 2,
+      "note": "Objectif 2 ex./carte (60 ex. : 1 classeur chapitre + 1 classeur Extended Art · Sets 8, 11, 12, 13)",
       "entries": [
         {
           "ref": "1/FA",
