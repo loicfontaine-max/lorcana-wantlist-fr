@@ -1134,7 +1134,7 @@ function renderPromos() {
   const container = document.getElementById("tabContent");
   const t = STATE.totals;
   const questsHtml = `
-    <div class="section-divider" style="margin-top:2px;">🗺️ Coffrets Quêtes des Illumineurs (${t.qPoss} / ${t.qTot} possédées)</div>
+    <div class="section-divider">🗺️ Coffrets Quêtes des Illumineurs (${t.qPoss} / ${t.qTot} possédées)</div>
     <div class="prio-grid" style="margin-bottom:18px;">
       ${STATE.quests.map(q => `
         <div class="card">
@@ -1161,7 +1161,7 @@ function renderPromos() {
   }).filter(pr => pr.subTot > 0);
 
   const promosHtml = `
-    <div class="section-divider">✨ Séries Promotionnelles (${t.prTot - t.prPoss} manquantes sur ${t.prTot})</div>
+    <div class="section-divider" style="margin-top:2px;">✨ Séries Promotionnelles (${t.prTot - t.prPoss} manquantes sur ${t.prTot})</div>
     <div class="control-panel">
       <div class="filter-line">
         <div class="seg-group" role="group" aria-label="Filtrer les promos par langue">
@@ -1231,7 +1231,7 @@ function renderPromos() {
     }).join("")}
   `;
 
-  container.innerHTML = questsHtml + promosHtml;
+  container.innerHTML = promosHtml + questsHtml;
   container.querySelectorAll("[data-plf]").forEach(b => b.addEventListener("click", () => {
     promoLangFilter = b.dataset.plf; renderPromos(); syncUrlState();
   }));
