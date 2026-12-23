@@ -2089,7 +2089,6 @@ function renderActiveTab() {
   else if (activeTab === "promos") renderPromos();
   else if (activeTab === "doubles") renderDoubles();
   else if (activeTab === "summary") renderSummary();
-  else if (activeTab === "admin") renderAdmin();
 }
 
 function renderAll() {
@@ -2214,7 +2213,7 @@ async function init() {
   if (pRar) { rarityFilter = pRar; filtersOpen = true; }
   if (pSet && /^\d+$/.test(pSet)) openChapters = new Set([Number(pSet)]);
   if (pLang && ["all", "fr", "nonfr"].includes(pLang)) promoLangFilter = pLang;
-  if (pTab && ["chapters", "promos", "doubles", "summary", "admin"].includes(pTab)) {
+  if (pTab && ["chapters", "promos", "doubles", "summary"].includes(pTab)) {
     activeTab = pTab;
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === pTab));
   }
