@@ -40,7 +40,6 @@ const ALL_LANGS = [
 const LANG_BY_CODE = Object.fromEntries(ALL_LANGS.map(l => [l.code, l]));
 let openChapters = new Set();
 let openPromos = new Set();
-let lastDiff = null;
 
 // Panier vendeur (persisté en localStorage)
 const CART_KEY = "lorcana_wantlist_seller_cart_v1";
@@ -1433,105 +1432,6 @@ function renderSummary() {
         : `Inventaire 100 % conforme (${t.prNonFrPoss} promos exclusives enregistrées en <code>en</code>, toutes les cartes éditées en français enregistrées en <code>fr</code>).`}</div>
     </div>
   `;
-}
-
-// Rendu Onglet 4 : Mise à jour CSV
-function renderAdmin() {
-  const container = document.getElementById("tabContent");
-  const diffHtml = lastDiff ? `
-    <div class="diff-box">
-      <strong>Comparaison avec l'inventaire précédent :</strong>
-      <span style="color:var(--green);font-weight:700;">+${lastDiff.added.length} ajoutée(s)</span> ·
-      <span style="color:#dc2626;font-weight:700;">-${lastDiff.removed.length} retirée(s)</span>
-      ${lastDiff.added.length ? `<div style="margin-top:6px;max-height:150px;overflow:auto;">${lastDiff.added.slice(0,40).map(x => `+ ${esc(x)}`).join("<br/>")}${lastDiff.added.length>40?`<br/>… et ${lastDiff.added.length-40} autres`:""}</div>` : ""}
-    </div>
-  ` : "";
-
-  container.innerHTML = `
-    <div class="card">
-      <h3 style="margin:0 0 8px;font-family:var(--font-display);">Tester ou préparer un nouvel export Lorcery</h3>
-      <p style="margin:0 0 14px;color:var(--muted);font-size:.84rem;">
-        Ce site lit directement <span class="code-inline">lorcery_collection.csv</span> et <span class="code-inline">meta.json</span>.
-        Vous pouvez glisser un nouvel export CSV de l'application <strong>Lorcery</strong> ci-dessous pour prévisualiser instantanément vos nouvelles cartes acquises et vérifier le différentiel avant publication.
-      </p>
-      <div class="dropzone" id="dropzone">
-        <strong style="font-size:.95rem;">📂 Glissez votre fichier lorcery_collection.csv ici</strong>
-        <div style="font-size:.79rem;color:var(--muted);margin-top:5px;">ou cliquez pour parcourir vos fichiers (traitement 100 % local dans votre navigateur).</div>
-        <input type="file" id="csvInput" accept=".csv,text/csv" style="display:none;" />
-      </div>
-      ${diffHtml}
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
-        <button class="btn-primary" id="dlMetaBtn" type="button">Télécharger meta.json mis à jour</button>
-        <button class="btn-sm" id="dlHtmlBtn" type="button" style="padding:8px 14px;">Copier les fins de sets (Discord/Vinted)</button>
-      </div>
-    </div>
-  `;
-
-  const dz = container.querySelector("#dropzone");
-  const inp = container.querySelector("#csvInput");
-  dz.addEventListener("click", () => inp.click());
-  dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("drag"); });
-  dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
-  dz.addEventListener("drop", e => {
-    e.preventDefault(); dz.classList.remove("drag");
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleCsvFile(e.dataTransfer.files[0]);
-  });
-  inp.addEventListener("change", () => { if (inp.files && inp.files[0]) handleCsvFile(inp.files[0]); });
-
-  container.querySelector("#dlMetaBtn").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(META, null, 2)], { type: "application/json" });
-    triggerDownload(blob, "meta.json");
-  });
-  container.querySelector("#dlHtmlBtn").addEventListener("click", () => {
-    copyNearCompleteMessage();
-  });
-}
-
-function triggerDownload(blob, filename) {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = filename;
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  toast(`${filename} téléchargé !`);
-}
-
-function handleCsvFile(file) {
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const parsed = parseCSV(String(reader.result));
-      if (!parsed.rows.length) { toast("Fichier CSV vide ou non reconnu."); return; }
-      const prevKeys = STATE.rowKeys;
-      const nextState = computeState(parsed.rows, parsed.physical);
-      const added = [], removed = [];
-      for (const r of parsed.rows) {
-        const k = `${r.setNo}|${r.cardNo}|${r.variant}`;
-        if (!prevKeys.has(k)) added.push(`Chap. ${r.setNo} #${r.cardNo} (${r.variant==="normal"?"Non-Foil":"Foil"})${r.name?" — "+r.name:""}`);
-      }
-      for (const k of prevKeys) {
-        if (!nextState.rowKeys.has(k)) removed.push(k);
-      }
-      lastDiff = { added, removed };
-      window.__CURRENT_ROWS_ARRAY__ = parsed.rows.map(r => r.lang !== "fr" ? [r.setNo, r.cardNo, r.variant === "foil" ? 1 : 0, r.count, r.lang] : [r.setNo, r.cardNo, r.variant === "foil" ? 1 : 0, r.count]);
-      const today = new Date();
-      const isoDate = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
-      META = {
-        ...META,
-        exportLabel: file.name.replace(/\.csv$/i, ""),
-        updatedAt: isoDate,
-        deltaLabel: `+${added.length} / -${removed.length} vs version précédente`,
-        totalUniqueRows: nextState.uniqueRows,
-        totalPhysicalCopies: nextState.physicalCopies
-      };
-      STATE = nextState;
-      SOURCE_MODE = "custom";
-      renderAll();
-      toast(`Aperçu chargé : ${added.length} nouvelle(s) référence(s) !`);
-    } catch (err) {
-      toast("Erreur CSV : " + err.message);
-    }
-  };
-  reader.readAsText(file, "utf-8");
 }
 
 // Recherche instantanée globale (par nom FR, numéro, chapitre+numéro, encre, série promo ou langue)

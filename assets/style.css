@@ -149,25 +149,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   background: linear-gradient(180deg, #ffffff 15%, #f5dfb0 100%);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
-.hero-badges {
-  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
-}
-.hero-badge {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 2px 9px; border-radius: 999px; font-size: .73rem; font-weight: 600;
-  background: rgba(255,255,255,.1); border: 1px solid rgba(234,185,73,.28);
-  color: rgba(255,255,255,.92);
-}
 .hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.pill-status {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 6px 12px; border-radius: 999px; font-size: .76rem; font-weight: 600;
-  background: rgba(11,17,41,.55); border: 1px solid rgba(255,255,255,.22);
-  backdrop-filter: blur(6px);
-}
-.dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
-.dot.live { background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.25); }
-.dot.local { background: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.25); }
 .icon-btn {
   background: rgba(234,185,73,.16); color: #fff;
   border: 1px solid rgba(234,185,73,.48); border-radius: 999px;
@@ -215,24 +197,6 @@ main { padding: 18px 16px 24px; }
 .kpi.complete .kpi-meta { color: var(--green); font-weight: 600; }
 .kpi-bar { height: 5px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
 .kpi-bar > span { display: block; height: 100%; border-radius: 99px; background: var(--kpi-accent, var(--gold)); }
-
-/* ===== HOW-TO GUIDE BANNER (3 STEPS, DISMISSIBLE) ===== */
-.guide-card {
-  background: linear-gradient(135deg, var(--gold-soft), var(--surface));
-  border: 1px solid var(--gold-border);
-  border-radius: var(--radius); padding: 11px 14px; margin-bottom: 15px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  box-shadow: var(--shadow);
-}
-.guide-steps {
-  display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: .8rem;
-}
-.guide-step { display: inline-flex; align-items: center; gap: 7px; }
-.step-num {
-  width: 21px; height: 21px; border-radius: 50%;
-  background: var(--navy); color: var(--gold-bright);
-  font-weight: 800; font-size: .72rem; display: inline-grid; place-items: center; flex-shrink: 0;
-}
 
 /* ===== GLOBAL SEARCH BAR ===== */
 .toolbar {
@@ -648,23 +612,7 @@ footer {
   font-size: .76rem; color: var(--muted); text-align: center;
   border-top: 1px solid var(--border);
 }
-/* ===== PREVIEW BUTTON ON CHIPS & MODAL ===== */
-.card-chip-wrap {
-  display: inline-flex; align-items: stretch;
-}
-.card-chip-wrap .card-chip {
-  border-top-right-radius: 0; border-bottom-right-radius: 0;
-}
-.chip-eye {
-  display: inline-grid; place-items: center;
-  padding: 0 6px; border-radius: 0 8px 8px 0;
-  border: 1px solid var(--border-strong); border-left: 0;
-  background: var(--surface-2); color: var(--muted);
-  cursor: pointer; font-size: .72rem; transition: all .12s;
-}
-.chip-eye:hover {
-  background: var(--gold-soft); color: var(--amber); border-color: var(--gold);
-}
+/* ===== CARD PREVIEW MODAL ===== */
 .preview-backdrop {
   position: fixed; inset: 0; background: rgba(11,16,34,.72); backdrop-filter: blur(4px);
   z-index: 70; display: none; place-items: center; padding: 18px;

@@ -8,6 +8,7 @@ Ce document condense tout ce qu'il faut savoir pour comprendre, maintenir, audit
 
 | Élément | Valeur |
 | :--- | :--- |
+| **Lien court** | `https://tinyurl.com/lorcana-silver` → `https://loicfontaine-max.github.io/lorcana-wantlist-fr/` |
 | **Site en ligne (GitHub Pages)** | `https://loicfontaine-max.github.io/lorcana-wantlist-fr/` |
 | **Dépôt GitHub (public)** | `https://github.com/loicfontaine-max/lorcana-wantlist-fr` (branche `main`, déploiement root `/`) |
 | **Dossier local du dépôt** | `/Users/loicfontaine/Documents/Lorcana/lorcana-wantlist-live` |
@@ -15,7 +16,7 @@ Ce document condense tout ce qu'il faut savoir pour comprendre, maintenir, audit
 | **Dossier Google Drive source** | ID `192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA` (contient les exports `lorcery_collection (N).csv` + docs V12) |
 | **Stack** | Zéro build, architecture modulaire statique (`index.html` + `assets/style.css` + `assets/app.js` + JSON/CSV + PWA) |
 | **Déploiement** | GitHub Pages legacy sur branche `main`, dossier `/`, avec `.nojekyll` |
-| **Dernier export intégré** | `Export Lorcery #27` (base #26 + 14 promos exclusives passées en `lang=en`, `3 077` lignes uniques / `3 125` exemplaires) |
+| **Dernier export intégré** | `Export Lorcery #29` (`3 090` lignes uniques / `3 144` exemplaires, `3 090 / 3 090` cotées Cardmarket `~2 362 €`) |
 
 ---
 
@@ -35,7 +36,9 @@ Ce document condense tout ce qu'il faut savoir pour comprendre, maintenir, audit
 | `promos_catalog.json` | Source de vérité des **15 chapitres** (avec `specialCards` explicites pour les `13` cartes hors-grille), **3 quêtes (`Q1–Q3`)**, **18 séries promo (`343` entrées)**, **couleurs d'encre**, et **disponibilité officielle par langue (`langs[]`, `langsPartial`)**. | Manuel / LLM (à chaque sortie de nouveau set/promo) |
 | `cards_names_fr.json` | Dictionnaire `{ "001": { "1": "Ariel - ...", ... }, "003": { "4a": "...", ... }, "009": { "0": "Bruno Madrigal - ...", ... }, "Q1": {...}, ... }` (**3 341 cartes**). | Régénéré depuis LorcanaJSON FR |
 | `cards_rarities.json` | Raretés officielles FR par set/numéro (`Commune`, `Inhabituelle`, `Rare`, `Très Rare`, `Légendaire`, `Épique`, `Enchantée`, `Iconique`, `Spécial`). | Régénéré depuis LorcanaJSON FR |
-| `scripts/sync_from_drive.py` | Script Python qui récupère le dernier `lorcery_collection (N).csv` (ou Google Sheet `lorcery_collection (N)` exporté en CSV) sur Google Drive, empêche les retours arrière (`export_num < prev_num`), recalcule `meta.json`, met à jour `history.json` (max 50 entrées) et alerte si des promos ne sont pas mappées. Si `GDRIVE_SA_KEY` est absent, affiche `::warning::` et **sort avec code `0`**. | Rarement |
+| `prices_cardmarket.json` | Prix EUR cohérents (médiane `trend/avg7/avg30`) et `idProduct` exacts depuis le Price Guide officiel Cardmarket (#19) — `3 341` cartes de sets + `263` promos (incluant `FA`, `RF`, `CC2`, `Q3 #0` et les 4 hors-grille récentes). | Auto (`update_prices.py`) |
+| `scripts/update_prices.py` | Récupère quotidiennement Cardmarket `#19` + LorcanaJSON EN + `EXTRA_CARD_CM_IDS` / `EXTRA_PROMO_CM_IDS` pour les 11 fiches récentes. | Rarement |
+| `scripts/sync_from_drive.py` | Récupère le dernier `lorcery_collection (N)` sur Google Drive (CSV desktop, mobile `text/comma-separated-values` ou Google Sheet), bloque les retours arrière, gère `targetQty` (ex. `FA ×2`), met à jour `meta.json` et `history.json`. | Rarement |
 | `scripts/audit_catalog.py` | Audit hebdomadaire lecture seule comparant `promos_catalog.json` à LorcanaJSON FR. | Rarement |
 | `.github/workflows/ci.yml` | CI sur push/PR `main` : valide Python, tous les JSON, `node --check` sur `assets/app.js` et `sw.js`, et exécute un smoke test `vm` vérifiant les invariants du catalogue (`Set 3 = 208`, `Set 9 = 205`, `Doubles`, rendu complet). | Rarement |
 | `.github/workflows/audit-catalog.yml` | Cron hebdomadaire (lundi 08:00 UTC) lançant `scripts/audit_catalog.py`. | Rarement |
@@ -121,7 +124,7 @@ Tableau JSON d'entrées chronologiques (plafonné aux 50 dernières par `sync_fr
    - `Q1` (`1–31`), `Q2` (`1–35`), `Q3` (`0–37`, `0` = *Liane*).
 6. **Promos (`18` séries, `343` références : `169` FR + `174` hors-FR)** :
    - Finitions NF vérifiées (NE PAS remettre en `foil`) : `1/P1`, `11–13/P1`, `15–17/P2`, `24A/P2`, `32/P2`, `38/P2`, `4/P3`, `23/P3`, `33/P3`, `53/P3`, `61/P3`, `7/P4`, `15/P4`, `6/RPH`, `1–2/C1` NF `[ZH]`, `3–4/C1` NF, `8–10/C1` NF, `5–10/C2`, `15–18/C2`, `20/C2`, `1–5/C3`, `11–12/C3`.
-   - Séries complètes : `P1` (41), `P2` (41), `P3` (63), `P4` (12 — `2..6/P4` non révélés), `P5` (1), `PD1` (23), `PD2` (1), `RPH` (7), `DIS` (22), `D23` (17 : `0/D23` + `1–16/D23`), `C1` (18 : `0/C1` + `1–10/C1` avec 7 doubles finitions), `C2` (21 : `0/C2` + `1–20/C2`), `C3` (17), `FA` (30 avec noms FR et `cmId`), `RF` (16 avec noms FR et `cmId`), `CC1` (6), `CC2` (6), `RAV` (1).
+   - Séries complètes : `P1` (41), `P2` (41), `P3` (63), `P4` (12 — `2..6/P4` non révélés), `P5` (1), `PD1` (23), `PD2` (1), `RPH` (7), `DIS` (22), `D23` (17 : `0/D23` + `1–16/D23`), `C1` (18 : `0/C1` + `1–10/C1` avec 7 doubles finitions), `C2` (21 : `0/C2` + `1–20/C2`), `C3` (17), `FA` (30, **`targetQty: 2` → 60 ex. cibles**, exclue de `Doubles` jusqu'à 2 ex., avec noms FR et `cmId`), `RF` (16 avec noms FR et `cmId`), `CC1` (6), `CC2` (6), `RAV` (1).
    - **Règle de validation de langue** dans `computeState()` :
      - Chapitres `001–015`, Quêtes `Q1–Q3` et promos avec `lang === "FR"` → **exigent `Language = fr`**.
      - Promos exclusives hors-FR (`lang !== "FR"`) → acceptent **`en`/`ja`/`zh` ET `fr`** (compatibilité rétroactive avec l'ancien bug de tag par défaut de Lorcery, qui est tracé dans `STATE.autoCorrectedEnStock`).
