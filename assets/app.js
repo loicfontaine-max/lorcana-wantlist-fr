@@ -565,9 +565,7 @@ function cardChipHtml({ key, label, cardName = "", finish, langTag = "", title =
   const tip = title || (cardName ? `${label} — ${cardName}` : label);
   const itemObj = { key, label, cardName, finish, langTag, group, sortNum, display, previewSet, previewNum, promoRef };
   CHIP_REGISTRY.set(key, itemObj);
-  const chipBtn = `<button type="button" class="card-chip ${cls}${langTag ? " nonfr-chip" : ""}${sel}" data-key="${esc(key)}" title="${esc(tip)}"><span>${esc(label)}</span>${nameHtml}${finBadge}${langBadge}</button>`;
-  if (!previewSet && !cardName) return chipBtn;
-  return `<span class="card-chip-wrap">${chipBtn}<button type="button" class="chip-eye" data-preview-key="${esc(key)}" title="Voir le visuel de la carte" aria-label="Aperçu visuel ${esc(label)}">👁</button></span>`;
+  return `<button type="button" class="card-chip ${cls}${langTag ? " nonfr-chip" : ""}${sel}" data-key="${esc(key)}" title="${esc(tip)}"><span>${esc(label)}</span>${nameHtml}${finBadge}${langBadge}</button>`;
 }
 
 function promoFinishBadge(e) {
@@ -603,17 +601,12 @@ function bindChips(root) {
   root.addEventListener("click", e => {
     const t = e.target;
     if (!t || !t.closest) return;
-    const eye = t.closest(".chip-eye[data-preview-key]");
-    if (eye) {
-      e.stopPropagation();
-      const item = CHIP_REGISTRY.get(eye.dataset.previewKey);
-      if (item) openCardPreview(item);
-      return;
-    }
     const chip = t.closest(".card-chip[data-key]");
     if (chip) {
       const item = CHIP_REGISTRY.get(chip.dataset.key);
-      if (item) toggleCartItem(item);
+      if (!item) return;
+      if (item.previewSet || item.cardName) openCardPreview(item);
+      else toggleCartItem(item);
     }
   });
 }
