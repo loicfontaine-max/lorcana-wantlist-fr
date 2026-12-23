@@ -16,6 +16,23 @@ LORCANAJSON_EN_URL = "https://lorcanajson.org/files/current/en/allCards.json"
 CATALOG_PATH = Path("promos_catalog.json")
 OUT_PATH = Path("prices_cardmarket.json")
 
+# Correspondances manuelles vérifiées pour les cartes récentes absentes de LorcanaJSON EN
+EXTRA_CARD_CM_IDS: dict[tuple[str, str], int] = {
+    ("011", "243"): 915837,  # Sven - Leaping Reindeer
+    ("012", "243"): 915838,  # Mr. Incredible - Super Strong
+    ("013", "246"): 915839,  # Christopher Robin - Hunny Sage
+    ("013", "247"): 915840,  # Violet Parr - Super Resilient
+    ("Q3", "0"): 915880,     # Vine Tendril / Liane
+}
+EXTRA_PROMO_CM_IDS: dict[str, int] = {
+    "1/CC2": 915884,  # Be Our Guest
+    "2/CC2": 915885,  # Mrs. Potts - Enchanted Teapot
+    "3/CC2": 915886,  # Belle - Hidden Archer
+    "4/CC2": 915887,  # Lumiere - Fiery Friend
+    "5/CC2": 915888,  # Gaston - Intellectual Powerhouse
+    "6/CC2": 915889,  # Beast - Tragic Hero
+}
+
 
 def fetch_json(url: str) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": "lorcana-wantlist-prices/1.0"})
@@ -115,6 +132,25 @@ def main() -> int:
                     if nf_p is not None or f_p is not None:
                         promos_out[ref] = [nf_p, f_p, int(cm_id)]
                         mapped += 1
+
+    # Ajouter les correspondances manuelles vérifiées (cartes récentes absentes de LorcanaJSON EN)
+    for (sc, num), cm_id in EXTRA_CARD_CM_IDS.items():
+        if cm_id in pg_by_id and num not in cards_out.get(sc, {}):
+            pg = pg_by_id[cm_id]
+            nf_p = pick_coherent_price(pg, is_foil=False)
+            f_p = pick_coherent_price(pg, is_foil=True)
+            if nf_p is not None or f_p is not None:
+                cards_out.setdefault(sc, {})[num] = [nf_p, f_p, cm_id]
+                mapped += 1
+
+    for ref, cm_id in EXTRA_PROMO_CM_IDS.items():
+        if cm_id in pg_by_id and ref not in promos_out:
+            pg = pg_by_id[cm_id]
+            nf_p = pick_coherent_price(pg, is_foil=False)
+            f_p = pick_coherent_price(pg, is_foil=True)
+            if nf_p is not None or f_p is not None:
+                promos_out[ref] = [nf_p, f_p, cm_id]
+                mapped += 1
 
     created = str(cm_data.get("createdAt") or "")[:10]
     if not created:
