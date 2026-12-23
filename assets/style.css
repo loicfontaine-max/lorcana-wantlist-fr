@@ -114,6 +114,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 .multilang-toggle { font-size: .78rem; opacity: .82; padding: 6px 12px; }
 .multilang-toggle:hover { opacity: 1; }
 .multilang-toggle.active { opacity: 1; border-color: var(--gold-bright); color: var(--gold-bright); background: rgba(234,185,73,.14); }
+.hero-stat-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 13px; border-radius: 999px; font-size: .78rem;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(234,185,73,.28);
+  color: #f3f4f6; white-space: nowrap;
+}
+.hero-stat-pill .hsp-item { display: inline-flex; align-items: center; gap: 5px; }
+.hero-stat-pill .hsp-lbl { color: rgba(243,244,246,.68); font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; }
+.hero-stat-pill strong { color: var(--gold-bright); font-weight: 800; font-size: .82rem; }
+.hero-stat-pill .hsp-sep { width: 1px; height: 14px; background: rgba(234,185,73,.28); }
 .ml-cell { text-align: center; font-size: .76rem; white-space: nowrap; }
 .ml-cell.na { color: var(--muted); opacity: .45; }
 .ml-cell.done { color: #4ade80; font-weight: 800; }

@@ -101,6 +101,41 @@ function fmtEur(val) {
   return Number(val).toFixed(2).replace(".", ",") + " €";
 }
 
+function fmtEurCompact(val) {
+  if (val == null || isNaN(val) || val <= 0) return "—";
+  return Math.round(Number(val)).toLocaleString("fr-FR") + " €";
+}
+
+function computeCollectionValueEur() {
+  let total = 0;
+  let pricedRows = 0;
+  for (const r of RAW_OWNED_ROWS) {
+    const p = getCardPrice(r.setNo, r.cardNo, r.variant === "foil");
+    if (p && p > 0) {
+      total += p * (r.count || 1);
+      pricedRows++;
+    }
+  }
+  return { total, pricedRows };
+}
+
+function updateHeroStats(pctStr) {
+  const pctEl = document.getElementById("heroPctVal");
+  const eurEl = document.getElementById("heroEurVal");
+  const pill = document.getElementById("heroStatPill");
+  if (pctEl) pctEl.textContent = pctStr;
+  if (eurEl) {
+    const { total, pricedRows } = computeCollectionValueEur();
+    eurEl.textContent = total > 0 ? `~${fmtEurCompact(total)}` : "—";
+    if (pill && pill.setAttribute && pricedRows > 0) {
+      pill.setAttribute(
+        "title",
+        `Complétion : ${pctStr} · Valeur estimée Cardmarket : ${fmtEur(total)} (${pricedRows} réf. cotées au ${formatDateFR(CARD_PRICES.updatedAt)})`
+      );
+    }
+  }
+}
+
 function getCardPriceEntry(setCodeOrNum, tok) {
   const tokStr = String(tok ?? "").trim();
   const prMap = CARD_PRICES && CARD_PRICES.promos;
@@ -826,6 +861,7 @@ function renderHeaderAndKpis() {
     `Collection synchronisée : <strong>${fmtInt(STATE.uniqueRows)}</strong> références en stock (${fmtInt(STATE.physicalCopies)} cartes physiques, ` +
     `dont ${STATE.totals.prNonFrPoss} promos exclusives anglaises et ${STATE.overMax.length} cartes spéciales hors-grille) · ` +
     `Global toutes séries parues : <strong>${fmtInt(t.allPubPoss)} / ${fmtInt(t.allPubTot)}</strong> (${fmtPct(t.allPubPoss, t.allPubTot)}).`;
+  updateHeroStats(fmtPct(t.allPubPoss, t.allPubTot));
 }
 
 function switchTab(tabName) {
@@ -1934,6 +1970,7 @@ function computeMultiLangStats() {
 
 function renderMultiLangView() {
   const ml = computeMultiLangStats();
+  updateHeroStats(fmtPct(ml.grandPoss, ml.grandTotal));
   const grid = document.getElementById("kpiGrid");
   const visibleLangs = mlSelectedLang === "all" ? ALL_LANGS : ALL_LANGS.filter(l => l.code === mlSelectedLang);
 
