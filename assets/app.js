@@ -38,8 +38,8 @@ const ALL_LANGS = [
   { code: "ZH", csv: "zh", flag: "🇨🇳", name: "中文", cmLang: null }
 ];
 const LANG_BY_CODE = Object.fromEntries(ALL_LANGS.map(l => [l.code, l]));
-let openChapters = new Set([5, 6, 14]);
-let openPromos = new Set(["P1", "P2", "P3", "PD2"]);
+let openChapters = new Set();
+let openPromos = new Set();
 let lastDiff = null;
 
 // Panier vendeur (persisté en localStorage)
