@@ -5113,8 +5113,23 @@
     {
       "code": "ERR",
       "name": "Réimpressions / Errata officiels",
-      "note": "Cartes réimprimées avec texte corrigé (hors numérotation standard) · Note : Format Coconut (24 cartes bêta PnP) & Discard Cards d'usine hors classeur",
+      "note": "2 réimpressions physiques à texte corrigé : 62/ERR (Dérouter / Befuddle, Set 1) & 73/ERR (Bucky, Set 2)",
       "entries": [
+        {
+          "ref": "62/ERR",
+          "variant": "normal",
+          "finish": "Errata",
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ],
+          "name": "Dérouter (Errata)",
+          "setCode": "001",
+          "baseNum": "62",
+          "cmId": 803384
+        },
         {
           "ref": "73/ERR",
           "variant": "normal",
