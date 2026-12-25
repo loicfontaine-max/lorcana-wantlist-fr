@@ -806,19 +806,20 @@ function renderHeaderAndKpis() {
       action: "promos"
     },
     {
-      lbl: "Quêtes (Q1 à Q3)",
-      val: t.qPoss === t.qTot ? "100 % Complet ✓" : `${t.qTot - t.qPoss} manquantes`,
-      meta: `${t.qPoss} / ${t.qTot} cartes possédées`,
-      bar: pct(t.qPoss, t.qTot),
+      lbl: "Collection totale",
+      val: `${fmtInt(t.allPubPoss)} / ${fmtInt(t.allPubTot)}`,
+      meta: `${fmtInt(t.allPubTot - t.allPubPoss)} manquantes (${fmtPct(t.allPubPoss, t.allPubTot)})`,
+      bar: pct(t.allPubPoss, t.allPubTot),
       accent: "#137333",
-      complete: t.qPoss === t.qTot,
-      action: "promos"
+      complete: t.allPubPoss === t.allPubTot,
+      action: "summary"
     },
   ];
 
   const grid = document.getElementById("kpiGrid");
   const isKpiActive = action => {
     if (action === "promos") return activeTab === "promos";
+    if (action === "summary") return activeTab === "summary";
     return activeTab === "chapters" && chapterFilter === action;
   };
   grid.innerHTML = kpis.map(k => `
@@ -835,8 +836,8 @@ function renderHeaderAndKpis() {
   grid.querySelectorAll("[data-kpi-action]").forEach(el => {
     el.addEventListener("click", () => {
       const act = el.dataset.kpiAction;
-      if (act === "promos") {
-        switchTab("promos");
+      if (act === "promos" || act === "summary") {
+        switchTab(act);
       } else {
         chapterFilter = (activeTab === "chapters" && chapterFilter === act) ? "all" : act;
         switchTab("chapters");

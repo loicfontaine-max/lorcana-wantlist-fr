@@ -1,9 +1,9 @@
-const CACHE_NAME = "lorcana-wantlist-v25";
+const CACHE_NAME = "lorcana-wantlist-v26";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./assets/style.css?v=20261225b",
-  "./assets/app.js?v=20261225b",
+  "./assets/style.css?v=20261225c",
+  "./assets/app.js?v=20261225c",
   "./assets/icon.svg",
   "./manifest.json"
 ];
