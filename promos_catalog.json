@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-22",
+  "version": "2026-12-25",
   "sets": [
     {
       "code": "001",
@@ -4959,6 +4959,172 @@
           "langs": [
             "EN"
           ]
+        }
+      ]
+    },
+    {
+      "code": "OVR",
+      "name": "Cartes Jumbo / Oversized (Gift Sets)",
+      "note": "4 cartes grand format issues des Gift Sets Chap. 1 & 3 (Foil)",
+      "entries": [
+        {
+          "ref": "5/OVR",
+          "variant": "foil",
+          "finish": "Oversized Foil",
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ],
+          "name": "Hadès - Roi de l'Olympe",
+          "setCode": "001",
+          "baseNum": "5",
+          "cmId": 729405
+        },
+        {
+          "ref": "118/OVR",
+          "variant": "foil",
+          "finish": "Oversized Foil",
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ],
+          "name": "Mulan - Soldat impérial",
+          "setCode": "001",
+          "baseNum": "118",
+          "cmId": 729406
+        },
+        {
+          "ref": "89/OVR",
+          "variant": "foil",
+          "finish": "Oversized Foil",
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ],
+          "name": "Stitch - Agent secret",
+          "setCode": "003",
+          "baseNum": "89",
+          "cmId": 770257
+        },
+        {
+          "ref": "157/OVR",
+          "variant": "foil",
+          "finish": "Oversized Foil",
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT"
+          ],
+          "name": "Fée Clochette - Fée très intelligente",
+          "setCode": "003",
+          "baseNum": "157",
+          "cmId": 770258
+        }
+      ]
+    },
+    {
+      "code": "TOK",
+      "name": "Jetons Ink Drop (Set 14 Hyperia City)",
+      "note": "4 visuels officiels de jetons Ink Drop (Non-Foil)",
+      "entries": [
+        {
+          "ref": "1/TOK",
+          "variant": "normal",
+          "finish": "Token",
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ],
+          "name": "Goutte d'encre (Visuel 1)",
+          "setCode": "014",
+          "cmId": 919288
+        },
+        {
+          "ref": "2/TOK",
+          "variant": "normal",
+          "finish": "Token",
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ],
+          "name": "Goutte d'encre (Visuel 2)",
+          "setCode": "014",
+          "cmId": 919289
+        },
+        {
+          "ref": "3/TOK",
+          "variant": "normal",
+          "finish": "Token",
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ],
+          "name": "Goutte d'encre (Visuel 3)",
+          "setCode": "014",
+          "cmId": 919290
+        },
+        {
+          "ref": "4/TOK",
+          "variant": "normal",
+          "finish": "Token",
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE",
+            "IT",
+            "JP",
+            "ZH"
+          ],
+          "name": "Goutte d'encre (Visuel 4)",
+          "setCode": "014",
+          "cmId": 919291
+        }
+      ]
+    },
+    {
+      "code": "ERR",
+      "name": "Réimpressions / Errata officiels",
+      "note": "Cartes réimprimées avec texte corrigé (hors numérotation standard) · Note : Format Coconut (24 cartes bêta PnP) & Discard Cards d'usine hors classeur",
+      "entries": [
+        {
+          "ref": "73/ERR",
+          "variant": "normal",
+          "finish": "Errata",
+          "lang": "FR",
+          "langs": [
+            "FR",
+            "EN",
+            "DE"
+          ],
+          "name": "Bucky - Tuteur en couinement d'écureuil (Errata)",
+          "setCode": "002",
+          "baseNum": "73",
+          "cmId": 800381
         }
       ]
     }
