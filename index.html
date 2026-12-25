@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css?v=20261225c" />
+  <link rel="stylesheet" href="./assets/style.css?v=20261225d" />
 </head>
 <body>
   <header class="hero">
@@ -30,8 +30,8 @@
             </svg>
           </div>
           <div>
-            <div class="eyebrow">✦ Grimoire de Collection · Disney Lorcana</div>
-            <h1>Cartes Manquantes à ma Collection</h1>
+            <div class="eyebrow" id="heroEyebrow">✦ Grimoire de Collection · Disney Lorcana</div>
+            <h1 id="heroMainTitle">Cartes Manquantes à ma Collection</h1>
           </div>
         </a>
         <div class="hero-actions">
@@ -40,6 +40,7 @@
             <span class="hsp-sep" aria-hidden="true"></span>
             <span class="hsp-item"><span class="hsp-lbl">Valeur</span> <strong id="heroEurVal">—</strong></span>
           </div>
+          <button class="icon-btn multilang-toggle" id="ownedModeBtn" type="button" title="Basculer vers le suivi des cartes déjà en ma possession (Classeur, Pépites &amp; Historique)">📚 Ma Collection</button>
           <button class="icon-btn multilang-toggle" id="multiLangBtn" type="button" title="Basculer vers le Master Set toutes langues (FR, EN, DE, IT, JP, ZH)">🌍 Multi-Langues</button>
         </div>
       </div>
@@ -65,6 +66,7 @@
       <nav class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="chapters" type="button">Chapitres <span class="badge">1–15</span></button>
         <button class="tab-btn" data-tab="promos" type="button">Quêtes &amp; Promos <span class="badge" id="badgePromos">18</span></button>
+        <button class="tab-btn" data-tab="gems" id="tabGemsBtn" type="button" style="display:none;">💎 Pépites &amp; Valeur <span class="badge" id="badgeGems">0</span></button>
         <button class="tab-btn" data-tab="doubles" type="button">Doubles <span class="badge" id="badgeDoubles">0</span></button>
         <button class="tab-btn" data-tab="summary" type="button">Récapitulatif</button>
       </nav>
@@ -134,6 +136,6 @@
 
   <footer id="footerNote"></footer>
 
-  <script src="./assets/app.js?v=20261225c"></script>
+  <script src="./assets/app.js?v=20261225d"></script>
 </body>
 </html>

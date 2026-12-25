@@ -25,6 +25,9 @@ let filtersOpen = false;   // tiroir filtres avancés (encre / rareté / noms / 
 let promoLangFilter = "all"; // all | fr | nonfr
 let doublesFilter = "all"; // all | normal | foil | promo
 let doublesQuery = "";
+let ownedMode = false;     // false = Cartes manquantes (défaut) | true = Ma Collection (cartes possédées)
+let gemsFilter = "all";    // all | sec | promo | foil | nf | over10
+let gemsQuery = "";
 let multiLangMode = false; // false = Master Set FR | true = Collection Multi-Langues
 let mlSelectedLang = "all"; // all | FR | EN | DE | IT | JP | ZH
 let RAW_OWNED_ROWS = [];
@@ -40,6 +43,7 @@ const ALL_LANGS = [
 const LANG_BY_CODE = Object.fromEntries(ALL_LANGS.map(l => [l.code, l]));
 let openChapters = new Set();
 let openPromos = new Set();
+let openQuests = new Set();
 
 // Panier vendeur (persisté en localStorage)
 const CART_KEY = "lorcana_wantlist_seller_cart_v1";
@@ -106,6 +110,9 @@ function fmtEurCompact(val) {
 }
 
 function computeCollectionValueEur() {
+  if (STATE && STATE.valueSummary && STATE.valueSummary.totalVal > 0) {
+    return { total: STATE.valueSummary.totalVal, pricedRows: STATE.valueSummary.pricedCount };
+  }
   let total = 0;
   let pricedRows = 0;
   for (const r of RAW_OWNED_ROWS) {
@@ -389,54 +396,68 @@ function computeState(ownedRows, physicalCopies) {
     const overOwnedByNum = new Map();
 
     const nfSet = new Set(), fSet = new Set(), secSet = new Set();
+    const qtyMap = {};
+    let nfEur = 0, fEur = 0, sEur = 0, specialEur = 0;
     for (const r of list) {
+      const cnt = r.frCount || r.count || 1;
+      const unitP = getCardPrice(sc.code, r.cardNo, r.variant === "foil") || 0;
+      const rowEur = unitP * cnt;
       if (/^\d+$/.test(r.cardNo)) {
         const num = parseInt(r.cardNo, 10);
         if (splits[String(num)]) {
           const fallbackTok = splits[String(num)][0];
-          if (r.variant === "normal") nfSet.add(fallbackTok);
-          else if (r.variant === "foil") fSet.add(fallbackTok);
+          if (r.variant === "normal") { nfSet.add(fallbackTok); qtyMap[`NF|${fallbackTok}`] = (qtyMap[`NF|${fallbackTok}`] || 0) + cnt; nfEur += rowEur; }
+          else if (r.variant === "foil") { fSet.add(fallbackTok); qtyMap[`Foil|${fallbackTok}`] = (qtyMap[`Foil|${fallbackTok}`] || 0) + cnt; fEur += rowEur; }
         } else if (num >= bMin && num <= sc.baseMax) {
-          if (r.variant === "normal") nfSet.add(num);
-          else if (r.variant === "foil") fSet.add(num);
+          if (r.variant === "normal") { nfSet.add(num); qtyMap[`NF|${num}`] = (qtyMap[`NF|${num}`] || 0) + cnt; nfEur += rowEur; }
+          else if (r.variant === "foil") { fSet.add(num); qtyMap[`Foil|${num}`] = (qtyMap[`Foil|${num}`] || 0) + cnt; fEur += rowEur; }
         } else if (num > sc.baseMax && num <= sc.baseMax + sc.secCount) {
-          secSet.add(num);
+          secSet.add(num); qtyMap[`SEC|${num}`] = (qtyMap[`SEC|${num}`] || 0) + cnt; sEur += rowEur;
         } else if (num > sc.baseMax + sc.secCount) {
           overOwnedByNum.set(num, r);
-          overMax.push({ set: `Set ${sc.num}`, setNum: sc.num, num, cardNo: r.cardNo, variant: r.variant, name: r.name });
+          specialEur += rowEur;
+          overMax.push({ set: `Set ${sc.num}`, setNum: sc.num, num, cardNo: r.cardNo, variant: r.variant, count: cnt, name: getCardName(sc.code, r.cardNo) || r.name });
         }
       } else {
         const mSplit = r.cardNo.match(/^(\d+)([a-z])$/i);
         if (mSplit && splits[mSplit[1]]) {
           const tok = r.cardNo.toLowerCase();
           if (splits[mSplit[1]].includes(tok)) {
-            if (r.variant === "normal") nfSet.add(tok);
-            else if (r.variant === "foil") fSet.add(tok);
+            if (r.variant === "normal") { nfSet.add(tok); qtyMap[`NF|${tok}`] = (qtyMap[`NF|${tok}`] || 0) + cnt; nfEur += rowEur; }
+            else if (r.variant === "foil") { fSet.add(tok); qtyMap[`Foil|${tok}`] = (qtyMap[`Foil|${tok}`] || 0) + cnt; fEur += rowEur; }
           }
         }
       }
     }
 
+    const specialOwned = [];
     for (const sp of (sc.specialCards || [])) {
-      if ((sp.langs || ["FR"]).includes("FR") && !overOwnedByNum.has(sp.num)) {
+      if (overOwnedByNum.has(sp.num)) {
+        const r = overOwnedByNum.get(sp.num);
+        specialOwned.push({ ...sp, count: r.frCount || r.count || 1 });
+      } else if ((sp.langs || ["FR"]).includes("FR")) {
         overMaxMissing.push({ set: `Set ${sc.num}`, setNum: sc.num, num: sp.num, variant: sp.variant, name: sp.name });
       }
     }
 
     const nfMiss = [], fMiss = [], sMiss = [];
+    const nfOwned = [], fOwned = [], sOwned = [];
     for (const tok of baseTokens) {
-      if (!nfSet.has(tok)) nfMiss.push(tok);
-      if (!fSet.has(tok)) fMiss.push(tok);
+      if (nfSet.has(tok)) nfOwned.push(tok); else nfMiss.push(tok);
+      if (fSet.has(tok)) fOwned.push(tok); else fMiss.push(tok);
     }
     for (let n = sc.baseMax + 1; n <= sc.baseMax + sc.secCount; n++) {
-      if (!secSet.has(n)) sMiss.push(n);
+      if (secSet.has(n)) sOwned.push(n); else sMiss.push(n);
     }
 
     const st = {
       ...sc, baseCount, upcoming,
-      nfPoss: nfSet.size, nfMiss,
-      fPoss: fSet.size, fMiss,
-      sPoss: secSet.size, sMiss,
+      nfPoss: nfSet.size, nfMiss, nfOwned,
+      fPoss: fSet.size, fMiss, fOwned,
+      sPoss: secSet.size, sMiss, sOwned,
+      specialOwned, qtyMap,
+      nfEur, fEur, sEur, specialEur,
+      totalEur: nfEur + fEur + sEur + specialEur
     };
     sets.push(st);
 
@@ -452,9 +473,12 @@ function computeState(ownedRows, physicalCopies) {
 
   const quests = CATALOG.quests.map(q => {
     const s = questOwned.get(q.code) || new Set();
-    const missing = [];
-    for (let n = q.min; n <= q.max; n++) if (!s.has(n)) missing.push(n);
-    return { ...q, poss: q.total - missing.length, missing };
+    const missing = [], owned = [];
+    for (let n = q.min; n <= q.max; n++) {
+      if (s.has(n)) owned.push(n);
+      else missing.push(n);
+    }
+    return { ...q, poss: q.total - missing.length, missing, owned };
   });
   const qTot = quests.reduce((a, q) => a + q.total, 0);
   const qPoss = quests.reduce((a, q) => a + q.poss, 0);
@@ -464,16 +488,21 @@ function computeState(ownedRows, physicalCopies) {
   const autoCorrectedEnStock = [];
 
   const promoTargetMap = new Map();
+  const promoMetaMap = new Map();
   const promos = CATALOG.promos.map(cat => {
     const tQty = Math.max(1, Number(cat.targetQty) || 1);
     let nfP = 0, nfT = 0, fP = 0, fT = 0, frP = 0, frT = 0, nonFrP = 0, nonFrT = 0;
-    const missing = [];
+    let totalEur = 0;
+    const missing = [], owned = [];
     for (const e of cat.entries) {
       promoTargetMap.set(`${e.ref}|${e.variant}`, tQty);
+      promoMetaMap.set(`${e.ref}|${e.variant}`, { ...e, catCode: cat.code, catName: cat.name, targetQty: tQty });
       const cardLang = e.lang || "FR";
       const ownedRow = promoOwnedMap.get(`${e.ref}|${e.variant}`);
       let ownedQty = e.owned ? tQty : 0;
+      let totalStock = ownedQty;
       if (ownedRow) {
+        totalStock = Math.max(totalStock, ownedRow.count || 0);
         if (cardLang === "FR") {
           const frCnt = ownedRow.frCount != null ? ownedRow.frCount : (ownedRow.hasFr ? ownedRow.count : 0);
           ownedQty = Math.min(tQty, Math.max(ownedQty, frCnt));
@@ -485,6 +514,11 @@ function computeState(ownedRows, physicalCopies) {
         }
       }
       const missQty = tQty - ownedQty;
+      const unitP = getCardPrice("", e.ref, e.variant === "foil") || 0;
+      if (ownedQty > 0) {
+        totalEur += unitP * totalStock;
+        owned.push({ ...e, targetQty: tQty, ownedQty, missQty, totalStock, unitPrice: unitP });
+      }
       if (cardLang === "FR") { frT += tQty; frP += ownedQty; }
       else { nonFrT += tQty; nonFrP += ownedQty; }
 
@@ -503,7 +537,7 @@ function computeState(ownedRows, physicalCopies) {
       targetQty: tQty,
       nfPoss: nfP, nfTotal: nfT, fPoss: fP, fTotal: fT,
       frPoss: frP, frTotal: frT, nonFrPoss: nonFrP, nonFrTotal: nonFrT,
-      total: nfT + fT, poss: nfP + fP, missing
+      total: nfT + fT, poss: nfP + fP, missing, owned, totalEur
     };
   });
 
@@ -529,11 +563,103 @@ function computeState(ownedRows, physicalCopies) {
       return tokenSortVal(a.cardNo) - tokenSortVal(b.cardNo) || a.variant.localeCompare(b.variant);
     });
 
+  // Vitrine Pépites & Répartition de valeur Cardmarket
+  const setByCode = new Map(CATALOG.sets.map(sc => [sc.code, sc]));
+  const valueSummary = { nfVal: 0, foilVal: 0, secVal: 0, promoVal: 0, questVal: 0, totalVal: 0, pricedCount: 0, over5Count: 0, over10Count: 0 };
+  const gems = [];
+  const seenCatalogOwnedPromos = new Set();
+
+  for (const r of ownedRows) {
+    const isFoil = r.variant === "foil";
+    const cnt = r.count || 1;
+    const unitPrice = getCardPrice(r.setNo, r.cardNo, isFoil) || 0;
+    const totalPrice = unitPrice * cnt;
+    let cat = "nf", setLabel = r.setNo, frName = "", rarity = "", previewSet = "", previewNum = "", promoRef = "", langTag = (r.lang && r.lang !== "fr") ? r.lang.toUpperCase() : "";
+    if (r.cardNo.includes("/")) {
+      cat = "promo";
+      promoRef = r.cardNo;
+      seenCatalogOwnedPromos.add(`${r.cardNo}|${r.variant}`);
+      const pm = promoMetaMap.get(`${r.cardNo}|${r.variant}`);
+      setLabel = pm ? `Promo ${pm.catCode}` : `Promo ${r.cardNo.split("/")[1]}`;
+      frName = (pm && pm.name) || r.name || r.cardNo;
+      rarity = pm && pm.finish && pm.finish !== "Unique" ? pm.finish : (isFoil ? "Promo Foil" : "Promo NF");
+      previewSet = pm && pm.setCode ? String(parseInt(pm.setCode, 10)) : (pm ? pm.catCode : "");
+      previewNum = pm && pm.baseNum ? String(pm.baseNum) : r.cardNo.split("/")[0];
+      if (!langTag && pm && pm.lang && pm.lang !== "FR") langTag = pm.lang;
+      valueSummary.promoVal += totalPrice;
+    } else if (r.setNo.startsWith("Q")) {
+      cat = "quest";
+      setLabel = `Quête ${r.setNo}`;
+      frName = r.name || `${r.setNo} #${r.cardNo}`;
+      rarity = "Quête";
+      previewSet = r.setNo;
+      previewNum = r.cardNo;
+      valueSummary.questVal += totalPrice;
+    } else {
+      const sc = setByCode.get(r.setNo);
+      const setNum = sc ? sc.num : parseInt(r.setNo, 10);
+      setLabel = sc ? `S${sc.num} ${sc.name}` : `Set ${r.setNo}`;
+      frName = getCardName(r.setNo, r.cardNo) || r.name || `#${r.cardNo}`;
+      rarity = getCardRarity(r.setNo, r.cardNo) || "";
+      previewSet = String(setNum || r.setNo);
+      previewNum = String(r.cardNo);
+      const numVal = /^\d+$/.test(r.cardNo) ? parseInt(r.cardNo, 10) : 0;
+      if (sc && numVal > sc.baseMax) {
+        cat = "sec";
+        valueSummary.secVal += totalPrice;
+      } else if (isFoil) {
+        cat = "foil";
+        valueSummary.foilVal += totalPrice;
+      } else {
+        cat = "nf";
+        valueSummary.nfVal += totalPrice;
+      }
+    }
+    if (unitPrice > 0) valueSummary.pricedCount++;
+    if (unitPrice >= 5) valueSummary.over5Count++;
+    if (unitPrice >= 10) valueSummary.over10Count++;
+    valueSummary.totalVal += totalPrice;
+    gems.push({
+      key: `OWN|${r.setNo}|${r.cardNo}|${r.variant}`,
+      cat, setNo: r.setNo, setLabel, cardNo: r.cardNo, frName, rarity,
+      variant: r.variant, isFoil, count: cnt, langTag,
+      unitPrice, totalPrice, previewSet, previewNum, promoRef
+    });
+  }
+
+  for (const pr of promos) {
+    for (const e of pr.owned) {
+      const pk = `${e.ref}|${e.variant}`;
+      if (seenCatalogOwnedPromos.has(pk)) continue;
+      const unitPrice = e.unitPrice || 0;
+      const totalPrice = unitPrice * (e.ownedQty || 1);
+      if (unitPrice > 0) valueSummary.pricedCount++;
+      if (unitPrice >= 5) valueSummary.over5Count++;
+      if (unitPrice >= 10) valueSummary.over10Count++;
+      valueSummary.promoVal += totalPrice;
+      valueSummary.totalVal += totalPrice;
+      gems.push({
+        key: `OWN|PR|${e.ref}|${e.variant}`,
+        cat: "promo", setNo: pr.code, setLabel: `Promo ${pr.code}`, cardNo: e.ref,
+        frName: e.name || e.ref, rarity: e.finish || "Promo",
+        variant: e.variant, isFoil: e.variant === "foil", count: e.ownedQty || 1,
+        langTag: e.lang && e.lang !== "FR" ? e.lang : "",
+        unitPrice, totalPrice,
+        previewSet: e.setCode ? String(parseInt(e.setCode, 10)) : pr.code,
+        previewNum: e.baseNum ? String(e.baseNum) : e.ref.split("/")[0],
+        promoRef: e.ref
+      });
+    }
+  }
+
+  gems.sort((a, b) => (b.unitPrice - a.unitPrice) || (b.totalPrice - a.totalPrice) || (a.cat === "sec" ? -1 : 1));
+
   return {
     rowKeys: rowKeySet,
     uniqueRows: ownedRows.length,
     physicalCopies,
     sets, quests, promos, overMax, overMaxMissing, duplicates,
+    gems, valueSummary,
     autoCorrectedEnStock,
     nonFrIgnoredSetRows,
     totals: {
@@ -558,15 +684,20 @@ function toggleCartItem(item) {
   });
 }
 
-function cardChipHtml({ key, label, cardName = "", finish, langTag = "", title = "", cls = "", group, sortNum, display, showNameInline = false, previewSet = "", previewNum = "", promoRef = "" }) {
-  const sel = cart.has(key) ? " selected" : "";
+function cardChipHtml({ key, label, cardName = "", finish, langTag = "", title = "", cls = "", group, sortNum, display, showNameInline = false, previewSet = "", previewNum = "", promoRef = "", isOwned = false, stockQty = 0, qtyBadge = "", qtyPartial = false, priceVal = null }) {
+  const sel = (!isOwned && cart.has(key)) ? " selected" : "";
+  const ownedCls = isOwned ? " owned-chip" : "";
   const nameHtml = (showNameInline && cardName) ? `<span class="chip-name">${esc(cardName)}</span>` : "";
   const finBadge = finish ? `<span class="fin">${esc(finish)}</span>` : "";
+  const qtyHtml = qtyBadge ? `<span class="qty-tag${qtyPartial ? " partial" : ""}">${esc(qtyBadge)}</span>` : "";
+  const priceHtml = (isOwned && priceVal != null && priceVal >= 2) ? `<span class="price-tag">${esc(fmtEur(priceVal))}</span>` : "";
   const langBadge = langTag ? `<span class="lang-tag">[${esc(langTag)}]</span>` : "";
-  const tip = title || (cardName ? `${label} — ${cardName}` : label);
-  const itemObj = { key, label, cardName, finish, langTag, group, sortNum, display, previewSet, previewNum, promoRef };
+  const priceTip = (isOwned && priceVal != null && priceVal > 0) ? ` · ~${fmtEur(priceVal)}` : "";
+  const stockTip = (isOwned && stockQty > 1) ? ` · Stock ×${stockQty}` : "";
+  const tip = (title || (cardName ? `${label} — ${cardName}` : label)) + stockTip + priceTip;
+  const itemObj = { key, label, cardName, finish, langTag, group, sortNum, display, previewSet, previewNum, promoRef, isOwned, stockQty };
   CHIP_REGISTRY.set(key, itemObj);
-  return `<button type="button" class="card-chip ${cls}${langTag ? " nonfr-chip" : ""}${sel}" data-key="${esc(key)}" title="${esc(tip)}"><span>${esc(label)}</span>${nameHtml}${finBadge}${langBadge}</button>`;
+  return `<button type="button" class="card-chip ${cls}${ownedCls}${langTag ? " nonfr-chip" : ""}${sel}" data-key="${esc(key)}" title="${esc(tip)}"><span>${esc(label)}</span>${nameHtml}${finBadge}${qtyHtml}${priceHtml}${langBadge}</button>`;
 }
 
 function promoFinishBadge(e) {
@@ -602,11 +733,11 @@ function bindChips(root) {
   root.addEventListener("click", e => {
     const t = e.target;
     if (!t || !t.closest) return;
-    const chip = t.closest(".card-chip[data-key]");
-    if (chip) {
+    const chip = t.closest("[data-key]");
+    if (chip && (chip.classList.contains("card-chip") || chip.classList.contains("binder-slot") || chip.classList.contains("gem-row-click"))) {
       const item = CHIP_REGISTRY.get(chip.dataset.key);
       if (!item) return;
-      if (item.previewSet || item.cardName) openCardPreview(item);
+      if (item.previewSet || item.cardName || item.isOwned || ownedMode) openCardPreview(item);
       else toggleCartItem(item);
     }
   });
@@ -623,14 +754,18 @@ function buildShareUrl() {
     if (qs) url.search = qs;
     return url.toString();
   }
+  if (ownedMode) params.set("mode", "owned");
   if (activeTab !== "chapters") params.set("tab", activeTab);
   if (activeTab === "chapters") {
     if (chapterFilter !== "all") params.set("filter", chapterFilter);
+    if (ownedMode && chapterView === "binder") params.set("view", "binder");
     if (inkFilter !== "all") params.set("ink", inkFilter);
     if (rarityFilter !== "all") params.set("rarity", rarityFilter);
     if (openChapters.size === 1) params.set("set", String([...openChapters][0]));
   } else if (activeTab === "promos") {
     if (promoLangFilter !== "all") params.set("lang", promoLangFilter);
+  } else if (activeTab === "gems" && gemsFilter !== "all") {
+    params.set("gfilter", gemsFilter);
   }
   const q = document.getElementById("searchInput").value.trim();
   if (q) params.set("q", q);
@@ -694,6 +829,11 @@ async function fetchLorcastCard(item) {
 function updatePreviewToggleBtn() {
   const btn = document.getElementById("previewCartBtn");
   if (!btn || !previewCurrentItem) return;
+  if (ownedMode || previewCurrentItem.isOwned) {
+    if (btn.style) btn.style.display = "none";
+    return;
+  }
+  if (btn.style) btn.style.display = "";
   const inCart = cart.has(previewCurrentItem.key);
   btn.textContent = inCart ? "✕ Retirer de Ma sélection" : "✦ Ajouter à Ma sélection";
 }
@@ -715,7 +855,10 @@ async function openCardPreview(item) {
     if (pe[1] != null) priceParts.push(`Foil ${fmtEur(pe[1])}`);
   }
   const priceStr = priceParts.length ? ` · Cardmarket : ${priceParts.join(" / ")}` : "";
-  metaEl.textContent = `${item.group || ""}${item.langTag ? ` · [${item.langTag}]` : " · FR"}${priceStr}`;
+  const stockStr = item.isOwned
+    ? ` · ✓ En collection${item.stockQty > 1 ? ` (×${item.stockQty})` : ""}`
+    : (item.binderMissing ? " · Case vide (manquante)" : "");
+  metaEl.textContent = `${item.group || ""}${item.langTag ? ` · [${item.langTag}]` : " · FR"}${stockStr}${priceStr}`;
   const cmLink = document.getElementById("previewCardmarketLink");
   if (cmLink && cmLink.setAttribute) {
     cmLink.setAttribute("href", buildCardmarketUrl(item));
@@ -772,7 +915,54 @@ function renderHeaderAndKpis() {
   if (dateBadge) dateBadge.textContent = `📅 Mis à jour le ${formatDateFR(META.updatedAt)}`;
 
   const pct = (a, b) => b ? Math.min(100, (a / b) * 100).toFixed(1) : 0;
-  const kpis = [
+  const v = STATE.valueSummary || { nfVal: 0, foilVal: 0, secVal: 0, promoVal: 0, questVal: 0, totalVal: 0, over5Count: 0 };
+  const kpis = ownedMode ? [
+    {
+      lbl: "Standards (Non-Foil)",
+      val: `${fmtInt(t.nfP14)} possédées`,
+      meta: `sur ${fmtInt(t.base14)} (${fmtPct(t.nfP14, t.base14)}) · ~${fmtEurCompact(v.nfVal)}`,
+      bar: pct(t.nfP14, t.base14),
+      accent: "#2563eb",
+      complete: t.nfM14 === 0,
+      action: "nf"
+    },
+    {
+      lbl: "✦ Brillantes (Foil)",
+      val: `${fmtInt(t.fP14)} possédées`,
+      meta: `sur ${fmtInt(t.base14)} (${fmtPct(t.fP14, t.base14)}) · ~${fmtEurCompact(v.foilVal)}`,
+      bar: pct(t.fP14, t.base14),
+      accent: "#c99b2e",
+      complete: t.fM14 === 0,
+      action: "foil"
+    },
+    {
+      lbl: "❖ Secrètes (Chap. 1–14)",
+      val: `${fmtInt(t.sP14)} possédées`,
+      meta: `sur ${fmtInt(t.sec14)} (${fmtPct(t.sP14, t.sec14)}) · ~${fmtEurCompact(v.secVal)}`,
+      bar: pct(t.sP14, t.sec14),
+      accent: "#7c3aed",
+      complete: t.sM14 === 0,
+      action: "sec"
+    },
+    {
+      lbl: `Promos & Quêtes`,
+      val: `${fmtInt(t.prPoss + t.qPoss)} possédées`,
+      meta: `Promos ${t.prPoss}/${t.prTot} · Quêtes ${t.qPoss}/${t.qTot} · ~${fmtEurCompact(v.promoVal + v.questVal)}`,
+      bar: pct(t.prPoss + t.qPoss, t.prTot + t.qTot),
+      accent: "#d97706",
+      complete: (t.prPoss + t.qPoss) === (t.prTot + t.qTot),
+      action: "promos"
+    },
+    {
+      lbl: "💎 Pépites & Valeur",
+      val: `~${fmtEurCompact(v.totalVal)}`,
+      meta: `${fmtInt(t.allPubPoss)} / ${fmtInt(t.allPubTot)} (${fmtPct(t.allPubPoss, t.allPubTot)}) · ${fmtInt(STATE.physicalCopies)} ex.`,
+      bar: pct(t.allPubPoss, t.allPubTot),
+      accent: "#16a34a",
+      complete: t.allPubPoss === t.allPubTot,
+      action: "gems"
+    },
+  ] : [
     {
       lbl: "Standards (Non-Foil)",
       val: `${fmtInt(t.nfM14)} manquantes`,
@@ -820,6 +1010,7 @@ function renderHeaderAndKpis() {
   const isKpiActive = action => {
     if (action === "promos") return activeTab === "promos";
     if (action === "summary") return activeTab === "summary";
+    if (action === "gems") return activeTab === "gems";
     return activeTab === "chapters" && chapterFilter === action;
   };
   grid.innerHTML = kpis.map(k => `
@@ -836,7 +1027,7 @@ function renderHeaderAndKpis() {
   grid.querySelectorAll("[data-kpi-action]").forEach(el => {
     el.addEventListener("click", () => {
       const act = el.dataset.kpiAction;
-      if (act === "promos" || act === "summary") {
+      if (act === "promos" || act === "summary" || act === "gems") {
         switchTab(act);
       } else {
         chapterFilter = (activeTab === "chapters" && chapterFilter === act) ? "all" : act;
@@ -847,6 +1038,10 @@ function renderHeaderAndKpis() {
   });
 
   document.getElementById("badgePromos").textContent = CATALOG.promos.length;
+  const gemsBadge = document.getElementById("badgeGems");
+  if (gemsBadge) {
+    gemsBadge.textContent = v.over5Count || t.sP14;
+  }
   const dupBadge = document.getElementById("badgeDoubles");
   if (dupBadge) {
     dupBadge.textContent = (STATE.duplicates || []).reduce((a, r) => a + r.extra, 0);
@@ -875,7 +1070,11 @@ function renderChapters() {
 
   const orderedReleased = [...releasedSets];
   if (chapterSort === "closest") {
-    orderedReleased.sort((a, b) => a.nfMiss.length - b.nfMiss.length || a.num - b.num);
+    if (ownedMode) {
+      orderedReleased.sort((a, b) => (b.totalEur - a.totalEur) || ((b.nfPoss + b.fPoss) - (a.nfPoss + a.fPoss)) || (a.num - b.num));
+    } else {
+      orderedReleased.sort((a, b) => a.nfMiss.length - b.nfMiss.length || a.num - b.num);
+    }
   }
 
   const inkButtons = [
@@ -887,9 +1086,11 @@ function renderChapters() {
   ].join("");
 
   const jumpPills = STATE.sets.map(s => {
+    const bCnt = s.baseCount || s.baseMax;
+    const nfPctVal = Math.round((s.nfPoss / bCnt) * 100);
     const near = !s.upcoming && s.nfMiss.length <= 20 ? " near-done" : "";
     const up = s.upcoming ? " upcoming" : "";
-    const cntLbl = s.upcoming ? "À venir" : `${s.nfMiss.length} NF`;
+    const cntLbl = s.upcoming ? "À venir" : (ownedMode ? `${nfPctVal}% NF` : `${s.nfMiss.length} NF`);
     return `<button type="button" class="jump-pill${near}${up}" data-jump-set="${s.num}" title="Aller au Chapitre ${s.num} — ${esc(s.name)}">S${s.num} <span class="jp-cnt">· ${cntLbl}</span></button>`;
   }).join("");
 
@@ -900,6 +1101,10 @@ function renderChapters() {
   ].join("");
 
   const advActiveCount = (inkFilter !== "all" ? 1 : 0) + (rarityFilter !== "all" ? 1 : 0) + (showCardNames ? 1 : 0) + (chapterSort !== "num" ? 1 : 0);
+  const sortLabel = ownedMode
+    ? (chapterSort === "closest" ? "★ Valeur / complétion d'abord" : "↕ Trier : valeur & complétion d'abord")
+    : (chapterSort === "closest" ? "★ Presque complets d'abord" : "↕ Trier : presque complets d'abord");
+
   const controls = `
     <div class="control-panel">
       <div class="filter-line">
@@ -911,6 +1116,7 @@ function renderChapters() {
         </div>
         <div class="seg-group" role="group" aria-label="Mode d'affichage">
           <button class="chip-filter${chapterView==="chips"?" active":""}" data-cv="chips" type="button">Puces</button>
+          ${ownedMode ? `<button class="chip-filter${chapterView==="binder"?" active":""}" data-cv="binder" type="button" title="Grille ordonnée 1 → 204 façon pochettes de classeur (allumées = possédées, grisées = vides)">📖 Classeur</button>` : ""}
           <button class="chip-filter${chapterView==="compact"?" active":""}" data-cv="compact" type="button">Plages</button>
         </div>
         <button class="chip-filter${filtersOpen || advActiveCount ? " active" : ""}" id="toggleAdvFiltersBtn" type="button">
@@ -933,9 +1139,9 @@ function renderChapters() {
           <div class="filter-line">
             <span class="filter-label">Options</span>
             <button class="chip-filter${chapterSort==="closest"?" active":""}" id="toggleSortBtn" type="button">
-              ${chapterSort === "closest" ? "★ Presque complets d'abord" : "↕ Trier : presque complets d'abord"}
+              ${sortLabel}
             </button>
-            ${chapterView === "chips" ? `
+            ${chapterView !== "compact" ? `
               <button class="chip-filter${showCardNames?" active":""}" id="toggleNamesBtn" type="button">
                 ${showCardNames ? "👁 Noms FR affichés" : "👁 Afficher les noms FR"}
               </button>
@@ -946,6 +1152,58 @@ function renderChapters() {
       <div class="jump-bar" aria-label="Accès rapide aux chapitres">${jumpPills}</div>
     </div>
   `;
+
+  const findInkColor = (tok, baseMax, zeroInk) => {
+    const n = tokenBaseNum(tok);
+    for (const ink of CATALOG.inks) {
+      if (ink.name === "Base sup." && baseMax <= 204) continue;
+      const hi = ink.name === "Base sup." ? baseMax : ink.max;
+      if (n === 0 && (zeroInk ? ink.name === zeroInk : ink.min === 1)) return ink.color;
+      if (n >= ink.min && n <= hi) return ink.color;
+    }
+    return "#7c3aed";
+  };
+
+  const renderBinderGrid = (s, allTokens, ownedSet, fin, slotCls, isSecret = false) => {
+    const filtered = allTokens.filter(t => {
+      if (rarityFilter !== "all" && !matchesRarity(s.code, t)) return false;
+      if (!isSecret && inkFilter !== "all") {
+        const inkObj = CATALOG.inks.find(i => i.name === inkFilter);
+        if (inkObj) {
+          const n = tokenBaseNum(t);
+          const hi = inkObj.name === "Base sup." ? s.baseMax : inkObj.max;
+          const ok = n === 0 ? (s.zeroInk ? inkObj.name === s.zeroInk : inkObj.min === 1) : (n >= inkObj.min && n <= hi);
+          if (!ok) return false;
+        }
+      }
+      return true;
+    });
+    if (!filtered.length) return `<div class="compact-text" style="color:var(--muted);">Aucune case dans ce filtre.</div>`;
+    return `<div class="binder-grid${showCardNames ? " with-names" : ""}">${filtered.map(t => {
+      const hasIt = ownedSet.has(String(t));
+      const cName = getCardName(s.code, t);
+      const qty = s.qtyMap ? (s.qtyMap[`${fin}|${t}`] || 0) : (hasIt ? 1 : 0);
+      const unitP = getCardPrice(s.code, t, fin !== "NF");
+      const key = `BND|S${s.num}|${t}|${fin}`;
+      const dotColor = isSecret ? "#a855f7" : findInkColor(t, s.baseMax, s.zeroInk);
+      const finGroup = isSecret ? "Secrètes" : (fin === "Foil" ? "Brillante Foil" : "Standard Non-Foil");
+      CHIP_REGISTRY.set(key, {
+        key, label: `#${t}`, cardName: cName, finish: isSecret ? "❖ Secrète" : (fin === "Foil" ? "✦ Foil" : "NF"),
+        group: `Chapitre ${s.num} — ${s.name} (${finGroup})`, sortNum: tokenSortVal(t),
+        previewSet: String(s.num), previewNum: String(t), isOwned: hasIt, binderMissing: !hasIt, stockQty: qty
+      });
+      const tip = `#${t}${cName ? ` — ${cName}` : ""} · ${hasIt ? `Possédée${qty > 1 ? ` (×${qty})` : ""}${unitP ? ` (~${fmtEur(unitP)})` : ""}` : "Case vide (manquante)"}`;
+      return `
+        <button type="button" class="binder-slot${hasIt ? ` is-owned ${slotCls}` : ""}" data-key="${esc(key)}" title="${esc(tip)}">
+          <div class="binder-slot-top">
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="binder-ink-bar" style="background:${dotColor}"></span>#${esc(t)}</span>
+            <span class="binder-check">${hasIt ? (qty > 1 ? `✓ ×${qty}` : "✓") : "·"}</span>
+          </div>
+          ${showCardNames && cName ? `<div class="binder-name">${esc(cName)}</div>` : ""}
+        </button>
+      `;
+    }).join("")}</div>`;
+  };
 
   const renderSetCard = s => {
     const isOpen = openChapters.has(s.num);
@@ -960,7 +1218,22 @@ function renderChapters() {
     const finishSection = (title, nums, fin, cls, blockCls, show, isSecret = false) => {
       if (!show) return "";
       const copyBtn = `<button class="btn-sm" type="button" data-copy-fin="${s.num}|${fin}">📋 Copier cette liste</button>`;
+
+      // Mode Classeur (1 -> 204 ordonné) en mode Ma Collection
+      if (ownedMode && chapterView === "binder") {
+        const allToks = isSecret
+          ? Array.from({ length: s.secCount }, (_, i) => s.baseMax + 1 + i)
+          : expectedBaseTokens(s);
+        const ownedSet = new Set(nums.map(x => String(x)));
+        const slotCls = isSecret ? "sec-slot" : (fin === "Foil" ? "foil-slot" : "");
+        const gridHtml = renderBinderGrid(s, allToks, ownedSet, fin, slotCls, isSecret);
+        return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>📖 ${esc(title)} (${nums.length} / ${allToks.length} pochettes remplies)</span><div class="finish-actions">${copyBtn}</div></div>${gridHtml}</div>`;
+      }
+
       if (!nums.length) {
+        if (ownedMode) {
+          return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)}</span><span class="count-pill">0 carte possédée</span></div></div>`;
+        }
         return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)}</span><span class="count-pill ok">✓ Série complète</span></div></div>`;
       }
 
@@ -969,9 +1242,11 @@ function renderChapters() {
         const groups = groupByInk(filteredNums, s.baseMax, s.zeroInk);
         if (!groups.length) {
           const reason = rarityFilter !== "all" ? `en ${rarityFilter}` : `dans cette encre`;
-          return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)}</span><span class="count-pill ok">✓ Aucune manquante ${esc(reason)}</span></div></div>`;
+          const msg = ownedMode ? `0 possédée ${reason}` : `✓ Aucune manquante ${reason}`;
+          return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)}</span><span class="count-pill${ownedMode ? "" : " ok"}">${esc(msg)}</span></div></div>`;
         }
         const visibleCount = groups.reduce((acc, g) => acc + g.nums.length, 0);
+        const countNoun = ownedMode ? "possédée" : "manquante";
         let body = "";
         if (chapterView === "compact") {
           body = `<div class="compact-text">${groups.map(g =>
@@ -983,14 +1258,16 @@ function renderChapters() {
               <div class="ink-title">
                 <span class="ink-dot" style="background:${g.ink.color}"></span>
                 <span>${esc(displayInkName(g.ink.name))}</span>
-                <span class="ink-range-hint">· ${g.nums.length} manquante${g.nums.length>1?"s":""}</span>
+                <span class="ink-range-hint">· ${g.nums.length} ${countNoun}${g.nums.length>1?"s":""}</span>
               </div>
               <div class="chips-wrap">${g.nums.map(n => {
                 const cName = getCardName(s.code, n);
                 const finLabel = fin === "NF" ? "NF" : "✦ Foil";
                 const disp = cName ? `#${n} ${fin === "NF" ? "Non-Foil" : "Foil"} (${cName})` : `#${n} ${fin === "NF" ? "Non-Foil" : "Foil"}`;
+                const qty = ownedMode && s.qtyMap ? (s.qtyMap[`${fin}|${n}`] || 1) : 0;
+                const priceV = ownedMode ? getCardPrice(s.code, n, fin === "Foil") : null;
                 return cardChipHtml({
-                  key: `S${s.num}|${n}|${fin}`,
+                  key: `${ownedMode ? "OWN|" : ""}S${s.num}|${n}|${fin}`,
                   label: `#${n}`,
                   previewSet: String(s.num),
                   previewNum: String(n),
@@ -1000,7 +1277,11 @@ function renderChapters() {
                   group: `Chapitre ${s.num} — ${s.name} (${fin === "NF" ? "Standard Non-Foil" : "Brillante Foil"})`,
                   sortNum: tokenSortVal(n),
                   display: disp,
-                  showNameInline: showCardNames
+                  showNameInline: showCardNames,
+                  isOwned: ownedMode,
+                  stockQty: qty,
+                  qtyBadge: ownedMode && qty > 1 ? `×${qty}` : "",
+                  priceVal: priceV
                 });
               }).join("")}</div>
             </div>
@@ -1013,7 +1294,8 @@ function renderChapters() {
       // Secrètes
       const secNums = rarityFilter === "all" ? nums : nums.filter(n => matchesRarity(s.code, n));
       if (!secNums.length) {
-        return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)}</span><span class="count-pill ok">✓ Aucune secrète ${esc(rarityFilter)} manquante</span></div></div>`;
+        const msg = ownedMode ? `0 secrète ${rarityFilter} possédée` : `✓ Aucune secrète ${rarityFilter} manquante`;
+        return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)}</span><span class="count-pill${ownedMode ? "" : " ok"}">${esc(msg)}</span></div></div>`;
       }
       let secBody = "";
       if (chapterView === "compact") {
@@ -1022,8 +1304,10 @@ function renderChapters() {
         secBody = `<div class="chips-wrap">${secNums.map(n => {
           const cName = getCardName(s.code, n);
           const disp = cName ? `#${n} Secrète (${cName})` : `#${n} Secrète`;
+          const qty = ownedMode && s.qtyMap ? (s.qtyMap[`SEC|${n}`] || 1) : 0;
+          const priceV = ownedMode ? getCardPrice(s.code, n, true) : null;
           return cardChipHtml({
-            key: `S${s.num}|${n}|SEC`,
+            key: `${ownedMode ? "OWN|" : ""}S${s.num}|${n}|SEC`,
             label: `#${n}`,
             previewSet: String(s.num),
             previewNum: String(n),
@@ -1033,19 +1317,61 @@ function renderChapters() {
             group: `Chapitre ${s.num} — ${s.name} (Secrètes)`,
             sortNum: tokenSortVal(n),
             display: disp,
-            showNameInline: showCardNames
+            showNameInline: showCardNames || ownedMode,
+            isOwned: ownedMode,
+            stockQty: qty,
+            qtyBadge: ownedMode && qty > 1 ? `×${qty}` : "",
+            priceVal: priceV
           });
         }).join("")}</div>`;
       }
       return `<div class="finish-block ${blockCls}"><div class="finish-hdr"><span>${esc(title)} (${secNums.length} / ${s.secCount})</span><div class="finish-actions">${copyBtn}</div></div>${secBody}</div>`;
     };
 
-    const buildSetBodyHtml = () => (
+    const specialOwnedHtml = () => {
+      if (!ownedMode || !s.specialOwned || !s.specialOwned.length || (chapterFilter !== "all" && chapterFilter !== "sec")) return "";
+      return `
+        <div class="finish-block sec-block">
+          <div class="finish-hdr"><span>✦ Cartes Spéciales hors-grille possédées (${s.specialOwned.length})</span></div>
+          <div class="chips-wrap">${s.specialOwned.map(sp => {
+            const pVal = getCardPrice(s.code, sp.num, sp.variant === "foil");
+            return cardChipHtml({
+              key: `OWN|S${s.num}|${sp.num}|SPEC`,
+              label: `#${sp.num}`,
+              previewSet: String(s.num),
+              previewNum: String(sp.num),
+              cardName: sp.name,
+              finish: `✦ ${sp.finish || "Spéciale"}`,
+              cls: "sec-chip",
+              group: `Chapitre ${s.num} — ${s.name} (Hors-grille)`,
+              sortNum: sp.num,
+              display: `#${sp.num} (${sp.name})`,
+              showNameInline: true,
+              isOwned: true,
+              stockQty: sp.count || 1,
+              qtyBadge: sp.count > 1 ? `×${sp.count}` : "",
+              priceVal: pVal
+            });
+          }).join("")}</div>
+        </div>
+      `;
+    };
+
+    const buildSetBodyHtml = () => ownedMode ? (
+      finishSection("Cartes Standards (Non-Foil) possédées", s.nfOwned, "NF", "", "nf-block", showNF) +
+      finishSection("✦ Cartes Brillantes (Foil) possédées", s.fOwned, "Foil", "foil-chip", "foil-block", showF) +
+      finishSection("❖ Cartes Secrètes possédées (Enchantées / Épiques / Iconiques)", s.sOwned, "SEC", "sec-chip", "sec-block", showS, true) +
+      specialOwnedHtml()
+    ) : (
       finishSection("Cartes Standards (Non-Foil) manquantes", s.nfMiss, "NF", "", "nf-block", showNF) +
       finishSection("✦ Cartes Brillantes (Foil) manquantes", s.fMiss, "Foil", "foil-chip", "foil-block", showF) +
       finishSection("❖ Cartes Secrètes manquantes (Enchantées / Épiques / Iconiques)", s.sMiss, "SEC", "sec-chip", "sec-block", showS, true)
     );
     s._buildBodyHtml = buildSetBodyHtml;
+
+    const subText = ownedMode
+      ? `${s.nfPoss}/${bCount} NF · ${s.fPoss}/${bCount} Foil · ${s.sPoss}/${s.secCount} Secrètes${s.specialOwned && s.specialOwned.length ? ` · +${s.specialOwned.length} hors-grille` : ""}${s.totalEur > 0 ? ` · ~${fmtEur(s.totalEur)}` : ""}`
+      : `${s.nfMiss.length === 0 ? "✓ Non-Foil complet" : `${s.nfMiss.length} NF`} · ${s.fMiss.length === 0 ? "✓ Foil complet" : `${s.fMiss.length} Foil`} · ${s.sMiss.length} Secrètes manq.`;
 
     return `
       <article class="set-item${isOpen ? " open" : ""}" id="chapter-${s.num}" data-set-card="${s.num}">
@@ -1057,7 +1383,7 @@ function renderChapters() {
               ${s.upcoming ? '<span class="count-pill upcoming">12/02/2027</span>' : ""}
             </div>
             <div class="set-sub">
-              <span>${s.nfMiss.length === 0 ? "✓ Non-Foil complet" : `${s.nfMiss.length} NF`} · ${s.fMiss.length === 0 ? "✓ Foil complet" : `${s.fMiss.length} Foil`} · ${s.sMiss.length} Secrètes manq.</span>
+              <span>${esc(subText)}</span>
               ${s.note ? `<span>· ${esc(s.note)}</span>` : ""}
             </div>
           </div>
@@ -1106,7 +1432,7 @@ function renderChapters() {
     rarityFilter = b.dataset.rar; renderChapters(); syncUrlState();
   }));
   container.querySelectorAll("[data-cv]").forEach(b => b.addEventListener("click", () => {
-    chapterView = b.dataset.cv; renderChapters();
+    chapterView = b.dataset.cv; renderChapters(); syncUrlState();
   }));
   const advBtn = container.querySelector("#toggleAdvFiltersBtn");
   if (advBtn) advBtn.addEventListener("click", () => {
@@ -1132,9 +1458,13 @@ function renderChapters() {
       const [numStr, fin] = btn.dataset.copyFin.split("|");
       const s = STATE.sets.find(x => x.num === Number(numStr));
       if (!s) return;
-      if (fin === "NF") copyText(`Chapitre ${s.num} — ${s.name} (Standards Non-Foil, ${s.nfMiss.length} manq., FR NM) :\n${formatInkLines(s.nfMiss, s.baseMax, s.zeroInk)}`);
-      else if (fin === "Foil") copyText(`Chapitre ${s.num} — ${s.name} (Brillantes Foil, ${s.fMiss.length} manq., FR NM) :\n${formatInkLines(s.fMiss, s.baseMax, s.zeroInk)}`);
-      else copyText(`Chapitre ${s.num} — ${s.name} (Secrètes, ${s.sMiss.length}/${s.secCount} manq., FR NM) :\n${compactRanges(s.sMiss)}`);
+      const lbl = ownedMode ? "poss." : "manq.";
+      const nfArr = ownedMode ? s.nfOwned : s.nfMiss;
+      const fArr = ownedMode ? s.fOwned : s.fMiss;
+      const sArr = ownedMode ? s.sOwned : s.sMiss;
+      if (fin === "NF") copyText(`Chapitre ${s.num} — ${s.name} (Standards Non-Foil, ${nfArr.length} ${lbl}, FR NM) :\n${formatInkLines(nfArr, s.baseMax, s.zeroInk)}`);
+      else if (fin === "Foil") copyText(`Chapitre ${s.num} — ${s.name} (Brillantes Foil, ${fArr.length} ${lbl}, FR NM) :\n${formatInkLines(fArr, s.baseMax, s.zeroInk)}`);
+      else copyText(`Chapitre ${s.num} — ${s.name} (Secrètes, ${sArr.length}/${s.secCount} ${lbl}, FR NM) :\n${compactRanges(sArr)}`);
     }));
   };
   container.querySelectorAll("[data-toggle-set]").forEach(h => h.addEventListener("click", () => {
@@ -1167,20 +1497,38 @@ function renderPromos() {
   const questsHtml = `
     <div class="section-divider">🗺️ Coffrets Quêtes des Illumineurs (${t.qPoss} / ${t.qTot} possédées)</div>
     <div class="prio-grid" style="margin-bottom:18px;">
-      ${STATE.quests.map(q => `
+      ${STATE.quests.map(q => {
+        const isQOpen = openQuests.has(q.code);
+        const qItems = ownedMode ? q.owned : q.missing;
+        return `
         <div class="card">
-          <div class="card-hdr">
+          <div class="card-hdr" ${qItems.length ? `data-toggle-quest="${esc(q.code)}" style="cursor:pointer;"` : ""}>
             <strong>${esc(q.code)} — ${esc(q.name)}</strong>
-            <span class="count-pill${q.missing.length===0?" ok":""}">${q.missing.length===0?"✓ COMPLET":q.missing.length+" manq."}</span>
+            <span class="count-pill${q.missing.length===0?" ok":""}">${ownedMode ? `${q.poss}/${q.total} poss. ${isQOpen ? "▴" : "▾"}` : (q.missing.length===0?"✓ COMPLET":q.missing.length+" manq.")}</span>
           </div>
           <div style="font-size:.79rem;color:var(--muted);">${q.poss} / ${q.total} cartes possédées (${esc(q.note)})</div>
+          ${isQOpen && qItems.length ? `<div class="chips-wrap" style="margin-top:10px;">${qItems.map(n => cardChipHtml({
+            key: `${ownedMode ? "OWN|" : ""}Q|${q.code}|${n}`,
+            label: `#${n}`,
+            previewSet: q.code,
+            previewNum: String(n),
+            cardName: `${q.name} #${n}`,
+            finish: "Quête",
+            group: `Quête ${q.code} — ${q.name}`,
+            sortNum: n,
+            display: `${q.code} #${n}`,
+            isOwned: ownedMode,
+            stockQty: ownedMode ? 1 : 0,
+            priceVal: ownedMode ? getCardPrice(q.code, String(n), false) : null
+          })).join("")}</div>` : ""}
         </div>
-      `).join("")}
+      `;}).join("")}
     </div>
   `;
 
   const filteredPromos = STATE.promos.map(pr => {
-    const filteredMissing = pr.missing.filter(e => {
+    const srcList = ownedMode ? pr.owned : pr.missing;
+    const filteredList = srcList.filter(e => {
       const lg = e.lang || "FR";
       if (promoLangFilter === "fr") return lg === "FR";
       if (promoLangFilter === "nonfr") return lg !== "FR";
@@ -1188,17 +1536,24 @@ function renderPromos() {
     });
     const subPoss = promoLangFilter === "fr" ? pr.frPoss : (promoLangFilter === "nonfr" ? pr.nonFrPoss : pr.poss);
     const subTot = promoLangFilter === "fr" ? pr.frTotal : (promoLangFilter === "nonfr" ? pr.nonFrTotal : pr.total);
-    return { ...pr, filteredMissing, subPoss, subTot };
+    return { ...pr, filteredList, subPoss, subTot };
   }).filter(pr => pr.subTot > 0);
 
+  const countAll = ownedMode ? t.prPoss : (t.prTot - t.prPoss);
+  const countFr = ownedMode ? t.prFrPoss : (t.prFrTot - t.prFrPoss);
+  const countNonFr = ownedMode ? t.prNonFrPoss : (t.prNonFrTot - t.prNonFrPoss);
+  const secHeader = ownedMode
+    ? `✨ Séries Promotionnelles possédées (${t.prPoss} / ${t.prTot})`
+    : `✨ Séries Promotionnelles (${t.prTot - t.prPoss} manquantes sur ${t.prTot})`;
+
   const promosHtml = `
-    <div class="section-divider" style="margin-top:2px;">✨ Séries Promotionnelles (${t.prTot - t.prPoss} manquantes sur ${t.prTot})</div>
+    <div class="section-divider" style="margin-top:2px;">${secHeader}</div>
     <div class="control-panel">
       <div class="filter-line">
         <div class="seg-group" role="group" aria-label="Filtrer les promos par langue">
-          <button class="chip-filter${promoLangFilter==="all"?" active":""}" data-plf="all" type="button">Toutes (${t.prTot - t.prPoss})</button>
-          <button class="chip-filter${promoLangFilter==="fr"?" active":""}" data-plf="fr" type="button">🇫🇷 FR (${t.prFrTot - t.prFrPoss})</button>
-          <button class="chip-filter${promoLangFilter==="nonfr"?" active":""}" data-plf="nonfr" type="button">🌍 Hors-FR (${t.prNonFrTot - t.prNonFrPoss})</button>
+          <button class="chip-filter${promoLangFilter==="all"?" active":""}" data-plf="all" type="button">Toutes (${countAll})</button>
+          <button class="chip-filter${promoLangFilter==="fr"?" active":""}" data-plf="fr" type="button">🇫🇷 FR (${countFr})</button>
+          <button class="chip-filter${promoLangFilter==="nonfr"?" active":""}" data-plf="nonfr" type="button">🌍 Hors-FR (${countNonFr})</button>
         </div>
         <button class="chip-filter${showCardNames?" active":""}" id="togglePromoNamesBtn" type="button">
           ${showCardNames ? "👁 Noms" : "👁 Afficher noms"}
@@ -1213,30 +1568,47 @@ function renderPromos() {
       const pct = pr.subTot ? Math.round((pr.subPoss / pr.subTot) * 100) : 0;
       const finInfo = pr.nfTotal > 0 ? `Standard NF ${pr.nfPoss}/${pr.nfTotal} · Foil ${pr.fPoss}/${pr.fTotal}` : `Foil ${pr.fPoss}/${pr.fTotal}`;
       const langSplit = pr.frTotal > 0 && pr.nonFrTotal > 0 ? ` · ${pr.frTotal} FR + ${pr.nonFrTotal} hors-FR` : (pr.frTotal === 0 ? " · Exclusivité hors-FR" : " · 100 % FR");
+      const eurInfo = (ownedMode && pr.totalEur > 0) ? ` · ~${fmtEur(pr.totalEur)}` : "";
+      const pillText = ownedMode
+        ? (pr.subPoss === pr.subTot ? `✓ ${pr.subPoss}/${pr.subTot} COMPLET` : `${pr.subPoss}/${pr.subTot} poss.`)
+        : (pr.filteredList.length === 0 ? "✓ COMPLET" : (pr.subTot - pr.subPoss) + (pr.targetQty > 1 ? " ex. manq." : " manq."));
+      const pillOk = ownedMode ? (pr.subPoss === pr.subTot && pr.subTot > 0) : (pr.filteredList.length === 0);
+
       const buildPromoBodyHtml = () => (
-        pr.filteredMissing.length === 0
-          ? `<div class="compact-text" style="color:var(--green);font-weight:700;">✓ Série complète dans ce filtre !</div>`
+        pr.filteredList.length === 0
+          ? `<div class="compact-text" style="color:${ownedMode ? "var(--muted)" : "var(--green)"};font-weight:700;">${ownedMode ? "Aucune carte possédée dans cette série pour ce filtre." : "✓ Série complète dans ce filtre !"}</div>`
           : `
             <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
-              <button class="btn-sm" type="button" data-copy-promo="${esc(pr.code)}">📋 Copier les manquantes (${esc(pr.code)})</button>
+              <button class="btn-sm" type="button" data-copy-promo="${esc(pr.code)}">📋 Copier ${ownedMode ? "les possédées" : "les manquantes"} (${esc(pr.code)})</button>
             </div>
             <div class="chips-wrap">
-              ${pr.filteredMissing.map((e, i) => cardChipHtml({
-                key: `PR|${e.ref}|${e.variant}`,
-                label: e.ref,
-                promoRef: e.ref,
-                previewSet: e.setCode ? String(parseInt(e.setCode, 10)) : pr.code,
-                previewNum: e.baseNum ? String(e.baseNum) : e.ref.split("/")[0],
-                cardName: e.name || "",
-                finish: promoFinishBadge(e),
-                langTag: e.lang && e.lang !== "FR" ? e.lang : "",
-                title: promoTitleStr(e),
-                cls: e.variant === "foil" ? "foil-chip" : "",
-                group: `Promo ${pr.code} — ${pr.name}`,
-                sortNum: (parseInt(e.ref, 10) || 0) * 10 + i,
-                display: e.name ? `${promoDisplayStr(e)} (${e.name})` : promoDisplayStr(e),
-                showNameInline: showCardNames
-              })).join("")}
+              ${pr.filteredList.map((e, i) => {
+                const ownedFin = e.finish === "Unique" ? "" : (e.variant === "foil" ? `✦ ${e.finish}` : e.finish);
+                const qtyBadge = ownedMode
+                  ? ((e.targetQty || 1) > 1 ? `${e.ownedQty}/${e.targetQty}` : (e.totalStock > 1 ? `×${e.totalStock}` : ""))
+                  : "";
+                return cardChipHtml({
+                  key: `${ownedMode ? "OWN|" : ""}PR|${e.ref}|${e.variant}`,
+                  label: e.ref,
+                  promoRef: e.ref,
+                  previewSet: e.setCode ? String(parseInt(e.setCode, 10)) : pr.code,
+                  previewNum: e.baseNum ? String(e.baseNum) : e.ref.split("/")[0],
+                  cardName: e.name || "",
+                  finish: ownedMode ? ownedFin : promoFinishBadge(e),
+                  langTag: e.lang && e.lang !== "FR" ? e.lang : "",
+                  title: promoTitleStr(e),
+                  cls: e.variant === "foil" ? "foil-chip" : "",
+                  group: `Promo ${pr.code} — ${pr.name}`,
+                  sortNum: (parseInt(e.ref, 10) || 0) * 10 + i,
+                  display: e.name ? `${promoDisplayStr(e)} (${e.name})` : promoDisplayStr(e),
+                  showNameInline: showCardNames || ownedMode,
+                  isOwned: ownedMode,
+                  stockQty: ownedMode ? (e.totalStock || e.ownedQty || 1) : 0,
+                  qtyBadge,
+                  qtyPartial: ownedMode && (e.targetQty || 1) > 1 && e.ownedQty < e.targetQty,
+                  priceVal: ownedMode ? e.unitPrice : null
+                });
+              }).join("")}
             </div>
           `
       );
@@ -1247,9 +1619,9 @@ function renderPromos() {
             <span class="set-num">${esc(pr.code)}</span>
             <div class="set-title-col">
               <div class="set-name">${esc(pr.name)}</div>
-              <div class="set-sub">${finInfo}${langSplit}${pr.note ? " · " + esc(pr.note) : ""}</div>
+              <div class="set-sub">${finInfo}${langSplit}${eurInfo}${pr.note ? " · " + esc(pr.note) : ""}</div>
             </div>
-            <span class="count-pill${pr.filteredMissing.length===0?" ok":" foil-pill"}">${pr.filteredMissing.length===0?"✓ COMPLET":(pr.subTot - pr.subPoss)+(pr.targetQty>1?" ex. manq.":" manq.")}</span>
+            <span class="count-pill${pillOk?" ok":" foil-pill"}">${esc(pillText)}</span>
             <div class="mini-stat" style="min-width:92px;">
               <div class="lbl"><span>${pr.subPoss}/${pr.subTot}</span><span>${pct}%</span></div>
               <div class="bar-bg"><div class="bar-fill${pct===100?" nf high":" foil"}" style="width:${pct}%"></div></div>
@@ -1266,6 +1638,11 @@ function renderPromos() {
   container.querySelectorAll("[data-plf]").forEach(b => b.addEventListener("click", () => {
     promoLangFilter = b.dataset.plf; renderPromos(); syncUrlState();
   }));
+  container.querySelectorAll("[data-toggle-quest]").forEach(h => h.addEventListener("click", () => {
+    const qc = h.dataset.toggleQuest;
+    if (openQuests.has(qc)) openQuests.delete(qc); else openQuests.add(qc);
+    renderPromos();
+  }));
   const pNamesBtn = container.querySelector("#togglePromoNamesBtn");
   if (pNamesBtn) pNamesBtn.addEventListener("click", () => {
     showCardNames = !showCardNames; renderPromos();
@@ -1281,8 +1658,11 @@ function renderPromos() {
       e.stopPropagation();
       const pr = filteredPromos.find(x => x.code === btn.dataset.copyPromo);
       if (!pr) return;
-      const list = pr.filteredMissing.map(m => promoDisplayStr(m)).join(", ");
-      copyText(`Promo ${pr.code} — ${pr.name} (${pr.subTot - pr.subPoss}${pr.targetQty>1?" ex.":""} manq., NM) :\n${list}`);
+      const list = pr.filteredList.map(m => ownedMode ? `${m.ref}${m.name ? ` (${m.name})` : ""}` : promoDisplayStr(m)).join(", ");
+      const head = ownedMode
+        ? `Promo ${pr.code} — ${pr.name} (${pr.subPoss}/${pr.subTot} possédées) :\n${list}`
+        : `Promo ${pr.code} — ${pr.name} (${pr.subTot - pr.subPoss}${pr.targetQty>1?" ex.":""} manq., NM) :\n${list}`;
+      copyText(head);
     }));
   };
   container.querySelectorAll("[data-toggle-promo]").forEach(h => h.addEventListener("click", () => {
@@ -1353,6 +1733,208 @@ function renderHistoryChartHtml() {
   `;
 }
 
+function renderHistoryJournalHtml() {
+  if (!Array.isArray(HISTORY) || !HISTORY.length) return "";
+  const entries = HISTORY.map((h, i) => {
+    const prev = i > 0 ? HISTORY[i - 1] : null;
+    const dCopies = prev ? (Number(h.physicalCopies || 0) - Number(prev.physicalCopies || 0)) : 0;
+    const dNf = prev ? (Number(h.nfPoss || 0) - Number(prev.nfPoss || 0)) : 0;
+    const dFoil = prev ? (Number(h.foilPoss || 0) - Number(prev.foilPoss || 0)) : 0;
+    const dSec = prev ? (Number(h.secPoss || 0) - Number(prev.secPoss || 0)) : 0;
+    const dPr = prev ? (Number(h.promosPoss || 0) - Number(prev.promosPoss || 0)) : 0;
+    return { ...h, hasPrev: Boolean(prev), dCopies, dNf, dFoil, dSec, dPr };
+  }).reverse();
+
+  const fmtD = n => n > 0 ? `+${n}` : (n < 0 ? `${n}` : "—");
+  return `
+    <div class="card" style="margin-top:14px;">
+      <h3 style="margin:0 0 4px;font-family:var(--font-display);">🗓️ Journal de progression des exports (${entries.length} relevés)</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:.81rem;">Historique automatique de tes synchronisations Google Drive / Lorcery.</p>
+      <div style="overflow-x:auto;">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Export</th><th>Date</th><th>Évolution</th>
+              <th>Standards NF</th><th>✦ Foils</th><th>❖ Secrètes</th><th>✨ Promos</th>
+              <th style="text-align:left;">Détail</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${entries.map(e => `
+              <tr>
+                <td><strong>${esc(e.exportLabel)}</strong></td>
+                <td>${esc(formatDateFR(e.date))}</td>
+                <td>${e.hasPrev ? `<span class="journal-delta${e.dCopies <= 0 ? " neutral" : ""}">${e.dCopies > 0 ? "+" : ""}${e.dCopies} ex.</span>` : '<span class="journal-delta neutral">Base</span>'}</td>
+                <td>${fmtInt(e.nfPoss)} ${e.dNf ? `<span style="color:#4ade80;font-weight:700;font-size:.73rem;">(${fmtD(e.dNf)})</span>` : ""}</td>
+                <td>${fmtInt(e.foilPoss)} ${e.dFoil ? `<span style="color:var(--gold-bright);font-weight:700;font-size:.73rem;">(${fmtD(e.dFoil)})</span>` : ""}</td>
+                <td>${fmtInt(e.secPoss)} ${e.dSec ? `<span style="color:#c4b5fd;font-weight:700;font-size:.73rem;">(${fmtD(e.dSec)})</span>` : ""}</td>
+                <td>${fmtInt(e.promosPoss)} ${e.dPr ? `<span style="color:#fbbf24;font-weight:700;font-size:.73rem;">(${fmtD(e.dPr)})</span>` : ""}</td>
+                <td style="text-align:left;color:var(--muted);font-size:.77rem;">${esc(e.note || "—")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// Rendu Onglet "💎 Pépites & Valeur" (Mode Ma Collection — Options B + C)
+function renderGems() {
+  const container = document.getElementById("tabContent");
+  const t = STATE.totals;
+  const v = STATE.valueSummary || { nfVal: 0, foilVal: 0, secVal: 0, promoVal: 0, questVal: 0, totalVal: 0, pricedCount: 0, over10Count: 0 };
+  const allGems = STATE.gems || [];
+  const q = normSearch(gemsQuery);
+
+  const filtered = allGems.filter(g => {
+    if (gemsFilter === "sec" && g.cat !== "sec") return false;
+    if (gemsFilter === "promo" && g.cat !== "promo") return false;
+    if (gemsFilter === "foil" && g.cat !== "foil") return false;
+    if (gemsFilter === "nf" && g.cat !== "nf") return false;
+    if (gemsFilter === "over10" && g.unitPrice < 10) return false;
+    if (q) {
+      const hay = normSearch(`${g.setLabel} ${g.cardNo} ${g.frName} ${g.rarity} ${g.langTag}`);
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const shown = filtered.slice(0, 120);
+  const gemRows = shown.length ? shown.map((g, idx) => {
+    CHIP_REGISTRY.set(g.key, {
+      key: g.key, label: `${g.setLabel} #${g.cardNo}`, cardName: g.frName,
+      finish: g.cat === "sec" ? "❖ Secrète" : (g.isFoil ? "✦ Foil" : "NF"),
+      langTag: g.langTag, group: g.setLabel, sortNum: idx,
+      previewSet: g.previewSet, previewNum: g.previewNum, promoRef: g.promoRef,
+      isOwned: true, stockQty: g.count
+    });
+    const finPill = g.cat === "sec"
+      ? `<span class="count-pill sec-pill">❖ ${esc(g.rarity || "Secrète")}</span>`
+      : (g.cat === "promo"
+        ? `<span class="count-pill foil-pill">✨ ${esc(g.rarity)}</span>`
+        : (g.isFoil ? `<span class="count-pill foil-pill">✦ Foil</span>` : `<span class="count-pill nf-pill">NF</span>`));
+    return `
+      <tr class="gem-row-click" data-key="${esc(g.key)}" title="Cliquer pour ouvrir le visuel HD de la carte">
+        <td style="text-align:center;color:var(--muted);font-weight:700;">#${idx + 1}</td>
+        <td><span class="code-inline">${esc(g.setLabel)}</span></td>
+        <td><strong>${esc(g.cardNo)}</strong>${g.langTag ? ` <span class="code-inline">${esc(g.langTag)}</span>` : ""}</td>
+        <td><strong>${esc(g.frName)}</strong>${g.rarity && g.cat !== "sec" && g.cat !== "promo" ? ` <span style="font-size:.73rem;color:var(--muted);">(${esc(g.rarity)})</span>` : ""}</td>
+        <td>${finPill}</td>
+        <td style="text-align:center;">${g.count > 1 ? `<strong>×${g.count}</strong>` : "1"}</td>
+        <td style="text-align:right;font-weight:800;color:var(--gold-bright);">${g.unitPrice > 0 ? fmtEur(g.unitPrice) : "—"}</td>
+        <td style="text-align:right;color:var(--muted);">${g.count > 1 && g.totalPrice > 0 ? fmtEur(g.totalPrice) : (g.unitPrice > 0 ? fmtEur(g.unitPrice) : "—")}</td>
+      </tr>
+    `;
+  }).join("") : `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px;">Aucune carte ne correspond à ce filtre.</td></tr>`;
+
+  const releasedSets = STATE.sets.filter(s => !s.upcoming);
+  const maxSetEur = Math.max(1, ...releasedSets.map(s => s.totalEur || 0));
+  const setValRows = [...releasedSets]
+    .sort((a, b) => (b.totalEur - a.totalEur) || (a.num - b.num))
+    .map(s => {
+      const wPct = Math.min(100, Math.round(((s.totalEur || 0) / maxSetEur) * 100));
+      return `
+        <tr>
+          <td><strong>S${s.num}</strong> — ${esc(s.name)}</td>
+          <td>${s.nfPoss}/${s.baseCount} <span style="color:var(--muted);font-size:.74rem;">(${fmtEur(s.nfEur)})</span></td>
+          <td>${s.fPoss}/${s.baseCount} <span style="color:var(--muted);font-size:.74rem;">(${fmtEur(s.fEur)})</span></td>
+          <td>${s.sPoss}/${s.secCount} <span style="color:var(--muted);font-size:.74rem;">(${fmtEur(s.sEur + s.specialEur)})</span></td>
+          <td style="min-width:120px;"><div class="set-val-bar"><span style="width:${wPct}%"></span></div></td>
+          <td style="text-align:right;font-weight:800;color:var(--gold-bright);">${fmtEur(s.totalEur)}</td>
+        </tr>
+      `;
+    }).join("");
+
+  container.innerHTML = `
+    <div class="val-breakdown-grid">
+      <div class="val-tile">
+        <div class="val-tile-lbl">💎 Valeur Totale Cardmarket</div>
+        <div class="val-tile-eur">${fmtEur(v.totalVal)}</div>
+        <div class="val-tile-sub">${fmtInt(STATE.physicalCopies)} cartes physiques · ${fmtInt(v.pricedCount)} réf. cotées</div>
+      </div>
+      <div class="val-tile">
+        <div class="val-tile-lbl">❖ Secrètes (${t.sP14})</div>
+        <div class="val-tile-eur">${fmtEur(v.secVal)}</div>
+        <div class="val-tile-sub">${v.totalVal ? fmtPct(v.secVal, v.totalVal) : "0 %"} de la collection</div>
+      </div>
+      <div class="val-tile">
+        <div class="val-tile-lbl">✦ Brillantes Foil (${fmtInt(t.fP14)})</div>
+        <div class="val-tile-eur">${fmtEur(v.foilVal)}</div>
+        <div class="val-tile-sub">${v.totalVal ? fmtPct(v.foilVal, v.totalVal) : "0 %"} de la collection</div>
+      </div>
+      <div class="val-tile">
+        <div class="val-tile-lbl">Standards NF (${fmtInt(t.nfP14)})</div>
+        <div class="val-tile-eur">${fmtEur(v.nfVal)}</div>
+        <div class="val-tile-sub">${v.totalVal ? fmtPct(v.nfVal, v.totalVal) : "0 %"} de la collection</div>
+      </div>
+      <div class="val-tile">
+        <div class="val-tile-lbl">✨ Promos &amp; Quêtes (${t.prPoss + t.qPoss})</div>
+        <div class="val-tile-eur">${fmtEur(v.promoVal + v.questVal)}</div>
+        <div class="val-tile-sub">${v.totalVal ? fmtPct(v.promoVal + v.questVal, v.totalVal) : "0 %"} de la collection</div>
+      </div>
+    </div>
+
+    <div class="control-panel">
+      <div class="filter-line">
+        <div class="seg-group" role="group" aria-label="Filtrer mes pépites">
+          <button class="chip-filter${gemsFilter==="all"?" active":""}" data-gf="all" type="button">Top global</button>
+          <button class="chip-filter${gemsFilter==="over10"?" active":""}" data-gf="over10" type="button">💰 ≥ 10 € (${v.over10Count})</button>
+          <button class="chip-filter${gemsFilter==="sec"?" active":""}" data-gf="sec" type="button">❖ Secrètes (${t.sP14})</button>
+          <button class="chip-filter${gemsFilter==="promo"?" active":""}" data-gf="promo" type="button">✨ Promos</button>
+          <button class="chip-filter${gemsFilter==="foil"?" active":""}" data-gf="foil" type="button">✦ Foils</button>
+          <button class="chip-filter${gemsFilter==="nf"?" active":""}" data-gf="nf" type="button">Standards NF</button>
+        </div>
+        <input type="text" id="gemsSearch" value="${esc(gemsQuery)}" placeholder="Filtrer mes pépites (nom, set, rareté…)" style="padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.82rem;min-width:210px;" />
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <h3 style="margin:0;font-family:var(--font-display);">👑 Vitrine de mes plus belles cartes (${filtered.length}${filtered.length > 120 ? " — Top 120 affichées" : ""})</h3>
+        <span style="font-size:.77rem;color:var(--muted);">Clique sur une ligne pour afficher le visuel HD · Côtes Cardmarket au ${esc(formatDateFR(CARD_PRICES.updatedAt))}</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th style="width:52px;">Rang</th><th>Set / Série</th><th>N°</th><th>Carte (FR)</th>
+              <th>Finition</th><th>Qté</th><th style="text-align:right;">Côte unit.</th><th style="text-align:right;">Total</th>
+            </tr>
+          </thead>
+          <tbody>${gemRows}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <h3 style="margin:0 0 10px;font-family:var(--font-display);">📊 Valeur Cardmarket par Chapitre</h3>
+      <div style="overflow-x:auto;">
+        <table class="summary-table">
+          <thead>
+            <tr><th>Chapitre</th><th>Standards NF</th><th>✦ Foils</th><th>❖ Secrètes</th><th>Poids</th><th style="text-align:right;">Valeur</th></tr>
+          </thead>
+          <tbody>${setValRows}</tbody>
+        </table>
+      </div>
+    </div>
+
+    ${renderHistoryChartHtml()}
+    ${renderHistoryJournalHtml()}
+  `;
+
+  container.querySelectorAll("[data-gf]").forEach(b => b.addEventListener("click", () => {
+    gemsFilter = b.dataset.gf; renderGems(); syncUrlState();
+  }));
+  const gsi = container.querySelector("#gemsSearch");
+  if (gsi) gsi.addEventListener("input", () => {
+    gemsQuery = gsi.value; renderGems();
+    const el = document.getElementById("gemsSearch");
+    if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  });
+  bindChips(container);
+}
+
 // Rendu Onglet 3 : Tableau récapitulatif
 function renderSummary() {
   const t = STATE.totals;
@@ -1412,6 +1994,7 @@ function renderSummary() {
     : "Aucune";
 
   const historyHtml = renderHistoryChartHtml();
+  const journalHtml = ownedMode ? renderHistoryJournalHtml() : "";
   document.getElementById("tabContent").innerHTML = `
     ${historyHtml}
     <div class="table-wrap">
@@ -1427,6 +2010,7 @@ function renderSummary() {
         <tbody>${rows}${qRows}${prRow}${totalsRows}</tbody>
       </table>
     </div>
+    ${journalHtml}
     <div class="card" style="margin-top:12px;font-size:.79rem;color:var(--muted);line-height:1.6;">
       <div><strong>✦ Cartes spéciales hors-grille possédées (${STATE.overMax.length}) :</strong> cartes numérotées au-delà des secrètes standard (issues de coffrets Quêtes / produits spéciaux) : ${esc(overStr)}.</div>
       <div><strong>✦ Cas particuliers officiels inclus :</strong> Chapitre 3 inclut les 5 illustrations <em>Chiot dalmatien</em> (<code>4a</code> à <code>4e</code> en Standard &amp; Foil, soit 208 cartes) · Chapitre 9 inclut la carte secrète <code>0/204</code> <em>Bruno Madrigal - Oncle inaperçu</em> (Améthyste, Standard &amp; Foil, soit 205 cartes) · Chapitre 13 inclut la base étendue <code>1–207</code>.</div>
@@ -1466,8 +2050,10 @@ function renderSearch(qRaw) {
     const finBadge = isSec ? "❖ Secrète" : (isFoil ? "✦ Foil" : "NF");
     const finGroup = isSec ? "Secrètes" : (isFoil ? "Brillante Foil" : "Standard Non-Foil");
     const disp = cName ? `#${t} ${isSec ? "Secrète" : (isFoil ? "Foil" : "Non-Foil")} (${cName})` : `#${t} ${isSec ? "Secrète" : (isFoil ? "Foil" : "Non-Foil")}`;
+    const qty = ownedMode && s.qtyMap ? (s.qtyMap[`${fin}|${t}`] || 1) : 0;
+    const priceV = ownedMode ? getCardPrice(s.code, t, isFoil || isSec) : null;
     hits.push({
-      key: `S${s.num}|${t}|${fin}`,
+      key: `${ownedMode ? "OWN|" : ""}S${s.num}|${t}|${fin}`,
       label: `Chap. ${s.num} #${t}`,
       previewSet: String(s.num),
       previewNum: String(t),
@@ -1477,43 +2063,55 @@ function renderSearch(qRaw) {
       group: `Chapitre ${s.num} — ${s.name} (${finGroup})`,
       sortNum: tokenSortVal(t),
       display: disp,
-      showNameInline: true
+      showNameInline: true,
+      isOwned: ownedMode,
+      stockQty: qty,
+      qtyBadge: ownedMode && qty > 1 ? `×${qty}` : "",
+      priceVal: priceV
     });
   };
+
+  const nfList = s => ownedMode ? s.nfOwned : s.nfMiss;
+  const fList = s => ownedMode ? s.fOwned : s.fMiss;
+  const sList = s => ownedMode ? s.sOwned : s.sMiss;
+  const prList = pr => ownedMode ? pr.owned : pr.missing;
 
   if (mSetNum) {
     const sn = Number(mSetNum[1]), tokStr = mSetNum[2];
     const s = STATE.sets.find(x => x.num === sn);
     if (s) {
-      for (const t of matchSetToken(s.nfMiss, tokStr)) pushChapterHit(s, t, "NF");
-      for (const t of matchSetToken(s.fMiss, tokStr)) pushChapterHit(s, t, "Foil");
-      for (const t of matchSetToken(s.sMiss, tokStr)) pushChapterHit(s, t, "SEC");
+      for (const t of matchSetToken(nfList(s), tokStr)) pushChapterHit(s, t, "NF");
+      for (const t of matchSetToken(fList(s), tokStr)) pushChapterHit(s, t, "Foil");
+      for (const t of matchSetToken(sList(s), tokStr)) pushChapterHit(s, t, "SEC");
     }
   } else if (isCardTok) {
     for (const s of STATE.sets) {
       if (s.upcoming) continue;
-      for (const t of matchSetToken(s.nfMiss, q)) pushChapterHit(s, t, "NF");
-      for (const t of matchSetToken(s.fMiss, q)) pushChapterHit(s, t, "Foil");
-      for (const t of matchSetToken(s.sMiss, q)) pushChapterHit(s, t, "SEC");
+      for (const t of matchSetToken(nfList(s), q)) pushChapterHit(s, t, "NF");
+      for (const t of matchSetToken(fList(s), q)) pushChapterHit(s, t, "Foil");
+      for (const t of matchSetToken(sList(s), q)) pushChapterHit(s, t, "SEC");
     }
     for (const pr of STATE.promos) {
-      for (const e of pr.missing) {
+      for (const e of prList(pr)) {
         if (e.ref.toLowerCase().startsWith(q + "/") || e.ref.toLowerCase().startsWith(q + "a/") || e.ref.toLowerCase().startsWith(q + "b/")) {
           hits.push({
-            key: `PR|${e.ref}|${e.variant}`,
+            key: `${ownedMode ? "OWN|" : ""}PR|${e.ref}|${e.variant}`,
             label: e.ref,
             promoRef: e.ref,
             previewSet: e.setCode ? String(parseInt(e.setCode, 10)) : pr.code,
             previewNum: e.baseNum ? String(e.baseNum) : e.ref.split("/")[0],
             cardName: e.name || "",
-            finish: promoFinishBadge(e),
+            finish: ownedMode ? (e.finish === "Unique" ? "" : (e.variant === "foil" ? `✦ ${e.finish}` : e.finish)) : promoFinishBadge(e),
             langTag: e.lang && e.lang !== "FR" ? e.lang : "",
             title: promoTitleStr(e),
             cls: e.variant === "foil" ? "foil-chip" : "",
             group: `Promo ${pr.code} — ${pr.name}`,
             sortNum: parseInt(e.ref, 10) || 0,
             display: e.name ? `${promoDisplayStr(e)} (${e.name})` : promoDisplayStr(e),
-            showNameInline: true
+            showNameInline: true,
+            isOwned: ownedMode,
+            stockQty: ownedMode ? (e.totalStock || e.ownedQty || 1) : 0,
+            priceVal: ownedMode ? e.unitPrice : null
           });
         }
       }
@@ -1527,15 +2125,15 @@ function renderSearch(qRaw) {
         const setHit = normSearch(s.name).includes(qClean);
         const map = CARD_NAMES[s.code] || {};
         if (setHit || Object.keys(map).length) {
-          for (const t of s.nfMiss) {
+          for (const t of nfList(s)) {
             const nm = getCardName(s.code, t);
             if (setHit || (nm && normSearch(nm).includes(qClean))) pushChapterHit(s, t, "NF");
           }
-          for (const t of s.fMiss) {
+          for (const t of fList(s)) {
             const nm = getCardName(s.code, t);
             if (setHit || (nm && normSearch(nm).includes(qClean))) pushChapterHit(s, t, "Foil");
           }
-          for (const t of s.sMiss) {
+          for (const t of sList(s)) {
             const nm = getCardName(s.code, t);
             if (setHit || (nm && normSearch(nm).includes(qClean))) pushChapterHit(s, t, "SEC");
           }
@@ -1546,25 +2144,28 @@ function renderSearch(qRaw) {
     // 2. Recherche dans les séries Promos
     for (const pr of STATE.promos) {
       const catHit = normSearch(pr.code) === qClean || normSearch(pr.name).includes(qClean);
-      for (const e of pr.missing) {
+      for (const e of prList(pr)) {
         const nameHit = normSearch(e.name || "").includes(qClean);
         const langHit = Array.isArray(e.langs) ? e.langs.some(l => normSearch(l) === qClean) : normSearch(e.lang || "FR") === qClean;
         if (catHit || normSearch(e.ref).includes(qClean) || nameHit || langHit) {
           hits.push({
-            key: `PR|${e.ref}|${e.variant}`,
+            key: `${ownedMode ? "OWN|" : ""}PR|${e.ref}|${e.variant}`,
             label: e.ref,
             promoRef: e.ref,
             previewSet: e.setCode ? String(parseInt(e.setCode, 10)) : pr.code,
             previewNum: e.baseNum ? String(e.baseNum) : e.ref.split("/")[0],
             cardName: e.name || "",
-            finish: promoFinishBadge(e),
+            finish: ownedMode ? (e.finish === "Unique" ? "" : (e.variant === "foil" ? `✦ ${e.finish}` : e.finish)) : promoFinishBadge(e),
             langTag: e.lang && e.lang !== "FR" ? e.lang : "",
             title: promoTitleStr(e),
             cls: e.variant === "foil" ? "foil-chip" : "",
             group: `Promo ${pr.code} — ${pr.name}`,
             sortNum: parseInt(e.ref, 10) || 0,
             display: e.name ? `${promoDisplayStr(e)} (${e.name})` : promoDisplayStr(e),
-            showNameInline: true
+            showNameInline: true,
+            isOwned: ownedMode,
+            stockQty: ownedMode ? (e.totalStock || e.ownedQty || 1) : 0,
+            priceVal: ownedMode ? e.unitPrice : null
           });
         }
       }
@@ -1572,7 +2173,7 @@ function renderSearch(qRaw) {
     // 3. Recherche exacte d'une couleur d'encre
     if (inkMatch) {
       for (const s of STATE.sets.filter(x => !x.upcoming)) {
-        for (const n of s.nfMiss) {
+        for (const n of nfList(s)) {
           const bn = tokenBaseNum(n);
           const inInk = bn === 0 ? (s.zeroInk === inkMatch.name) : (bn >= inkMatch.min && bn <= inkMatch.max);
           if (inInk) pushChapterHit(s, n, "NF");
@@ -1582,14 +2183,18 @@ function renderSearch(qRaw) {
   }
 
   const limited = hits.slice(0, 90);
+  const scopeTitle = ownedMode ? "dans ma collection" : "parmi mes cartes manquantes";
+  const emptyMsg = ownedMode
+    ? "Aucune carte possédée ne correspond à cette recherche."
+    : "✓ Aucune carte manquante ne correspond (carte déjà dans ma collection ou terme introuvable).";
   box.innerHTML = `
     <div class="search-results">
       <div class="sr-title">
-        <span>🔎 Résultats parmi mes cartes manquantes pour « ${esc(qRaw)} » (${hits.length}${hits.length>90?" — 90 premiers affichés":""})</span>
+        <span>🔎 Résultats ${scopeTitle} pour « ${esc(qRaw)} » (${hits.length}${hits.length>90?" — 90 premiers affichés":""})</span>
         <button class="btn-sm" type="button" id="closeSrBtn">Fermer ✕</button>
       </div>
       ${limited.length === 0
-        ? `<div style="font-size:.84rem;color:var(--green);font-weight:700;">✓ Aucune carte manquante ne correspond (carte déjà dans ma collection ou terme introuvable).</div>`
+        ? `<div style="font-size:.84rem;color:${ownedMode ? "var(--muted)" : "var(--green)"};font-weight:700;">${emptyMsg}</div>`
         : `<div class="chips-wrap">${limited.map(h => cardChipHtml(h)).join("")}</div>`
       }
     </div>
@@ -1964,19 +2569,79 @@ function renderMultiLangView() {
   if (backBtn) backBtn.addEventListener("click", () => setMultiLangMode(false));
 }
 
+function syncModeChrome() {
+  if (document.documentElement && document.documentElement.setAttribute) {
+    if (ownedMode) document.documentElement.setAttribute("data-owned-mode", "true");
+    else if (document.documentElement.removeAttribute) document.documentElement.removeAttribute("data-owned-mode");
+  }
+  const ownBtn = document.getElementById("ownedModeBtn");
+  if (ownBtn) {
+    ownBtn.classList.toggle("active", ownedMode);
+    ownBtn.textContent = ownedMode ? "🔍 Voir Manquantes" : "📚 Ma Collection";
+  }
+  const mlBtn = document.getElementById("multiLangBtn");
+  if (mlBtn) {
+    mlBtn.classList.toggle("active", multiLangMode);
+    mlBtn.textContent = multiLangMode ? "🇫🇷 Mode FR" : "🌍 Multi-Langues";
+  }
+  const hTitle = document.getElementById("heroMainTitle");
+  if (hTitle) {
+    hTitle.textContent = multiLangMode
+      ? "Master Set Mondial — Toutes Langues"
+      : (ownedMode ? "Ma Collection — Cartes Possédées" : "Cartes Manquantes à ma Collection");
+  }
+  const hEye = document.getElementById("heroEyebrow");
+  if (hEye) {
+    hEye.textContent = ownedMode
+      ? "✦ Mon Classeur Personnel · Disney Lorcana"
+      : "✦ Grimoire de Collection · Disney Lorcana";
+  }
+  if (typeof document !== "undefined" && "title" in document) {
+    document.title = ownedMode
+      ? "Ma Collection — Disney Lorcana (FR)"
+      : "Cartes Manquantes — Disney Lorcana (FR)";
+  }
+  const gemsTab = document.getElementById("tabGemsBtn");
+  if (gemsTab && gemsTab.style) gemsTab.style.display = ownedMode ? "" : "none";
+  const nearBtn = document.getElementById("copyNearBtn");
+  if (nearBtn && nearBtn.style) nearBtn.style.display = ownedMode ? "none" : "";
+  const fabBtn = document.getElementById("openCartBtn");
+  if (fabBtn && fabBtn.style) fabBtn.style.display = (ownedMode || multiLangMode) ? "none" : "";
+  const tabsRow = document.querySelector ? document.querySelector(".tabs-row") : null;
+  if (tabsRow && tabsRow.style) tabsRow.style.display = multiLangMode ? "none" : "";
+  const tb = document.querySelector ? document.querySelector(".toolbar") : null;
+  if (tb && tb.style) tb.style.display = multiLangMode ? "none" : "";
+  const si = document.getElementById("searchInput");
+  if (si) {
+    si.placeholder = ownedMode
+      ? "Rechercher dans ma collection : nom (Elsa, Bruno), n° (S10 222, 4a), encre ou promo (RF, FA)…"
+      : "Rechercher un nom (Elsa, Bruno), un n° (14, S5 14, 4a), une encre ou une promo (PD2, C3, EN)…";
+  }
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+}
+
+function setOwnedMode(enabled) {
+  ownedMode = Boolean(enabled);
+  if (ownedMode && multiLangMode) multiLangMode = false;
+  if (!ownedMode) {
+    if (activeTab === "gems") activeTab = "chapters";
+    if (chapterView === "binder") chapterView = "chips";
+  }
+  syncModeChrome();
+  renderAll();
+  syncUrlState();
+}
+
 function setMultiLangMode(enabled) {
   multiLangMode = Boolean(enabled);
-  const btn = document.getElementById("multiLangBtn");
-  if (btn) {
-    btn.classList.toggle("active", multiLangMode);
-    btn.textContent = multiLangMode ? "🇫🇷 Mode FR" : "🌍 Multi-Langues";
+  if (multiLangMode && ownedMode) {
+    ownedMode = false;
+    if (activeTab === "gems") activeTab = "chapters";
+    if (chapterView === "binder") chapterView = "chips";
   }
-  const tabsRow = document.querySelector(".tabs-row");
-  if (tabsRow && tabsRow.style) tabsRow.style.display = multiLangMode ? "none" : "";
-  const tb = document.querySelector(".toolbar");
-  if (tb && tb.style) tb.style.display = multiLangMode ? "none" : "";
   const sr = document.getElementById("searchResultsBox");
   if (sr && multiLangMode) sr.innerHTML = "";
+  syncModeChrome();
   renderAll();
   syncUrlState();
 }
@@ -1985,6 +2650,7 @@ function renderActiveTab() {
   if (multiLangMode) { renderMultiLangView(); return; }
   if (activeTab === "chapters") renderChapters();
   else if (activeTab === "promos") renderPromos();
+  else if (activeTab === "gems" && ownedMode) renderGems();
   else if (activeTab === "doubles") renderDoubles();
   else if (activeTab === "summary") renderSummary();
 }
@@ -2006,7 +2672,9 @@ async function init() {
   // Thème Nuit d'Encre permanent
   document.documentElement.setAttribute("data-theme", "dark");
 
-  // Bouton discret Multi-Langues (Master Set mondial)
+  // Boutons discrets Ma Collection & Multi-Langues
+  const ownBtn = document.getElementById("ownedModeBtn");
+  if (ownBtn) ownBtn.addEventListener("click", () => setOwnedMode(!ownedMode));
   const mlBtn = document.getElementById("multiLangBtn");
   if (mlBtn) mlBtn.addEventListener("click", () => setMultiLangMode(!multiLangMode));
 
@@ -2014,21 +2682,25 @@ async function init() {
   const homeLink = document.getElementById("brandHomeLink");
   if (homeLink) homeLink.addEventListener("click", e => {
     e.preventDefault();
-    if (multiLangMode) setMultiLangMode(false);
+    multiLangMode = false;
+    ownedMode = false;
     mlSelectedLang = "all";
     activeTab = "chapters";
     chapterFilter = "all";
+    chapterView = "chips";
     inkFilter = "all";
     rarityFilter = "all";
     promoLangFilter = "all";
     doublesFilter = "all";
     doublesQuery = "";
+    gemsFilter = "all";
+    gemsQuery = "";
     chapterSort = "num";
     filtersOpen = false;
     const searchEl = document.getElementById("searchInput");
     if (searchEl) searchEl.value = "";
     renderSearch("");
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "chapters"));
+    syncModeChrome();
     renderAll();
     syncUrlState();
     if (typeof window !== "undefined" && window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2095,26 +2767,26 @@ async function init() {
   const pSet = params.get("set");
   const pLang = params.get("lang");
   const pMode = params.get("mode");
+  const pView = params.get("view");
+  const pGFilter = params.get("gfilter");
   const pQ = params.get("q");
   if (pMode === "multi") {
     multiLangMode = true;
     if (pLang && LANG_BY_CODE[pLang.toUpperCase()]) mlSelectedLang = pLang.toUpperCase();
-    const mlBtnEl = document.getElementById("multiLangBtn");
-    if (mlBtnEl) { mlBtnEl.classList.add("active"); mlBtnEl.textContent = "🇫🇷 Mode FR"; }
-    const tabsRow = document.querySelector(".tabs-row");
-    if (tabsRow && tabsRow.style) tabsRow.style.display = "none";
-    const tb = document.querySelector(".toolbar");
-    if (tb && tb.style) tb.style.display = "none";
+  } else if (pMode === "owned") {
+    ownedMode = true;
+    if (pView === "binder") chapterView = "binder";
   }
+  if (pGFilter && ["all", "sec", "promo", "foil", "nf", "over10"].includes(pGFilter)) gemsFilter = pGFilter;
   if (pFilter && ["all", "nf", "foil", "sec"].includes(pFilter)) chapterFilter = pFilter;
   if (pInk) { inkFilter = pInk; filtersOpen = true; }
   if (pRar) { rarityFilter = pRar; filtersOpen = true; }
   if (pSet && /^\d+$/.test(pSet)) openChapters = new Set([Number(pSet)]);
   if (pLang && ["all", "fr", "nonfr"].includes(pLang)) promoLangFilter = pLang;
-  if (pTab && ["chapters", "promos", "doubles", "summary"].includes(pTab)) {
-    activeTab = pTab;
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === pTab));
+  if (pTab && ["chapters", "promos", "doubles", "summary", "gems"].includes(pTab)) {
+    if (pTab !== "gems" || ownedMode) activeTab = pTab;
   }
+  syncModeChrome();
 
   // Chargement parallèle du catalogue, des noms officiels FR, des raretés, des prix Cardmarket, des métadonnées, de l'historique et du CSV
   const [catRes, namesRes, rarRes, priceRes, metaRes, histRes, csvRes] = await Promise.allSettled([

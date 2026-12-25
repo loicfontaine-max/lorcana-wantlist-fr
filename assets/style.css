@@ -670,3 +670,100 @@ footer {
 
 /* ===== TABS ROW ACTIONS ===== */
 .tabs-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+/* ===== OWNED MODE ("MA COLLECTION"), BINDER GRID & GEMS ===== */
+[data-owned-mode="true"] .hero {
+  border-bottom-color: #4ade80;
+  background:
+    radial-gradient(ellipse at 20% -10%, rgba(74,222,128,.20) 0%, transparent 52%),
+    radial-gradient(ellipse at 85% 115%, rgba(234,185,73,.26) 0%, transparent 55%),
+    linear-gradient(135deg, #091824 0%, #132a3e 52%, #1f2247 100%);
+}
+.card-chip.owned-chip {
+  border-color: rgba(74,222,128,.38);
+}
+.card-chip .price-tag {
+  font-size: .65rem; font-weight: 800; padding: 1px 5px; border-radius: 4px;
+  background: rgba(74,222,128,.15); color: #4ade80;
+}
+.card-chip .qty-tag {
+  font-size: .63rem; font-weight: 800; padding: 1px 4px; border-radius: 4px;
+  background: rgba(96,165,250,.18); color: #93c5fd;
+}
+.card-chip .qty-tag.partial {
+  background: rgba(251,191,36,.2); color: #fbbf24;
+}
+
+/* Binder Grid (1 -> 204 pocket layout) */
+.binder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 6px;
+}
+.binder-grid.with-names {
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+}
+.binder-slot {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 6px 8px; border-radius: 8px; min-height: 40px;
+  border: 1px dashed var(--border); background: rgba(255,255,255,.02);
+  color: var(--muted); opacity: .44; font-size: .75rem; font-weight: 700;
+  cursor: pointer; text-align: left; transition: opacity .12s, border-color .12s;
+}
+.binder-slot:hover { opacity: .88; border-color: var(--gold); }
+.binder-slot.is-owned {
+  opacity: 1; border-style: solid; border-color: rgba(74,222,128,.45);
+  background: linear-gradient(135deg, var(--surface) 45%, rgba(74,222,128,.11) 100%);
+  color: var(--ink);
+}
+.binder-slot.is-owned.foil-slot {
+  border-color: var(--gold-border);
+  background: linear-gradient(135deg, var(--surface) 40%, var(--gold-soft) 100%);
+}
+.binder-slot.is-owned.sec-slot {
+  border-color: rgba(167,139,250,.48);
+  background: linear-gradient(135deg, var(--surface) 40%, var(--purple-soft) 100%);
+}
+.binder-slot-top {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 4px;
+}
+.binder-ink-bar {
+  width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg); flex-shrink: 0;
+}
+.binder-check { font-size: .68rem; color: #4ade80; font-weight: 800; }
+.binder-slot.foil-slot .binder-check { color: var(--gold-bright); }
+.binder-slot.sec-slot .binder-check { color: var(--purple); }
+.binder-name {
+  font-size: .68rem; font-weight: 500; color: var(--muted); width: 100%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px;
+}
+.binder-slot.is-owned .binder-name { color: rgba(243,245,251,.84); }
+
+/* Gems & Value Dashboard */
+.val-breakdown-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+  margin-bottom: 14px;
+}
+.val-tile {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 11px; padding: 11px 13px;
+}
+.val-tile-lbl { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.val-tile-eur { font-size: 1.2rem; font-weight: 800; color: var(--gold-bright); margin: 3px 0 2px; }
+.val-tile-sub { font-size: .74rem; color: var(--muted); }
+.gem-row-click { cursor: pointer; }
+.gem-row-click:hover td { background: rgba(234,185,73,.14); }
+.set-val-bar {
+  height: 7px; border-radius: 99px; background: var(--surface-3); overflow: hidden; min-width: 90px;
+}
+.set-val-bar > span {
+  display: block; height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--gold), #4ade80);
+}
+.journal-delta {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px;
+  border-radius: 999px; font-size: .72rem; font-weight: 800;
+  background: rgba(74,222,128,.14); color: #4ade80;
+}
+.journal-delta.neutral { background: var(--surface-3); color: var(--muted); }

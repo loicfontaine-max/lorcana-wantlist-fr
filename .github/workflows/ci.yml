@@ -42,14 +42,14 @@ jobs:
           const fs = require("fs");
           const vm = require("vm");
           let js = fs.readFileSync("assets/app.js", "utf8").replace(/\binit\(\);\s*$/, "");
-          const el = () => ({ innerHTML:"", textContent:"", style:{}, value:"", classList:{add(){},remove(){},toggle(){}}, addEventListener(){}, querySelectorAll:()=>[], querySelector:()=>el() });
+          const el = () => ({ innerHTML:"", textContent:"", style:{}, value:"", placeholder:"", classList:{add(){},remove(){},toggle(){}}, addEventListener(){}, setAttribute(){}, removeAttribute(){}, querySelectorAll:()=>[], querySelector:()=>el() });
           const sb = {
             console,
             URL,
             URLSearchParams,
             localStorage: { getItem: () => null, setItem() {} },
             CSS: { escape: s => s },
-            document: { getElementById: () => el(), querySelectorAll: () => [], addEventListener(){}, documentElement: { getAttribute: () => null, setAttribute(){}, removeAttribute(){} } },
+            document: { title: "", getElementById: () => el(), querySelectorAll: () => [], querySelector: () => el(), addEventListener(){}, documentElement: { getAttribute: () => null, setAttribute(){}, removeAttribute(){} } },
             navigator: {},
             location: { protocol: "https:", origin: "https://example.com", pathname: "/" },
             window: { location: { href: "https://example.com/", origin: "https://example.com", pathname: "/", search: "" }, history: { replaceState(){} } }
@@ -66,6 +66,7 @@ jobs:
             "\nconst p = parseCSV(" + JSON.stringify(fs.readFileSync("lorcery_collection.csv", "utf8")) + ");" +
             "\nSTATE = computeState(p.rows, p.physical);" +
             "\nrenderAll(); renderPromos(); renderDoubles(); renderSummary(); renderSearch('Elsa'); renderSearch('Bruno');" +
+            "\nsetOwnedMode(true); chapterView='binder'; openChapters.add(1); renderChapters(); renderPromos(); renderGems(); renderSearch('Elsa'); setOwnedMode(false);" +
             "\nthis.__RES = { rows: p.rows.length, physical: p.physical, dups: STATE.duplicates.length, overMax: STATE.overMax.length, autoEn: STATE.autoCorrectedEnStock.length, s3Base: STATE.sets.find(s=>s.num===3).baseCount, s9Base: STATE.sets.find(s=>s.num===9).baseCount };",
             sb
           );
