@@ -2569,6 +2569,98 @@ function renderMultiLangView() {
   if (backBtn) backBtn.addEventListener("click", () => setMultiLangMode(false));
 }
 
+let sellerExportOpts = { nf: true, foil: true, sec: true, promo: true };
+
+function buildSellerExportText(opts = sellerExportOpts) {
+  if (!STATE) return "";
+  const released = STATE.sets.filter(s => !s.upcoming);
+  const lines = [
+    `WANTLIST DISNEY LORCANA (FR · Near Mint / Mint)`,
+    `Mise à jour : ${formatDateFR(META.updatedAt)} · ${META.exportLabel || "Lorcery"}`,
+    `Lien complet : https://tinyurl.com/lorcana-silver`,
+    ""
+  ];
+  let totalCount = 0;
+
+  if (opts.nf) {
+    const nfRows = released.filter(s => s.nfMiss.length > 0);
+    if (nfRows.length) {
+      const sum = nfRows.reduce((a, s) => a + s.nfMiss.length, 0);
+      totalCount += sum;
+      lines.push(`=== STANDARDS (NON-FOIL) — ${sum} ===`);
+      for (const s of nfRows) {
+        lines.push(`Set ${s.num} (${s.nfMiss.length}) : ${compactRanges(s.nfMiss)}`);
+      }
+      lines.push("");
+    }
+  }
+
+  if (opts.foil) {
+    const fRows = released.filter(s => s.fMiss.length > 0);
+    if (fRows.length) {
+      const sum = fRows.reduce((a, s) => a + s.fMiss.length, 0);
+      totalCount += sum;
+      lines.push(`=== BRILLANTES (FOIL) — ${sum} ===`);
+      for (const s of fRows) {
+        lines.push(`Set ${s.num} (${s.fMiss.length}) : ${compactRanges(s.fMiss)}`);
+      }
+      lines.push("");
+    }
+  }
+
+  if (opts.sec) {
+    const sRows = released.filter(s => s.sMiss.length > 0);
+    if (sRows.length) {
+      const sum = sRows.reduce((a, s) => a + s.sMiss.length, 0);
+      totalCount += sum;
+      lines.push(`=== SECRÈTES (Épiques / Enchantées / Iconiques) — ${sum} ===`);
+      for (const s of sRows) {
+        lines.push(`Set ${s.num} (${s.sMiss.length}) : ${compactRanges(s.sMiss)}`);
+      }
+      lines.push("");
+    }
+  }
+
+  if (opts.promo) {
+    const pRows = STATE.promos.filter(pr => pr.missing.length > 0);
+    if (pRows.length) {
+      const sum = pRows.reduce((a, pr) => a + (pr.total - pr.poss), 0);
+      totalCount += sum;
+      lines.push(`=== PROMOS — ${sum} ===`);
+      for (const pr of pRows) {
+        const items = pr.missing.map(e => {
+          const fin = e.variant === "foil" ? "F" : "NF";
+          const lg = e.lang && e.lang !== "FR" ? ` [${e.lang}]` : "";
+          const qty = (e.targetQty || 1) > 1 ? ` x${e.missQty}` : "";
+          return `${e.ref} (${fin}${lg})${qty}`;
+        });
+        lines.push(`${pr.code} (${pr.total - pr.poss}) : ${items.join(", ")}`);
+      }
+      lines.push("");
+    }
+  }
+
+  if (totalCount === 0) {
+    lines.push("Aucune carte manquante dans les catégories sélectionnées.");
+  } else {
+    lines.push(`TOTAL : ${totalCount} cartes manquantes (hors prix).`);
+  }
+  return lines.join("\n").trim();
+}
+
+function openSellerExportModal() {
+  const bd = document.getElementById("sellerExportBackdrop");
+  const ta = document.getElementById("sellerExportText");
+  if (!bd || !ta) return;
+  ta.value = buildSellerExportText(sellerExportOpts);
+  bd.classList.add("open");
+}
+
+function closeSellerExportModal() {
+  const bd = document.getElementById("sellerExportBackdrop");
+  if (bd) bd.classList.remove("open");
+}
+
 function syncModeChrome() {
   if (document.documentElement && document.documentElement.setAttribute) {
     if (ownedMode) document.documentElement.setAttribute("data-owned-mode", "true");
@@ -2605,6 +2697,8 @@ function syncModeChrome() {
   if (gemsTab && gemsTab.style) gemsTab.style.display = ownedMode ? "" : "none";
   const nearBtn = document.getElementById("copyNearBtn");
   if (nearBtn && nearBtn.style) nearBtn.style.display = ownedMode ? "none" : "";
+  const exportBtn = document.getElementById("exportSellerBtn");
+  if (exportBtn && exportBtn.style) exportBtn.style.display = ownedMode ? "none" : "";
   const fabBtn = document.getElementById("openCartBtn");
   if (fabBtn && fabBtn.style) fabBtn.style.display = (ownedMode || multiLangMode) ? "none" : "";
   const tabsRow = document.querySelector ? document.querySelector(".tabs-row") : null;
@@ -2732,13 +2826,45 @@ async function init() {
   });
 
   const ts = Date.now();
-  // Boutons Partager & Fins de sets
-  const shareBtn = document.getElementById("shareViewBtn");
-  if (shareBtn) shareBtn.addEventListener("click", () => {
-    copyText(buildShareUrl(), "Lien filtré copié !");
-  });
+  // Boutons Export vendeur & Fins de sets
+  const exportBtn = document.getElementById("exportSellerBtn");
+  if (exportBtn) exportBtn.addEventListener("click", openSellerExportModal);
   const nearBtn = document.getElementById("copyNearBtn");
   if (nearBtn) nearBtn.addEventListener("click", copyNearCompleteMessage);
+
+  // Modale Export vendeur simplifié
+  const seBd = document.getElementById("sellerExportBackdrop");
+  if (seBd) {
+    const closeSe = document.getElementById("closeSellerExportBtn");
+    if (closeSe) closeSe.addEventListener("click", closeSellerExportModal);
+    seBd.addEventListener("click", e => { if (e.target === seBd) closeSellerExportModal(); });
+    seBd.querySelectorAll("[data-se]").forEach(btn => btn.addEventListener("click", () => {
+      const k = btn.dataset.se;
+      sellerExportOpts[k] = !sellerExportOpts[k];
+      btn.classList.toggle("active", sellerExportOpts[k]);
+      const ta = document.getElementById("sellerExportText");
+      if (ta) ta.value = buildSellerExportText(sellerExportOpts);
+    }));
+    const copySe = document.getElementById("copySellerExportBtn");
+    if (copySe) copySe.addEventListener("click", () => {
+      const txt = buildSellerExportText(sellerExportOpts);
+      copyText(txt, "Liste vendeur copiée !");
+    });
+    const dlSe = document.getElementById("downloadSellerExportBtn");
+    if (dlSe) dlSe.addEventListener("click", () => {
+      const txt = buildSellerExportText(sellerExportOpts);
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `lorcana-manquantes-fr.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast("Fichier .txt téléchargé !");
+    });
+  }
 
   // Modale d'aperçu visuel
   const pbd = document.getElementById("previewBackdrop");
@@ -2750,7 +2876,7 @@ async function init() {
       toggleCartItem(previewCurrentItem);
       updatePreviewToggleBtn();
     });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeCardPreview(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeCardPreview(); closeSellerExportModal(); } });
   }
 
   // Enregistrement Service Worker (mode PWA / bourse d'échange hors-ligne)
