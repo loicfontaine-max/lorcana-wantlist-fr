@@ -472,13 +472,13 @@ function computeState(ownedRows, physicalCopies) {
       promoTargetMap.set(`${e.ref}|${e.variant}`, tQty);
       const cardLang = e.lang || "FR";
       const ownedRow = promoOwnedMap.get(`${e.ref}|${e.variant}`);
-      let ownedQty = 0;
+      let ownedQty = e.owned ? tQty : 0;
       if (ownedRow) {
         if (cardLang === "FR") {
           const frCnt = ownedRow.frCount != null ? ownedRow.frCount : (ownedRow.hasFr ? ownedRow.count : 0);
-          ownedQty = Math.min(tQty, frCnt);
+          ownedQty = Math.min(tQty, Math.max(ownedQty, frCnt));
         } else {
-          ownedQty = Math.min(tQty, ownedRow.count);
+          ownedQty = Math.min(tQty, Math.max(ownedQty, ownedRow.count));
           if (ownedRow.hasFr && !ownedRow.langs.some(l => l !== "fr")) {
             autoCorrectedEnStock.push({ ref: e.ref, variant: e.variant, realLang: cardLang, name: e.name || ownedRow.name });
           }
@@ -1848,7 +1848,9 @@ function computeMultiLangStats() {
           if (!c && l.code !== "FR" && lcObj.fr && !(Array.isArray(e.langs) && e.langs.includes("FR"))) {
             c = lcObj.fr;
           }
-          poss += Math.min(tQty, c);
+          poss += Math.min(tQty, Math.max(e.owned && l.code === (e.lang || "FR") ? tQty : 0, c));
+        } else if (e.owned && l.code === (e.lang || "FR")) {
+          poss += tQty;
         }
       }
       byLang[l.code].poss += poss;
