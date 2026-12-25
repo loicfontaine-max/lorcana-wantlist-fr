@@ -2574,6 +2574,8 @@ let sellerExportOpts = { nf: true, foil: true, sec: true, promo: true };
 function buildSellerExportText(opts = sellerExportOpts) {
   if (!STATE) return "";
   const released = STATE.sets.filter(s => !s.upcoming);
+  const sep = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+  const thinSep = "────────────────────────────────";
   const lines = [
     `WANTLIST DISNEY LORCANA (FR · Near Mint / Mint)`,
     `Mise à jour : ${formatDateFR(META.updatedAt)} · ${META.exportLabel || "Lorcery"}`,
@@ -2582,43 +2584,34 @@ function buildSellerExportText(opts = sellerExportOpts) {
   ];
   let totalCount = 0;
 
+  const pushSetSection = (title, rows, getter) => {
+    if (!rows.length) return;
+    const sum = rows.reduce((a, s) => a + getter(s).length, 0);
+    totalCount += sum;
+    lines.push(sep);
+    lines.push(`${title} — ${sum} cartes`);
+    lines.push(sep);
+    lines.push("");
+    rows.forEach((s, idx) => {
+      const arr = getter(s);
+      lines.push(`▸ Set ${s.num} — ${s.name} (${arr.length})`);
+      lines.push(`  ${compactRanges(arr)}`);
+      if (idx < rows.length - 1) {
+        lines.push("");
+        lines.push(thinSep);
+      }
+      lines.push("");
+    });
+  };
+
   if (opts.nf) {
-    const nfRows = released.filter(s => s.nfMiss.length > 0);
-    if (nfRows.length) {
-      const sum = nfRows.reduce((a, s) => a + s.nfMiss.length, 0);
-      totalCount += sum;
-      lines.push(`=== STANDARDS (NON-FOIL) — ${sum} ===`);
-      for (const s of nfRows) {
-        lines.push(`Set ${s.num} (${s.nfMiss.length}) : ${compactRanges(s.nfMiss)}`);
-      }
-      lines.push("");
-    }
+    pushSetSection("STANDARDS (NON-FOIL)", released.filter(s => s.nfMiss.length > 0), s => s.nfMiss);
   }
-
   if (opts.foil) {
-    const fRows = released.filter(s => s.fMiss.length > 0);
-    if (fRows.length) {
-      const sum = fRows.reduce((a, s) => a + s.fMiss.length, 0);
-      totalCount += sum;
-      lines.push(`=== BRILLANTES (FOIL) — ${sum} ===`);
-      for (const s of fRows) {
-        lines.push(`Set ${s.num} (${s.fMiss.length}) : ${compactRanges(s.fMiss)}`);
-      }
-      lines.push("");
-    }
+    pushSetSection("✦ BRILLANTES (FOIL)", released.filter(s => s.fMiss.length > 0), s => s.fMiss);
   }
-
   if (opts.sec) {
-    const sRows = released.filter(s => s.sMiss.length > 0);
-    if (sRows.length) {
-      const sum = sRows.reduce((a, s) => a + s.sMiss.length, 0);
-      totalCount += sum;
-      lines.push(`=== SECRÈTES (Épiques / Enchantées / Iconiques) — ${sum} ===`);
-      for (const s of sRows) {
-        lines.push(`Set ${s.num} (${s.sMiss.length}) : ${compactRanges(s.sMiss)}`);
-      }
-      lines.push("");
-    }
+    pushSetSection("❖ SECRÈTES (Épiques / Enchantées / Iconiques)", released.filter(s => s.sMiss.length > 0), s => s.sMiss);
   }
 
   if (opts.promo) {
@@ -2626,23 +2619,32 @@ function buildSellerExportText(opts = sellerExportOpts) {
     if (pRows.length) {
       const sum = pRows.reduce((a, pr) => a + (pr.total - pr.poss), 0);
       totalCount += sum;
-      lines.push(`=== PROMOS — ${sum} ===`);
-      for (const pr of pRows) {
+      lines.push(sep);
+      lines.push(`✨ PROMOS — ${sum} cartes`);
+      lines.push(sep);
+      lines.push("");
+      pRows.forEach((pr, idx) => {
         const items = pr.missing.map(e => {
           const fin = e.variant === "foil" ? "F" : "NF";
           const lg = e.lang && e.lang !== "FR" ? ` [${e.lang}]` : "";
           const qty = (e.targetQty || 1) > 1 ? ` x${e.missQty}` : "";
           return `${e.ref} (${fin}${lg})${qty}`;
         });
-        lines.push(`${pr.code} (${pr.total - pr.poss}) : ${items.join(", ")}`);
-      }
-      lines.push("");
+        lines.push(`▸ ${pr.code} — ${pr.name} (${pr.total - pr.poss})`);
+        lines.push(`  ${items.join(", ")}`);
+        if (idx < pRows.length - 1) {
+          lines.push("");
+          lines.push(thinSep);
+        }
+        lines.push("");
+      });
     }
   }
 
   if (totalCount === 0) {
     lines.push("Aucune carte manquante dans les catégories sélectionnées.");
   } else {
+    lines.push(sep);
     lines.push(`TOTAL : ${totalCount} cartes manquantes (hors prix).`);
   }
   return lines.join("\n").trim();
