@@ -790,16 +790,31 @@ function copyNearCompleteMessage() {
     toast("Aucun chapitre à moins de 25 Non-Foils manquantes !");
     return;
   }
+  const sep = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+  const thinSep = "────────────────────────────────";
+  const sum = targets.reduce((a, s) => a + s.nfMiss.length, 0);
   const lines = [
-    `Recherche Disney Lorcana FR (Near Mint / Mint) — Fins de sets (${META.exportLabel || "Live"}) :`,
+    `FINS DE SETS DISNEY LORCANA (FR · Near Mint / Mint)`,
+    `Mise à jour : ${formatDateFR(META.updatedAt)} · ${META.exportLabel || "Lorcery"}`,
+    `Liste complète : https://tinyurl.com/lorcana-silver`,
+    "",
+    sep,
+    `STANDARDS (NON-FOIL) — ${sum} cartes sur ${targets.length} sets`,
+    sep,
     ""
   ];
-  for (const s of targets) {
-    lines.push(`• Chap. ${s.num} ${s.name} (${s.nfMiss.length} NF) : ${formatInkLines(s.nfMiss, s.baseMax, s.zeroInk)}`);
-  }
-  lines.push("");
-  lines.push(`Liste complète : ${window.location.origin}${window.location.pathname}`);
-  copyText(lines.join("\n"), `Fins de sets (${targets.length} chapitres) copiées !`);
+  targets.forEach((s, idx) => {
+    lines.push(`▸ Set ${s.num} — ${s.name} (${s.nfMiss.length})`);
+    lines.push(`  ${compactRanges(s.nfMiss)}`);
+    if (idx < targets.length - 1) {
+      lines.push("");
+      lines.push(thinSep);
+    }
+    lines.push("");
+  });
+  lines.push(sep);
+  lines.push(`TOTAL : ${sum} cartes manquantes (hors prix).`);
+  copyText(lines.join("\n").trim(), `Fins de sets (${targets.length} chapitres) copiées !`);
 }
 
 async function fetchLorcastCard(item) {
