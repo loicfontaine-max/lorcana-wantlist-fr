@@ -1,4 +1,75 @@
 Set Number,Card Number,Variant,Count,Language,Name
+009,4/RBF,foil,1,fr,Mulan - Considerate Diplomat
+009,1/RBF,foil,1,fr,Ariel - Singing Mermaid
+010,88,normal,3,fr,Shere Khan - Fearsome Tiger
+010,3,foil,1,fr,Rapunzel - Ready for Adventure
+010,55,normal,1,fr,Demona - Scourge of the Wyvern Clan
+010,155,normal,1,fr,Cinderella - Dream Come True
+010,182,foil,1,fr,Black Heron - Real Bad Egg
+010,11,foil,1,fr,Mrs. Beakley - Former S.H.U.S.H. Agent
+010,111,foil,1,fr,Katrina Van Tassel - Rosy-Cheeked Lass
+010,9,foil,1,fr,Webby Vanderquack - Knowledge Seeker
+010,102,foil,1,fr,White Agony Plains - Golden Lagoon
+010,113,foil,1,fr,Beast - Aggressive Lord
+010,120,foil,1,fr,Brooklyn - Second in Command
+010,191,foil,1,fr,Pluto - Steel Champion
+010,74,foil,1,fr,Finnick - Tiny Terror
+010,197,foil,1,fr,He Hurled His Thunderbolt
+010,115,foil,1,fr,Tinker Bell - Temperamental Fairy
+010,222,foil,1,fr,He Hurled His Thunderbolt
+010,97,normal,1,fr,"Malicious, Mean, and Scary"
+010,69,normal,1,fr,Baloo - Laid-Back Bear
+010,79,normal,1,fr,Kaa - Secretive Snake
+010,82,normal,1,fr,Bellwether - Master Manipulator
+010,73,normal,1,fr,Webby Vanderquack - Mystery Enthusiast
+010,76,normal,1,fr,Flintheart Glomgold - Scheming Billionaire
+010,75,normal,1,fr,Vladimir - Ceramic Unicorn Fan
+010,81,normal,1,fr,Flynn Rider - Spectral Scoundrel
+010,85,normal,1,fr,Baloo - Carefree Bear
+010,83,normal,1,fr,Launchpad - Exceptional Pilot
+010,78,normal,1,fr,Hook Hand - Unexpectedly Friendly
+010,54,normal,1,fr,Magica De Spell - Conniving Sorceress
+010,35,normal,1,fr,Minnie Mouse - Amethyst Champion
+010,52,normal,1,fr,Magica De Spell - Spiteful Sorceress
+010,63,normal,1,fr,Swooping Strike
+010,65,normal,1,fr,Fragile as a Flower
+010,37,normal,1,fr,Gwythaint - Savage Hunter
+010,38,normal,1,fr,The Horned King - Heartless Devil
+010,36,normal,1,fr,The Horned King - Wicked Ruler
+010,114,normal,1,fr,Bronx - Ferocious Beast
+010,120,normal,1,fr,Brooklyn - Second in Command
+010,107,normal,1,fr,Raksha - Fearless Mother
+010,104,normal,1,fr,Ares - God of War
+010,169,normal,1,fr,Inkrunner
+010,137,normal,1,fr,Judy Hopps - On the Case
+010,167,normal,1,fr,Ink Amplifier
+010,152,normal,1,fr,Ichabod Crane - Scared Out of His Mind
+010,168,normal,1,fr,Fairy Godmother's Wand
+010,142,normal,1,fr,Cri-Kee - Good Luck Charm
+010,156,normal,1,fr,Judy Hopps - Uncovering Clues
+010,139,normal,1,fr,Anna - Making Snow Plans
+010,161,normal,1,fr,Hen Wen's Visions
+010,170,normal,1,fr,Castle of the Horned King - Bastion of Evil
+010,138,normal,1,fr,Hen Wen - Prophetic Pig
+010,145,normal,1,fr,Li Shang - Seasoned Strategist
+010,171,normal,1,fr,Robin Hood - Ephemeral Archer
+010,203,normal,1,fr,Zootopia - Police Headquarters
+010,198,normal,1,fr,The Game's Afoot!
+010,176,normal,1,fr,Francine - Eyeing the Evidence
+010,184,normal,1,fr,David Xanatos - Steel Clan Leader
+010,182,normal,1,fr,Black Heron - Real Bad Egg
+010,172,normal,1,fr,Donald Duck - Ghost Hunter
+010,183,normal,1,fr,Lexington - Small in Stature
+010,202,normal,1,fr,Illuminary Tunnels - Linked Caverns
+010,177,normal,1,fr,Inspector Tezuka - Resolute Officer
+010,23,normal,1,fr,Mickey Mouse - Amber Champion
+010,20,normal,1,fr,Simba - King in the Making
+010,17,normal,1,fr,Ariel - Ethereal Voice
+010,5,normal,1,fr,Higgins - Undercover Officer
+010,15,normal,1,fr,Taran - Pig Keeper
+010,11,normal,1,fr,Mrs. Beakley - Former S.H.U.S.H. Agent
+010,24,normal,1,fr,Goofy - Galumphing Gumshoe
+010,16,normal,1,fr,Sebastian - Loyal Crab
 014,12,foil,1,fr,P.J. Pete - Devoted Fan
 014,1,foil,1,fr,Fru Fru - VIP Guest
 014,5,foil,1,fr,Pete - Suave Showoff
@@ -484,8 +555,6 @@ Q3,0,normal,1,fr,Vine Tendril
 009,127,normal,1,fr,Raya - Headstrong
 009,45,normal,1,fr,Dumbo - Ninth Wonder of the Universe
 009,161,foil,1,fr,Aurora - Regal Princess
-009,142,foil,1,fr,Mulan - Considerate Diplomat
-009,15,foil,1,fr,Ariel - Singing Mermaid
 009,11/P3,foil,4,fr,Tinker Bell - Giant Fairy
 009,139,normal,1,fr,Dewey - Showy Nephew
 009,138,normal,1,fr,Huey - Savvy Nephew
@@ -1034,7 +1103,6 @@ Q1,1,normal,1,fr,Anna - Ensnared Sister
 014,158,normal,1,fr,Baymax - Amped Up
 006,125,normal,2,fr,Hades - Strong Arm
 006,86,normal,2,fr,Hercules - Baby Demigod
-010,88,normal,2,fr,Shere Khan - Fearsome Tiger
 002,70,normal,2,fr,Beast - Relentless
 005,3,normal,3,fr,Prince Naveen - Ukulele Player
 014,219,foil,2,fr,Priscilla - Efficient Clerk
