@@ -228,7 +228,9 @@ function parseCSV(text) {
     if (cardNoRaw.includes("/")) {
       const [np, sp] = cardNoRaw.split("/", 2);
       const npNorm = /^\d+[a-z]$/i.test(np) ? np.slice(0, -1) + np.slice(-1).toUpperCase() : np;
-      cardNo = `${npNorm}/${sp.toUpperCase()}`;
+      const spRaw = sp.toUpperCase();
+      const spNorm = spRaw === "RBF" ? "RF" : spRaw;
+      cardNo = `${npNorm}/${spNorm}`;
     } else if (/^\d+[a-z]$/i.test(cardNoRaw)) {
       cardNo = cardNoRaw.toLowerCase();
     }

@@ -61,7 +61,9 @@ def compute_stats(csv_bytes: bytes, catalog: dict | None = None) -> dict:
             normal_copies += count
 
         if "/" in card_no:
-            pkey = (card_no, variant)
+            np_part, sp_part = card_no.split("/", 1)
+            sp_norm = "RF" if sp_part.strip().upper() == "RBF" else sp_part.strip().upper()
+            pkey = (f"{np_part.strip()}/{sp_norm}", variant)
             promo_counts[pkey] = promo_counts.get(pkey, 0) + count
             if promo_target_map and pkey not in promo_target_map:
                 unmapped_promos.append(f"{card_no} ({variant})")
