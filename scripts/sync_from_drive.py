@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 DEFAULT_FOLDER_ID = "192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA"
-EXPORT_RE = re.compile(r"^lorcery_collection\s*\((\d+)\)(?:\.csv)?$", re.IGNORECASE)
+EXPORT_RE = re.compile(r"^lorcery_collection(?:\s*\((\d+)\))?(?:\.csv)?$", re.IGNORECASE)
 SHEET_MIME = "application/vnd.google-apps.spreadsheet"
 SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
 CSV_PATH = Path("lorcery_collection.csv")
@@ -130,21 +130,21 @@ def find_latest_export(service, folder_id: str) -> dict | None:
         if not page_token:
             break
 
-    candidates: list[tuple[int, int, str, dict]] = []
+    candidates: list[tuple[str, int, int, dict]] = []
     for f in files:
         match = EXPORT_RE.match(f["name"].strip())
         if match:
-            export_num = int(match.group(1))
+            export_num = int(match.group(1)) if match.group(1) else 0
             is_csv = 0 if f.get("mimeType") == SHEET_MIME else 1
-            candidates.append((export_num, is_csv, f.get("modifiedTime", ""), f))
+            candidates.append((f.get("modifiedTime", ""), is_csv, export_num, f))
 
     if not candidates:
         return None
 
-    # Plus grand numéro ; à égalité, priorité au CSV brut puis modifiedTime le plus récent
+    # Priorité absolue au modifiedTime le plus récent (gère les exports sans "(N)"), puis CSV brut, puis numéro
     candidates.sort(key=lambda item: (item[0], item[1], item[2]), reverse=True)
-    export_num, _, _, chosen = candidates[0]
-    chosen["exportNum"] = export_num
+    _, _, export_num, chosen = candidates[0]
+    chosen["exportNum"] = export_num or None
     return chosen
 
 
@@ -211,17 +211,19 @@ def main() -> int:
         print(f"Aucun fichier lorcery_collection (N).csv trouvé dans le dossier {folder_id}.")
         return 0
 
-    export_num = latest["exportNum"]
+    export_num = latest.get("exportNum")
     print(f"Dernier export trouvé : {latest['name']} (modifiedTime={latest.get('modifiedTime')})")
 
     old_meta = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.exists() else {}
     prev_num = extract_prev_export_num(old_meta)
-    if prev_num is not None and export_num < prev_num:
+    if export_num is not None and prev_num is not None and export_num < prev_num:
         print(
             f"Export Drive #{export_num} plus ancien que l'export actuel #{prev_num} — "
             "synchronisation ignorée pour éviter un retour arrière."
         )
         return 0
+    if export_num is None:
+        export_num = (prev_num + 1) if prev_num is not None else 1
 
     new_bytes = download_file(service, latest)
     new_hash = hashlib.sha256(new_bytes).hexdigest()
