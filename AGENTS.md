@@ -13,7 +13,10 @@ Ce document condense tout ce qu'il faut savoir pour comprendre, maintenir, audit
 | **Dépôt GitHub (public)** | `https://github.com/loicfontaine-max/lorcana-wantlist-fr` (branche `main`, déploiement root `/`) |
 | **Dossier local du dépôt** | `/Users/loicfontaine/Documents/Lorcana/lorcana-wantlist-live` |
 | **Dossier archives local** | `/Users/loicfontaine/Documents/Lorcana/archives` (contient le zip initial Export #26) |
-| **Dossier Google Drive source** | ID `192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA` (contient les exports `lorcery_collection (N).csv` + docs V12) |
+| **Dossier Google Drive source** | [Lorcana](https://drive.google.com/drive/folders/192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA) (ID `192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA`) |
+| **Guide Drive (`LISEZ_MOI_LLM.md`)** | [LISEZ_MOI_LLM.md](https://drive.google.com/file/d/1MltVt_JwRvDqiL_vTDVZbKRjwaAecMct/view) (ID `1MltVt_JwRvDqiL_vTDVZbKRjwaAecMct`) |
+| **Miroir Drive (`Site_Wantlist_Live`)** | [Site_Wantlist_Live](https://drive.google.com/drive/folders/173RC6fLs2tynNulzzKLj4EL7TvO18vX9) (ID `173RC6fLs2tynNulzzKLj4EL7TvO18vX9`) |
+| **Archives Drive** | `Archives` (`142h8kggvfnymq-r_CbiVQOejGlc6IlQw`) → `Exports_Lorcery` (`1-gZWTB31NqoATlWbenlDart13RSZFtJ7`) & `Anciennes_Wantlists` (`11iEWIHgpj40ingH8vARWRQ3-Doa_lGe8`) |
 | **Stack** | Zéro build, architecture modulaire statique (`index.html` + `assets/style.css` + `assets/app.js` + JSON/CSV + PWA) |
 | **Déploiement** | GitHub Pages legacy sur branche `main`, dossier `/`, avec `.nojekyll` |
 | **Dernier export intégré** | `Export Lorcery #33` (`3 296` lignes uniques / `3 351` exemplaires, `+4` Jumbo `OVR`, **`~2 511 €`** Cardmarket, `50,0 %` complétion) |

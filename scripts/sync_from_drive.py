@@ -272,6 +272,8 @@ def main() -> int:
         "totalUniqueRows": new_stats["unique_rows"],
         "totalPhysicalCopies": new_stats["total_copies"],
     }
+    if "links" in old_meta:
+        new_meta["links"] = old_meta["links"]
 
     CSV_PATH.write_bytes(new_bytes)
     META_PATH.write_text(json.dumps(new_meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

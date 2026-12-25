@@ -1062,10 +1062,18 @@ function renderHeaderAndKpis() {
     dupBadge.textContent = (STATE.duplicates || []).reduce((a, r) => a + r.extra, 0);
   }
 
+  const links = META.links || {};
+  const footLinks = [
+    links.shortUrl ? `<a href="${esc(links.shortUrl)}" target="_blank" rel="noopener noreferrer">🔗 tinyurl.com/lorcana-silver</a>` : "",
+    links.githubUrl ? `<a href="${esc(links.githubUrl)}" target="_blank" rel="noopener noreferrer">💻 GitHub</a>` : "",
+    (ownedMode && links.driveFolderUrl) ? `<a href="${esc(links.driveFolderUrl)}" target="_blank" rel="noopener noreferrer">📁 Google Drive</a>` : "",
+    (ownedMode && links.driveGuideUrl) ? `<a href="${esc(links.driveGuideUrl)}" target="_blank" rel="noopener noreferrer">📄 Guide Drive</a>` : ""
+  ].filter(Boolean).join(" · ");
   document.getElementById("footerNote").innerHTML =
     `Collection synchronisée : <strong>${fmtInt(STATE.uniqueRows)}</strong> références en stock (${fmtInt(STATE.physicalCopies)} cartes physiques, ` +
     `dont ${STATE.totals.prNonFrPoss} promos exclusives anglaises et ${STATE.overMax.length} cartes spéciales hors-grille) · ` +
-    `Global toutes séries parues : <strong>${fmtInt(t.allPubPoss)} / ${fmtInt(t.allPubTot)}</strong> (${fmtPct(t.allPubPoss, t.allPubTot)}).`;
+    `Global toutes séries parues : <strong>${fmtInt(t.allPubPoss)} / ${fmtInt(t.allPubTot)}</strong> (${fmtPct(t.allPubPoss, t.allPubTot)}).` +
+    (footLinks ? `<div style="margin-top:6px;opacity:.82;">${footLinks}</div>` : "");
   updateHeroStats(fmtPct(t.allPubPoss, t.allPubTot));
 }
 

@@ -6,5 +6,16 @@
   "condition": "Near Mint (NM) / Mint",
   "sourceFile": "lorcery_collection.csv",
   "totalUniqueRows": 3296,
-  "totalPhysicalCopies": 3351
+  "totalPhysicalCopies": 3351,
+  "links": {
+    "siteUrl": "https://loicfontaine-max.github.io/lorcana-wantlist-fr/",
+    "shortUrl": "https://tinyurl.com/lorcana-silver",
+    "ownedUrl": "https://loicfontaine-max.github.io/lorcana-wantlist-fr/?mode=owned",
+    "multiLangUrl": "https://loicfontaine-max.github.io/lorcana-wantlist-fr/?mode=multi",
+    "githubUrl": "https://github.com/loicfontaine-max/lorcana-wantlist-fr",
+    "driveFolderId": "192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA",
+    "driveFolderUrl": "https://drive.google.com/drive/folders/192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA",
+    "driveMirrorUrl": "https://drive.google.com/drive/folders/173RC6fLs2tynNulzzKLj4EL7TvO18vX9",
+    "driveGuideUrl": "https://drive.google.com/file/d/1MltVt_JwRvDqiL_vTDVZbKRjwaAecMct/view"
+  }
 }

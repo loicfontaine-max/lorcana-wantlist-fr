@@ -4,7 +4,10 @@ Application web statique **sans build, sans serveur backend et sans clé API**, 
 
 - **Lien court (partage rapide)** : https://tinyurl.com/lorcana-silver
 - **Site public** : https://loicfontaine-max.github.io/lorcana-wantlist-fr/
+  - Mode **Ma Collection** : https://loicfontaine-max.github.io/lorcana-wantlist-fr/?mode=owned
+  - Mode **Multi-Langues** : https://loicfontaine-max.github.io/lorcana-wantlist-fr/?mode=multi
 - **Dépôt GitHub** : https://github.com/loicfontaine-max/lorcana-wantlist-fr
+- **Google Drive source (privé)** : [Dossier Lorcana](https://drive.google.com/drive/folders/192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA) · [Guide `LISEZ_MOI_LLM.md`](https://drive.google.com/file/d/1MltVt_JwRvDqiL_vTDVZbKRjwaAecMct/view) · [Miroir `Site_Wantlist_Live`](https://drive.google.com/drive/folders/173RC6fLs2tynNulzzKLj4EL7TvO18vX9)
 - **Documentation technique (pour maintenance / futur LLM)** : [AGENTS.md](./AGENTS.md)
 - **Guide de synchronisation automatique (Google Drive → GitHub)** : [MISE_A_JOUR_AUTO.md](./MISE_A_JOUR_AUTO.md)
 
