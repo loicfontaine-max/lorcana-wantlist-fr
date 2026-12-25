@@ -11,11 +11,14 @@ Application web statique **sans build, sans serveur backend et sans clé API**, 
 ## Fonctionnalités
 
 - Thème **Disney Lorcana** (*Grand Illuminarium* — mode sombre **Nuit d'Encre** permanent) avec logo cliquable qui réinitialise les filtres.
-- **Indicateurs en en-tête** : **% de complétion** et **valeur estimée Cardmarket** de la collection (sur `3 090 / 3 090` références cotées), qui s'adaptent aussi au mode Multi-Langues.
-- **Mode Multi-Langues (`?mode=multi`)** : bouton discret **`🌍 Multi-Langues`** en haut à droite pour suivre le **Master Set Mondial** (`FR`, `EN`, `DE`, `IT`, `JP`, `ZH`) en respectant strictement la disponibilité officielle de chaque carte (`—` = non édité, `*` = sortie partielle).
+- **Indicateurs en en-tête** : **% de complétion** et **valeur estimée Cardmarket** de la collection (`3 296` réf. CSV + `4` Jumbo `OVR`, **`~2 511 €`**), qui s'adaptent aussi aux modes *Ma Collection* et *Multi-Langues*.
+- **3 modes discrets** :
+  - **Par défaut — Cartes Manquantes (`/`)** : dédié aux vendeurs, avec **5 blocs KPI** (`Standards NF`, `✦ Foil`, `❖ Secrètes`, `Promos`, `Collection totale`), **`📄 Export vendeur`** (modale avec filtres et séparateurs visuels `━`/`─`, copier ou télécharger `.txt`) et **`📋 Fins de sets`**.
+  - **Ma Collection (`?mode=owned`)** : bouton discret **`📚 Ma Collection`** en haut à droite qui inverse le site sur les cartes possédées, masque le panier vendeur et débloque la vue **`📖 Classeur`** (`1 → 204`), l'onglet **`💎 Pépites & Valeur`** et le **`🗓️ Journal de progression`**.
+  - **Multi-Langues (`?mode=multi`)** : bouton discret **`🌍 Multi-Langues`** pour suivre le **Master Set Mondial** (`FR`, `EN`, `DE`, `IT`, `JP`, `ZH`) en respectant la disponibilité officielle de chaque carte (`—` = non édité, `*` = sortie partielle).
 - **4 onglets clairs** :
   - **Chapitres (1–15)** : tout replié par défaut, accès direct `S1–S15`, filtres combinables (*Tout / Non-Foil / ✦ Foil / ❖ Secrètes*, encre, rareté officielle FR), tri *Presque complets d'abord*, vue *Puces* / *Plages*.
-  - **Quêtes & Promos** : **18 séries promo** (affichées en premier) + **3 coffrets Quêtes** en bas, filtre par langue (`Toutes / FR / Hors-FR`), et suivi **×2 exemplaires** sur la série **`FA` (*Extended Art*)**.
+  - **Quêtes & Promos** : **21 séries promo / annexes** (affichées en premier : `P1–P5`, `PD1–PD2`, `RPH`, `DIS`, `D23`, `C1–C3`, `FA ×2`, `RF`/`RBF`, `CC1–CC2`, `RAV`, `OVR`, `TOK`, `ERR`) + **3 coffrets Quêtes** en bas, filtre par langue (`Toutes / FR / Hors-FR`).
   - **Doubles** : cartes en surplus (hors 2e exemplaire `FA` réservé aux 2 classeurs), recherche, lien prix Cardmarket et copie prête pour échange / Vinted.
   - **Récapitulatif** : courbe SVG d'historique (`history.json`), tableau détaillé et conformité linguistique.
 - **Aperçu visuel Lorcast & prix Cardmarket au clic** : cliquer sur n'importe quelle puce ouvre la modale avec l'image HD, les prix EUR cohérents (médiane `trend / avg7 / avg30`), le lien direct **Cardmarket** adapté à la langue et le bouton **✦ Ajouter à Ma sélection**.
@@ -60,13 +63,13 @@ lorcana-wantlist-live/
 └── AGENTS.md                          # Guide technique exhaustif pour un futur LLM
 ```
 
-## Chiffres de référence (Export Lorcery #29)
+## Chiffres de référence (Export Lorcery #33)
 
-- **Inventaire** : **`3 090` références uniques** (`3 144` exemplaires physiques, **`3 090 / 3 090` cotées sur Cardmarket** pour **`~2 362 €`**).
+- **Inventaire** : **`3 296` références uniques** (`3 351` exemplaires physiques + `4` Jumbo `OVR` suivies hors CSV, soit **`~2 511 €`** Cardmarket et **`50,0 %`** de complétion).
 - **Chapitres 1–14** : `2 864` cartes de base (`Set 3` = `208` avec `4a–4e`, `Set 9` = `205` avec `0/204`, `Set 13` = `207`) + `360` secrètes + `13` spéciales hors-grille (`specialCards`, toutes possédées).
 - **Quêtes `Q1–Q3`** : `104 / 104` complètes (`Q3` numérotée `0–37`).
-- **Promos (18 séries · `343` références)** : `169` FR + `174` hors-FR · **`FA` (*Extended Art*) suivie en `×2` exemplaires/carte** (`60` ex. cibles : 1 classeur chapitre + 1 classeur Extended Art).
-- **Conformité linguistique** : `0` anomalie (`14` promos exclusives EN enregistrées en `en`).
+- **Promos & annexes (21 séries · `353` références)** : **`FA` (*Extended Art*) suivie en `×2` exemplaires/carte** (`60` ex. cibles), **`RF`** (*Rainbow Foils*, suffixe Lorcery `/RBF` mappé auto), **`OVR`** (`4/4` Jumbo), **`TOK`** (`4` *Ink Drop*), **`ERR`** (`62/ERR` *Befuddle* + `73/ERR` *Bucky*).
+- **Conformité linguistique** : `0` anomalie.
 
 ## Aperçu local
 

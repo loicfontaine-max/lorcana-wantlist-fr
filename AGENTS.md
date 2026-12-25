@@ -16,7 +16,8 @@ Ce document condense tout ce qu'il faut savoir pour comprendre, maintenir, audit
 | **Dossier Google Drive source** | ID `192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA` (contient les exports `lorcery_collection (N).csv` + docs V12) |
 | **Stack** | Zéro build, architecture modulaire statique (`index.html` + `assets/style.css` + `assets/app.js` + JSON/CSV + PWA) |
 | **Déploiement** | GitHub Pages legacy sur branche `main`, dossier `/`, avec `.nojekyll` |
-| **Dernier export intégré** | `Export Lorcery #29` (`3 090` lignes uniques / `3 144` exemplaires, `3 090 / 3 090` cotées Cardmarket `~2 362 €`) |
+| **Dernier export intégré** | `Export Lorcery #33` (`3 296` lignes uniques / `3 351` exemplaires, `+4` Jumbo `OVR`, **`~2 511 €`** Cardmarket, `50,0 %` complétion) |
+| **Modes d'affichage** | Défaut **Cartes manquantes** (`/`) · **Ma Collection** (`?mode=owned` : Vue Classeur, Pépites & Valeur, Journal) · **Multi-Langues** (`?mode=multi`) |
 
 ---
 
@@ -33,12 +34,12 @@ Ce document condense tout ce qu'il faut savoir pour comprendre, maintenir, audit
 | `lorcery_collection.csv` | Export brut de l'app **Lorcery** (UTF-8, virgules, RFC-4180). Lu **dynamiquement** via `fetch('./lorcery_collection.csv?t=...')` au chargement. | Auto (`sync_from_drive.py`) ou manuel |
 | `meta.json` | Métadonnées d'en-tête (`exportLabel`, `updatedAt`, `deltaLabel`, `language`, `condition`, `sourceFile`, `totalUniqueRows`, `totalPhysicalCopies`). | Auto (`sync_from_drive.py`) ou manuel |
 | `history.json` | Historique des exports (plafonné aux 50 derniers) pour le graphique SVG de progression (`nf_poss`, `foil_poss`, `sec_poss`, `promos_poss`, `rows`, `copies`, etc.). | Auto (`sync_from_drive.py`) ou manuel |
-| `promos_catalog.json` | Source de vérité des **15 chapitres** (avec `specialCards` explicites pour les `13` cartes hors-grille), **3 quêtes (`Q1–Q3`)**, **18 séries promo (`343` entrées)**, **couleurs d'encre**, et **disponibilité officielle par langue (`langs[]`, `langsPartial`)**. | Manuel / LLM (à chaque sortie de nouveau set/promo) |
+| `promos_catalog.json` | Source de vérité des **15 chapitres** (avec `specialCards` explicites pour les `13` cartes hors-grille), **3 quêtes (`Q1–Q3`)**, **21 séries promo/annexes (`353` entrées : `P1–P5`, `PD1–PD2`, `RPH`, `DIS`, `D23`, `C1–C3`, `FA`, `RF`, `CC1–CC2`, `RAV`, `OVR`, `TOK`, `ERR`)**, **couleurs d'encre**, et **disponibilité officielle par langue (`langs[]`, `langsPartial`)**. | Manuel / LLM (à chaque sortie de nouveau set/promo) |
 | `cards_names_fr.json` | Dictionnaire `{ "001": { "1": "Ariel - ...", ... }, "003": { "4a": "...", ... }, "009": { "0": "Bruno Madrigal - ...", ... }, "Q1": {...}, ... }` (**3 341 cartes**). | Régénéré depuis LorcanaJSON FR |
 | `cards_rarities.json` | Raretés officielles FR par set/numéro (`Commune`, `Inhabituelle`, `Rare`, `Très Rare`, `Légendaire`, `Épique`, `Enchantée`, `Iconique`, `Spécial`). | Régénéré depuis LorcanaJSON FR |
 | `prices_cardmarket.json` | Prix EUR cohérents (médiane `trend/avg7/avg30`) et `idProduct` exacts depuis le Price Guide officiel Cardmarket (#19) — `3 341` cartes de sets + `263` promos (incluant `FA`, `RF`, `CC2`, `Q3 #0` et les 4 hors-grille récentes). | Auto (`update_prices.py`) |
 | `scripts/update_prices.py` | Récupère quotidiennement Cardmarket `#19` + LorcanaJSON EN + `EXTRA_CARD_CM_IDS` / `EXTRA_PROMO_CM_IDS` pour les 11 fiches récentes. | Rarement |
-| `scripts/sync_from_drive.py` | Récupère le dernier `lorcery_collection (N)` sur Google Drive (CSV desktop, mobile `text/comma-separated-values` ou Google Sheet), bloque les retours arrière, gère `targetQty` (ex. `FA ×2`), met à jour `meta.json` et `history.json`. | Rarement |
+| `scripts/sync_from_drive.py` | Récupère le dernier `lorcery_collection.csv` ou `lorcery_collection (N)` sur Google Drive (trié par `modifiedTime` desc., CSV desktop, mobile `text/comma-separated-values` ou Google Sheet), mappe `/RBF` → `/RF`, bloque les retours arrière, gère `targetQty` (ex. `FA ×2`), met à jour `meta.json` et `history.json`. | Rarement |
 | `scripts/audit_catalog.py` | Audit hebdomadaire lecture seule comparant `promos_catalog.json` à LorcanaJSON FR. | Rarement |
 | `.github/workflows/ci.yml` | CI sur push/PR `main` : valide Python, tous les JSON, `node --check` sur `assets/app.js` et `sw.js`, et exécute un smoke test `vm` vérifiant les invariants du catalogue (`Set 3 = 208`, `Set 9 = 205`, `Doubles`, rendu complet). | Rarement |
 | `.github/workflows/audit-catalog.yml` | Cron hebdomadaire (lundi 08:00 UTC) lançant `scripts/audit_catalog.py`. | Rarement |
@@ -122,12 +123,17 @@ Tableau JSON d'entrées chronologiques (plafonné aux 50 dernières par `sync_fr
 4. **Set 16** : nom FR officiel annoncé dans LorcanaJSON (`Aventure Cosmique`) mais `0` carte au 21/12/2026 — ne pas l'ajouter tant que les cartes ne sont pas publiées.
 5. **Quêtes `Q1`–`Q3` (`104 / 104`, toutes possédées)** :
    - `Q1` (`1–31`), `Q2` (`1–35`), `Q3` (`0–37`, `0` = *Liane*).
-6. **Promos (`18` séries, `343` références : `169` FR + `174` hors-FR)** :
+6. **Promos & séries annexes (`21` séries, `353` références)** :
    - Finitions NF vérifiées (NE PAS remettre en `foil`) : `1/P1`, `11–13/P1`, `15–17/P2`, `24A/P2`, `32/P2`, `38/P2`, `4/P3`, `23/P3`, `33/P3`, `53/P3`, `61/P3`, `7/P4`, `15/P4`, `6/RPH`, `1–2/C1` NF `[ZH]`, `3–4/C1` NF, `8–10/C1` NF, `5–10/C2`, `15–18/C2`, `20/C2`, `1–5/C3`, `11–12/C3`.
-   - Séries complètes : `P1` (41), `P2` (41), `P3` (63), `P4` (12 — `2..6/P4` non révélés), `P5` (1), `PD1` (23), `PD2` (1), `RPH` (7), `DIS` (22), `D23` (17 : `0/D23` + `1–16/D23`), `C1` (18 : `0/C1` + `1–10/C1` avec 7 doubles finitions), `C2` (21 : `0/C2` + `1–20/C2`), `C3` (17), `FA` (30, **`targetQty: 2` → 60 ex. cibles**, exclue de `Doubles` jusqu'à 2 ex., avec noms FR et `cmId`), `RF` (16 avec noms FR et `cmId`), `CC1` (6), `CC2` (6), `RAV` (1).
+   - Séries complètes : `P1` (41), `P2` (41), `P3` (63), `P4` (12 — `2..6/P4` non révélés), `P5` (1), `PD1` (23), `PD2` (1), `RPH` (7), `DIS` (22), `D23` (17 : `0/D23` + `1–16/D23`), `C1` (18 : `0/C1` + `1–10/C1` avec 7 doubles finitions), `C2` (21 : `0/C2` + `1–20/C2`), `C3` (17), `FA` (30, **`targetQty: 2` → 60 ex. cibles**, exclue de `Doubles` jusqu'à 2 ex., avec noms FR et `cmId`), `RF` (16 *Rainbow Foils*, suffixe Lorcery **`/RBF` mappé vers `/RF`** dans `app.js` et `sync_from_drive.py`), `CC1` (6), `CC2` (6), `RAV` (1), **`OVR` (4 Jumbo *Oversized* marquées `"owned": true` dans `promos_catalog.json` pour persister hors CSV Lorcery)**, **`TOK` (4 jetons *Ink Drop* Set 14)**, **`ERR` (`62/ERR` *Befuddle* + `73/ERR` *Bucky*)**.
    - **Règle de validation de langue** dans `computeState()` :
      - Chapitres `001–015`, Quêtes `Q1–Q3` et promos avec `lang === "FR"` → **exigent `Language = fr`**.
      - Promos exclusives hors-FR (`lang !== "FR"`) → acceptent **`en`/`ja`/`zh` ET `fr`** (compatibilité rétroactive avec l'ancien bug de tag par défaut de Lorcery, qui est tracé dans `STATE.autoCorrectedEnStock`).
+8. **Conventions UI à NE PAS régresser** :
+   - Ne jamais réintroduire : onglet `Priorités`, bouton `Aide`, bouton `Import CSV`, pill de statut hero, badges hero, toggle thème clair/sombre (Nuit d'Encre permanent), estimation de coût des manquantes dans les en-têtes de chapitres.
+   - Bouton discret **`📚 Ma Collection`** (`?mode=owned`) : inverse le site sur les cartes possédées, masque le panier vendeur et active `📖 Classeur`, `💎 Pépites & Valeur` et `🗓️ Journal de progression`.
+   - Boutons **`📄 Export vendeur`** (modale avec filtres `Non-Foil / Foil / Secrètes / Promos`, copier & `.txt`) et **`📋 Fins de sets`** utilisent les mêmes séparateurs visuels `━` / `─` et en-têtes `▸ Set X — Nom (nb)`.
+   - **Règle d'organisation Google Drive (`192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA`)** : **toujours laisser le dernier `lorcery_collection.csv` (ou `lorcery_collection (N).csv`) à la racine** du dossier car `scripts/sync_from_drive.py` requête uniquement `'192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA' in parents`. Les anciens exports et documents de référence peuvent être rangés dans des sous-dossiers (`01_Exports_Archives/`, `02_Documentation/`, `03_Guides_Achat/`).
 7. **Subtilité officielle Italien (`IT`)** (stockée dans `langsPartial`) :
    - Les boosters Sets 1 et 2 ne sont **pas** sortis en italien, mais `49` cartes du Set 1 et `34` du Set 2 existent en `IT` via le coffret *Preludio / Gateway*.
    - `Q2` et `Q3` (ainsi que les cartes hors-grille associées `223–224` Sets 7–8, `243` Sets 11–12, `246–247` Set 13) n'existent pas en `IT`.
@@ -206,3 +212,5 @@ gh api /repos/loicfontaine-max/lorcana-wantlist-fr/pages/builds/latest --jq '{st
 5. **Toujours vérifier que les lignes de `lorcery_collection.csv` possédées par l'utilisateur matchent à 100 % `promos_catalog.json`** après toute modification du catalogue (`0` promo ignorée).
 6. **Éviter les appels répétés au CLI `gdrive` en rafale** : le projet OAuth partagé peut renvoyer un `403 rateLimitExceeded` (quota/minute).
 7. **L'application ne fonctionne pas en `file://`** (constantes embarquées supprimées) : utiliser un serveur HTTP local (`python3 -m http.server 8000`) ou GitHub Pages.
+8. **Ne pas casser la synchro Drive en déplaçant le dernier export** : `sync_from_drive.py` cherche `lorcery_collection` uniquement à la **racine** de `192C1lAjZ4nuxRSh-Iol5GyJynk3lPvdA` (jamais récursivement dans les sous-dossiers).
+9. **Cache navigateur / Service Worker** : à chaque modification de `assets/style.css` ou `assets/app.js`, incrémenter `?v=...` dans `index.html` ET `CACHE_NAME` dans `sw.js`.
