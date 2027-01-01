@@ -1,4 +1,43 @@
 Set Number,Card Number,Variant,Count,Language,Name
+013,215,foil,1,fr,Kevin - Flightless Bird
+013,212,foil,1,fr,Winnie the Pooh - Hunny Archmage
+012,205,foil,1,fr,Woody - Waiting for a Friend
+012,213,foil,1,fr,Merida - Gifted Archer
+012,212,foil,1,fr,Donald Duck - Distracted Traveler
+011,209,foil,1,fr,Anna - Little Sister
+011,222,foil,1,fr,Rapunzel - Ethereal Protector
+011,207,foil,1,fr,Stitch - Carefree Snowboarder
+011,219,foil,2,fr,Mickey Mouse - Bob Cratchit
+010,210,foil,1,fr,The Horned King - Triumphant Ghoul
+010,211,foil,1,fr,Webby Vanderquack - Mystery Enthusiast
+010,220,foil,1,fr,Minnie Mouse - Ghost Hunter
+010,215,foil,1,fr,Mulan - Standing Her Ground
+010,208,foil,1,fr,Elsa - Exploring the Unknown
+014,25,foil,1,fr,Nick Wilde - Providing Backup
+014,134,foil,1,fr,Jukebox
+014,158,normal,2,fr,Baymax - Amped Up
+014,19,normal,2,fr,Aurora - Delightful Musician
+014,17,normal,4,fr,Powerline - Megastar
+014,127,foil,2,fr,Mulan - Martial Arts Master
+014,205,foil,3,fr,Nick Wilde - Providing Backup
+003,215,foil,1,fr,Peter Pan - Pirate's Bane
+010,23/P3,normal,1,fr,Daisy Duck - Paranormal Investigator
+010,21/P3,foil,1,fr,Scar - Eerily Prepared
+012,43/P3,foil,1,en,Ariel - Curious Traveler
+013,3/PD1,foil,1,fr,Pocahontas - Guiding the Tribe
+014,3/RPH,foil,1,fr,Arthur - Novice Blacksmith
+014,1/RPH,foil,1,fr,Everyone Knows Juanita
+001,8/P1,foil,1,en,Mickey Mouse - Detective
+012,48/P3,foil,1,en,Pocahontas - Steadfast Traveler
+012,45/P3,foil,1,en,Cruella De Vil - Judgmental Traveler
+014,13/PD1,foil,1,fr,Judy Hopps - Day Camp Instructor
+001,1/C1,foil,1,en,Dragon Fire
+009,6/CC1,foil,1,en,Tinker Bell - Giant Fairy
+008,5/CC1,foil,1,en,Anna - Trusting Sister
+009,4/CC1,foil,1,en,Mulan - Elite Archer
+006,3/CC1,foil,1,en,Jasmine - Royal Seafarer
+007,2/CC1,foil,1,en,Elsa - Trusted Sister
+001,1/CC1,foil,1,en,Ariel - Spectacular Singer
 009,4/RBF,foil,1,fr,Mulan - Considerate Diplomat
 009,1/RBF,foil,1,fr,Ariel - Singing Mermaid
 010,88,normal,3,fr,Shere Khan - Fearsome Tiger
@@ -319,7 +358,6 @@ Set Number,Card Number,Variant,Count,Language,Name
 011,69,normal,1,fr,Mulan - Resourceful Recruit
 011,204,normal,1,fr,Darkwing Tower - Icy Headquarters
 011,115,normal,1,fr,Negaduck - Evil Doppelganger
-011,219,foil,1,fr,Mickey Mouse - Bob Cratchit
 011,235,foil,1,fr,Scrooge McDuck - Reformed Ebenezer
 Q2,35,normal,1,fr,Ink Moat - First Line of Defense
 Q2,34,normal,1,fr,Clockwork Sawblades - Treacherous Trap
@@ -526,7 +564,6 @@ Q3,2,normal,1,fr,Rapunzel - Rescued from the Darkness
 Q3,1,normal,1,fr,Mickey Mouse - Rescued from the Entrance
 Q3,0,normal,1,fr,Vine Tendril
 014,216,foil,2,fr,Though I Have to Say Goodbye
-014,205,foil,2,fr,Nick Wilde - Providing Backup
 014,90,normal,1,fr,Belle - Exceptional Writer
 014,53,foil,1,fr,Goliath - Transformed Warrior
 014,2,normal,1,fr,Abuelita - Loving Grandmother
@@ -1100,7 +1137,6 @@ Q1,1,normal,1,fr,Anna - Ensnared Sister
 014,106,foil,1,fr,Héctor Rivera - Worldwide Sensation
 014,90,foil,1,fr,Belle - Exceptional Writer
 014,210,foil,2,fr,Archimedes - Messenger Owl
-014,158,normal,1,fr,Baymax - Amped Up
 006,125,normal,2,fr,Hades - Strong Arm
 006,86,normal,2,fr,Hercules - Baby Demigod
 002,70,normal,2,fr,Beast - Relentless
@@ -1112,7 +1148,6 @@ Q1,1,normal,1,fr,Anna - Ensnared Sister
 014,106,normal,2,fr,Héctor Rivera - Worldwide Sensation
 014,59,normal,3,fr,Madam Mim - Resourceful Trickster
 014,55,normal,4,fr,Rapunzel - Outgoing Artist
-014,17,normal,3,fr,Powerline - Megastar
 013,213,foil,2,fr,Mrs. Incredible - Created by the Vine
 013,97,normal,2,fr,Mushu - Stealthy Dragon
 013,22,normal,2,fr,The Horned King - Merciless Master
@@ -1829,7 +1864,6 @@ Q1,1,normal,1,fr,Anna - Ensnared Sister
 014,99,normal,1,fr,Chemical Reaction
 014,83,normal,1,fr,Shere Khan - Ruthless Entrepreneur
 014,47,foil,1,fr,Peter Pan's Shadow - Elusive Prankster
-014,127,foil,1,fr,Mulan - Martial Arts Master
 013,9/P4,foil,1,fr,Morph - Little Imitator
 014,220,foil,1,fr,Tiana - Restauranteur
 013,219,foil,1,fr,Dash Parr - Dodgeball Dynamo
@@ -2370,7 +2404,6 @@ Q1,1,normal,1,fr,Anna - Ensnared Sister
 014,23,normal,1,fr,Mickey Mouse - Best in Town
 014,22,normal,1,fr,Goofy - Knows the Band
 014,20,normal,1,fr,Russell - Finding Adventure
-014,19,normal,1,fr,Aurora - Delightful Musician
 014,16,normal,1,fr,Elisa Maza - Hardworking Detective
 014,13,foil,1,fr,Mr. Manchas - Service with a Smile
 014,10,normal,1,fr,Miguel Rivera - Promising Musician

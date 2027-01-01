@@ -1,12 +1,12 @@
 {
-  "exportLabel": "Export Lorcery #33",
-  "updatedAt": "2026-12-25",
-  "deltaLabel": "+69 cartes vs #32 (+56 NF, +13 Foils)",
+  "exportLabel": "Export Lorcery #34",
+  "updatedAt": "2027-01-01",
+  "deltaLabel": "+39 cartes vs #33 (+4 NF, +35 Foils)",
   "language": "Français (FR) + Promos exclusives [EN/JP/ZH] badgées",
   "condition": "Near Mint (NM) / Mint",
   "sourceFile": "lorcery_collection.csv",
-  "totalUniqueRows": 3296,
-  "totalPhysicalCopies": 3351,
+  "totalUniqueRows": 3329,
+  "totalPhysicalCopies": 3390,
   "links": {
     "siteUrl": "https://loicfontaine-max.github.io/lorcana-wantlist-fr/",
     "shortUrl": "https://tinyurl.com/lorcana-silver",
